@@ -33,9 +33,13 @@ def note_to_freq(note_name: str) -> int:
     except KeyError:
         raise ValueError(f"Invalid note name: {note_name}")
 
-
-def here(f, *args):
-    return os.path.join(os.path.dirname(os.path.abspath(f)), *args)
+def freq_to_octave(freq: float, octave: int) -> float:
+    """
+    Adjust a frequency up or down by octaves
+    """
+    if octave < 0:
+        return freq * (1.0 / (abs(octave)*2.0))
+    return freq * (octave * 2.0)
 
 
 def frange(start, stop, by, sig_digits = 5):
@@ -45,3 +49,7 @@ def frange(start, stop, by, sig_digits = 5):
     div = math.pow(10, sig_digits)
     for value in range(int(start * div), int(stop * div), int(by * div)):
         yield value / div
+
+def here(f, *args):
+    return os.path.join(os.path.dirname(os.path.abspath(f)), *args)
+

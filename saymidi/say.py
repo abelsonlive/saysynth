@@ -91,7 +91,7 @@ import subprocess
 from typing import Optional, List
 
 from . import midi
-from .utils import midi_to_freq, frange
+from .utils import midi_to_freq, frange, freq_to_octave
 from .constants import (
     SAY_MAX_SAMPLE_RATE,
     SAY_PHONEME_SILENCE,
@@ -254,6 +254,18 @@ def run(args: Optional[List] = None, verbose: bool = False, **kwargs):
         args = cmd(**kwargs)
     subprocess.run(args)
 
+def _format_text(
+    phon: str,
+    dur: float,
+    freq: float,
+    is_silence: bool
+):  
+    """
+    Format note text.
+    """
+    if is_silence:
+        return f"{SAY_PHONEME_SILENCE} {{D {dur:.2f}}}\n"
+    return f"{phon} {{D {dur:.2f}; P {freq}:0 {freq}:100}}\n"
 
 def text_from_note(
     note: dict,
@@ -265,33 +277,30 @@ def text_from_note(
     """
     Generate say text for an individual note
     """
-    text_format = "{phon} {{D {dur:.2f}; P {freq}:0 {freq}:100}}\n"
+    # declare some helper vars
     dur = note["duration"]
-    if note["type"] != "silence":
+    is_silence = note["type"] == "silence"
+
+    # lookup frequency
+    if not is_silence:
         freq = midi_to_freq(note["note"])
-        phon = phoneme
+        # octave adjustment
+        if octave:
+            freq_to_octave(freq, octave)
     else:
-        freq = 0.0
-        phon = SAY_PHONEME_SILENCE
-    
-    # octave adjustment
-    if octave:
-        if octave < 0:
-            freq = freq * (1.0 / (abs(octave)*2.0))
-        else:
-            freq = freq * (octave * 2.0)
+        freq = None
 
     # return one note if the duration is short enough
     if dur <= max_duration:
-        return text_format.format(phon=phon, dur=dur, freq=freq)
+        return _format_text(phoneme, dur, freq, is_silence)
 
-    # otherwise return a list of phonemes for max duration
+    # otherwise create multiple phonemes which add up to the max_duration
     texts = []
     for dur_step in frange(max_duration, dur, max_duration, sig_digits):
-        texts.append(text_format.format(phon=phon, dur=max_duration, freq=freq))
+        texts.append(_format_text(phoneme, max_duration, freq, is_silence))
     
     # add final step and return
-    texts.append(text_format.format(phon=phon, dur=(dur - dur_step), freq=freq))
+    texts.append(_format_text(phoneme, (dur - dur_step), freq, is_silence))
     return "".join(texts)
 
 

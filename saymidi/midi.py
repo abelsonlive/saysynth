@@ -55,7 +55,7 @@ def process(midi_file: str) -> Generator[Dict, None, None]:
             if prev_msg.type != "note_on":
                 print(prev_msg, '|', curr_msg)
                 raise ValueError(
-                    f"Overlapping note '{midi_to_note(prev_msg.note)}' found at message #{i} @ {total_time:.2f}s. "
+                    f"Overlapping note {midi_to_note(prev_msg.note)} found at message #{i} @ {total_time:.2f}s. "
                     "Only fully monophonic tracks are supported. "
                     "Reformat and try again."
                 )
