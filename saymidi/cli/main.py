@@ -10,7 +10,7 @@ def cli():
     pass
 
 
-@cli.command()  # @cli, not @click!
+@cli.command()
 @click.argument("midi_file", required=True)
 @click.argument("output_file", required=False)
 @click.option(
@@ -39,7 +39,7 @@ def cli():
     type=int,
     help="The number of octaves to adjust the pitch up or down",
 )
-def gen(midi_file, output_file, phoneme, max_duration, loops, octave):
+def mid(midi_file, output_file, phoneme, max_duration, loops, octave):
     """
     Generate a text-file for input to saymidi play (or to pipe into say)
     """

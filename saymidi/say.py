@@ -286,7 +286,7 @@ def text_from_note(
         freq = midi_to_freq(note["note"])
         # octave adjustment
         if octave:
-            freq_to_octave(freq, octave)
+            freq = freq_to_octave(freq, octave)
     else:
         freq = None
 
