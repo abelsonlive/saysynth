@@ -1,8 +1,9 @@
-from email.policy import default
+import sys
+
 import click
 
 from .. import say
-from ..constants import SAY_PHONEME_MAX_DURATION
+from ..constants import SAY_EMPHASIS_VELOCITY_STEPS, SAY_PHONEME_MAX_DURATION
 
 
 @click.group()
@@ -12,24 +13,34 @@ def cli():
 
 @cli.command()
 @click.argument("midi_file", required=True)
-@click.argument("output_file", required=False)
-@click.option(
-    "-f",
-    "--output-file",
-    help="The output file to write to. If none is provided `gen` writes to stdout",
+@click.argument(
+    "output_file",
+    required=False,
 )
-@click.option("-p", "--phoneme", default="m", help="The phoneme to use")
+@click.option(
+    "-p", "--phoneme", default="m", help="The phoneme to use.", show_default=True
+)
+@click.option(
+    "-r", "--randomize-phoneme", show_default=True,
+    help=(
+        "Randomize the phoneme for every note. " 
+        "If `all` is passed, all phonemes will be used. "
+        "Alternatively pass a voice and style, eg: Fred:drone."
+    )
+)
 @click.option(
     "-d",
     "--max-duration",
     default=SAY_PHONEME_MAX_DURATION,
+    show_default=True,
     type=int,
-    help="The phoneme to use",
+    help="The max duration (in milliseconds) of an individual phoneme",
 )
 @click.option(
     "-l",
     "--loops",
     default=1,
+    show_default=True,
     type=int,
     help="The number of times to loop the midi file",
 )
@@ -39,13 +50,23 @@ def cli():
     type=int,
     help="The number of octaves to adjust the pitch up or down",
 )
-def mid(midi_file, output_file, phoneme, max_duration, loops, octave):
+@click.option(
+    "-v",
+    "--velocity-steps",
+    type=int,
+    nargs=2,
+    show_default=True,
+    default=SAY_EMPHASIS_VELOCITY_STEPS,
+    help="The midi velocity values at which to add emphasis to a phoneme",
+)
+def mid(**kwargs):
     """
     Generate a text-file for input to saymidi play (or to pipe into say)
     """
-    text = say.text_from_midi(midi_file, phoneme, max_duration, loops, octave)
+    text = say.phoneme_text_from_midi(**kwargs)
+    output_file = kwargs.get("output_file")
     if output_file:
         with open(output_file, "w") as f:
             f.write(text)
     else:
-        click.echo(text)
+        sys.stdout.write(text)

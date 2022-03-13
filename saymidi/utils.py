@@ -3,13 +3,15 @@ import math
 
 # midi / note / freq lookup
 
-def frange(start, stop, by, sig_digits = 5):
+
+def frange(start, stop, by, sig_digits=5):
     """
     Generate a range of float values.
     """
     div = math.pow(10, sig_digits)
     for value in range(int(start * div), int(stop * div), int(by * div)):
         yield round(value / div, sig_digits)
+
 
 def here(f, *args):
     """

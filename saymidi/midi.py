@@ -1,7 +1,8 @@
 import os
-import mido
+import random
 from typing import Generator, Dict, List, Any
 
+import mido
 from midi_utils import midi_to_note
 
 
@@ -64,12 +65,19 @@ def process(midi_file: str) -> Generator[Dict[str, Any], None, None]:
                     "type": "silence",
                     "note": None,
                     "duration": prev_msg.time * 1000.0,
-                    "velocity": None
+                    "velocity": None,
                 }
             # yield the note with computed duration
             yield {
                 "type": "note",
                 "note": prev_msg.note,
                 "duration": curr_msg.time * 1000.0,
-                "velocity": prev_msg.velocity
+                "velocity": prev_msg.velocity,
             }
+
+
+def random_velocity(min: int = 0, max: int = 127) -> int:
+    """
+    Generate a random velocity value given a min and max
+    """
+    return random.choice(list(range(min, max + 1)))

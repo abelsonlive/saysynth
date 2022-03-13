@@ -1,96 +1,10 @@
-"""
-A python wrapper around the say command.
-OPTIONS
-    string
-        Specify the text to speak on the command line. This can consist of multiple arguments, which are considered to be separated
-        by spaces.
-
-    -f file, --input-file=file
-        Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
-
-    -v voice, --voice=voice
-        Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
-        the system, specify '?' as the voice name.
-
-    -r rate, --rate=rate
-        Speech rate to be used, in words per minute.
-
-    -o out.aiff, --output-file=file
-        Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
-        voices support many more file formats.
-
-    -n name, --network-send=name
-    -n name:port, --network-send=name:port
-    -n :port, --network-send=:port
-    -n :, --network-send=:
-        Specify a service name (default "AUNetSend") and/or IP port to be used for redirecting the speech output through AUNetSend.
-
-    -a ID, --audio-device=ID
-    -a name, --audio-device=name
-        Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
-        specify '?' as the device name.
-
-    --progress
-        Display a progress meter during synthesis.
-
-    -i, --interactive, --interactive=markup
-        Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of
-
-        o   A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
-
-        o   A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
-
-        o   A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
-            is omitted, only the background color is set.
-
-        If markup is not specified, it defaults to smso, i.e. reverse video.
-
-    If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
-    of the input.  Otherwise, text is spoken all at once.
-
-AUDIO FORMATS
-    Starting in MacOS X 10.6, file formats other than AIFF may be specified, although not all third party synthesizers may initially support them. In simple cases, the
-    file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
-
-    --file-format=format
-        The format of the file to write (AIFF, caff, m4af, WAVE). Generally, it's easier to specify a suitable file extension for the output file. To obtain a list of
-        writable file formats, specify '?' as the format name.
-
-    --data-format=format
-        The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
-        specified as a sequence of:
-
-        Endianness (optional)
-            One of BE (big endian) or LE (little endian). Default is native endianness.
-
-        Data type
-            One of F (float), I (integer), or, rarely, UI (unsigned integer).
-
-        Sample size
-            One of 8, 16, 24, 32, 64.
-
-        Most available file formats only support a subset of these sample formats.
-
-        To obtain a list of audio data formats for a file format specified explicitly or by file name, specify '?' as the format name.
-
-        The format identifier optionally can be followed by @samplerate and /hexflags for the format.
-
-    --channels=channels
-        The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
-
-    --bit-rate=rate
-        The bit rate for formats like AAC. To obtain a list of valid bit rates, specify '?' as the rate. In practice, not all of these bit rates will be available for a
-        given format.
-
-    --quality=quality
-        The audio converter quality level between 0 (lowest) and 127 (highest).
-
-"""
+from multiprocessing.sharedctypes import Value
 import os
 import subprocess
-from typing import Optional, List
+import random
+from typing import Optional, List, Union, Tuple
 
-from midi_utils import midi_to_freq, freq_to_octave
+from midi_utils import midi_to_freq, note_to_midi, freq_to_octave
 
 from . import midi
 from .utils import frange
@@ -103,6 +17,11 @@ from .constants import (
     SAY_EXECUTABLE,
     SAY_COLORS,
     SAY_PHONEME_MAX_DURATION,
+    SAY_EMPHASIS_VELOCITY_STEPS,
+    SAY_PHONEME_CLASSES,
+    SAY_ALL_PHONEMES,
+    SAY_TUNED_VOICES,
+    SAY_PHONEME_VOICE_CLASSES,
 )
 
 
@@ -180,8 +99,92 @@ def cmd(
     executable: str = SAY_EXECUTABLE,
 ) -> List:
     """
-    Generate a say command to pass to `run`, though `run` accepts the same options if the `cmd` arg is missing.
-    This design allows you to create multiple command strings to execute later and makes testing easier.
+    A python wrapper around the say command.
+    OPTIONS
+        string
+            Specify the text to speak on the command line. This can consist of multiple arguments, which are considered to be separated
+            by spaces.
+
+        -f file, --input-file=file
+            Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
+
+        -v voice, --voice=voice
+            Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
+            the system, specify '?' as the voice name.
+
+        -r rate, --rate=rate
+            Speech rate to be used, in words per minute.
+
+        -o out.aiff, --output-file=file
+            Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
+            voices support many more file formats.
+
+        -n name, --network-send=name
+        -n name:port, --network-send=name:port
+        -n :port, --network-send=:port
+        -n :, --network-send=:
+            Specify a service name (default "AUNetSend") and/or IP port to be used for redirecting the speech output through AUNetSend.
+
+        -a ID, --audio-device=ID
+        -a name, --audio-device=name
+            Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
+            specify '?' as the device name.
+
+        --progress
+            Display a progress meter during synthesis.
+
+        -i, --interactive, --interactive=markup
+            Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of
+
+            o   A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
+
+            o   A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
+
+            o   A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
+                is omitted, only the background color is set.
+
+            If markup is not specified, it defaults to smso, i.e. reverse video.
+
+        If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
+        of the input.  Otherwise, text is spoken all at once.
+
+    AUDIO FORMATS
+        Starting in MacOS X 10.6, file formats other than AIFF may be specified, although not all third party synthesizers may initially support them. In simple cases, the
+        file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
+
+        --file-format=format
+            The format of the file to write (AIFF, caff, m4af, WAVE). Generally, it's easier to specify a suitable file extension for the output file. To obtain a list of
+            writable file formats, specify '?' as the format name.
+
+        --data-format=format
+            The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
+            specified as a sequence of:
+
+            Endianness (optional)
+                One of BE (big endian) or LE (little endian). Default is native endianness.
+
+            Data type
+                One of F (float), I (integer), or, rarely, UI (unsigned integer).
+
+            Sample size
+                One of 8, 16, 24, 32, 64.
+
+            Most available file formats only support a subset of these sample formats.
+
+            To obtain a list of audio data formats for a file format specified explicitly or by file name, specify '?' as the format name.
+
+            The format identifier optionally can be followed by @samplerate and /hexflags for the format.
+
+        --channels=channels
+            The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
+
+        --bit-rate=rate
+            The bit rate for formats like AAC. To obtain a list of valid bit rates, specify '?' as the rate. In practice, not all of these bit rates will be available for a
+            given format.
+
+        --quality=quality
+            The audio converter quality level between 0 (lowest) and 127 (highest).
+
     """
     # validate input
     if not text and not input_file:
@@ -247,7 +250,7 @@ def cmd(
     return cmd
 
 
-def run(args: Optional[List] = None, verbose: bool = False, **kwargs):
+def run(args: Optional[List] = None, **kwargs):
     """
     Execute a command given a list of arguments () outputted by `cmd`
     or by supplying the kwargs that `cmd` accepts
@@ -256,70 +259,143 @@ def run(args: Optional[List] = None, verbose: bool = False, **kwargs):
         args = cmd(**kwargs)
     subprocess.run(args)
 
-def _format_text(
-    phon: str,
-    dur: float,
-    freq: float,
-    is_silence: bool
-):  
+
+def phoneme_emphasis_from_velocity(
+    velocity: Optional[int],
+    velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
+) -> str:
+    """
+    Translate a midi velocity value (0-127) into a phoneme emphasis value ("", "1", or "2")
+    when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+    """
+    if not velocity:
+        return ""
+    if velocity > velocity_steps[1]:
+        return "2"
+    if velocity > velocity_steps[0]:
+        return "1"
+    return ""
+
+
+def phoneme_format(
+    phoneme: str,
+    duration: float,
+    frequency: float,
+    emphasis: int,
+    is_silence: bool,
+):
     """
     Format note text.
+    TODO: Handle intra-note modulation?
     """
     if is_silence:
-        return f"{SAY_PHONEME_SILENCE} {{D {dur:.2f}}}\n"
-    return f"{phon} {{D {dur:.2f}; P {freq}:0 {freq}:100}}\n"
+        return f"{SAY_PHONEME_SILENCE} {{D {duration}}}\n"
+    return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}\n"
 
-def text_from_note(
-    note: dict,
+
+def phoneme_text_from_note(
+    note: Union[int, str],  # accept a midi note or note name
+    type: str,
+    duration: float,
+    velocity: int,
     phoneme: str,
+    velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
     max_duration: int = SAY_PHONEME_MAX_DURATION,
     octave: Optional[int] = None,
-    sig_digits: int = 2,
+    sig_digits_duration: int = 2,
+    **kwargs,
 ) -> str:
     """
     Generate say text for an individual note
     """
-    # declare some helper vars
-    dur = note["duration"]
-    is_silence = note["type"] == "silence"
+    is_silence = type == "silence"
 
     # lookup frequency
     if not is_silence:
-        freq = midi_to_freq(note["note"])
+        # allow note names
+        frequency = midi_to_freq(note_to_midi(note))
         # octave adjustment
         if octave:
-            freq = freq_to_octave(freq, octave)
+            frequency = freq_to_octave(frequency, octave)
     else:
-        freq = None
+        frequency = None
+
+    # generate emphasis
+    emphasis = phoneme_emphasis_from_velocity(velocity, velocity_steps)
 
     # return one note if the duration is short enough
-    if dur <= max_duration:
-        return _format_text(phoneme, dur, freq, is_silence)
+    if duration <= max_duration:
+        return phoneme_format(phoneme, duration, frequency, emphasis, is_silence)
 
     # otherwise create multiple phonemes which add up to the max_duration
     texts = []
-    for dur_step in frange(max_duration, dur, max_duration, sig_digits):
-        texts.append(_format_text(phoneme, max_duration, freq, is_silence))
-    
+    for dur_step in frange(max_duration, duration, max_duration, sig_digits_duration):
+        text = phoneme_format(phoneme, max_duration, frequency, emphasis, is_silence)
+        texts.append(text)
+
     # add final step and return
-    texts.append(_format_text(phoneme, (dur - dur_step), freq, is_silence))
+    text = phoneme_format(
+        phoneme, (duration - dur_step), frequency, emphasis, is_silence
+    )
+    texts.append(text)
     return "".join(texts)
 
 
-def text_from_midi(
+def phoneme_text_from_midi(
     midi_file: str,
     phoneme: str,
+    randomize_phoneme: Optional[str] = None,
     max_duration: int = SAY_PHONEME_MAX_DURATION,
     loops: int = 1,
     octave: Optional[int] = None,
-    sig_digits: int = 5,
+    velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
+    sig_digits_duration: int = 5,
+    **kwargs,
 ) -> str:
     """
-    Generate a text file for input to say from a midi file, optionally looping it.
+    Generate a text blob for input to say from a midi file, optionally looping it.
     TODO: vary phonemes
     """
     text = "[[inpt TUNE]]\n"
     for _ in range(0, loops, 1):
         for note in midi.process(midi_file):
-            text += text_from_note(note, phoneme, max_duration, octave, sig_digits)
+            if randomize_phoneme:
+                if randomize_phoneme == "all":
+                    phoneme = random_phoneme()
+                else:
+                    voice, style = randomize_phoneme.split(":")
+                    phoneme = random_phoneme(voice, style)
+            text += phoneme_text_from_note(
+                phoneme=phoneme,
+                max_duration=max_duration,
+                octave=octave,
+                velocity_steps=velocity_steps,
+                sig_digits_duration=sig_digits_duration,
+                **note,
+            )
     return text
+
+
+def random_phoneme(
+    voice: Optional[str] = None,
+    style: Optional[str] = None,
+    choices: Optional[List[str]] = None,
+) -> str:
+    """ """
+    if choices:
+        return random.choice(choices)
+    if (style and not voice) or (voice and not style):
+        raise ValueError(
+            "To use `style`/`voice` randomization, both parameters must be supplied."
+        )
+    if style and voice:
+        voice = voice.title()  # allow for lowercase
+        try:
+            return random.choice(SAY_PHONEME_VOICE_CLASSES[voice][style])
+        except KeyError:
+            raise ValueError(
+                f"Invalid `voice` '{voice}' or `style` '{style}'. "
+                f"`voice` must be one of: {', '.join(SAY_TUNED_VOICES)}. "
+                f"`style` must be one of: {', '.join(SAY_PHONEME_CLASSES)}"
+            )
+    return random.choice(SAY_ALL_PHONEMES)
