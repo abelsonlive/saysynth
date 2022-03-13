@@ -1,6 +1,6 @@
 
 clean:
-	find . | grep -E "(__pycache__|\.pyc|\.pyo$|.egg-info)" | xargs rm -rf
+	find . | grep -E "(__pycache__|\.pyc|\.pyo|\.egg-info)" | xargs rm -rf
 
 test:
 	pytest -vv
