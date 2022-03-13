@@ -3,7 +3,7 @@ import sys
 import click
 
 from .. import say
-from ..constants import SAY_EMPHASIS_VELOCITY_STEPS, SAY_PHONEME_MAX_DURATION, SAY_TUNED_VOICES, SAY_PHONEME_CLASSES
+from ..constants import SAY_ALL_PHONEMES, SAY_EMPHASIS_VELOCITY_STEPS, SAY_PHONEME_MAX_DURATION, SAY_TUNED_VOICES, SAY_PHONEME_CLASSES
 
 
 @click.group()
@@ -18,7 +18,7 @@ def cli():
     required=False,
 )
 @click.option(
-    "-p", "--phoneme", default="m", help="The phoneme to use.", show_default=True
+    "-p", "--phoneme", default="m", help="The phoneme to use.", show_default=True, type=click.Choice(SAY_ALL_PHONEMES)
 )
 @click.option(
     "-rp", "--randomize-phoneme", show_default=True,
@@ -50,7 +50,7 @@ def cli():
     "-o",
     "--octave",
     type=int,
-    help="The number of octaves to adjust the pitch up or down",
+    help="The number of octaves to adjust the pitch up or down (eg: -o 1 or -o -1)",
 )
 @click.option(
     "-v",
@@ -66,11 +66,11 @@ def cli():
     "--randomize-velocity",
     type=int,
     nargs=2,
-    help="A min and max velocity value to apply to each phoneme",
+    help="Randomize a phoneme's emphasis by supplying a min and max midi velocity (eg: -rv 40 120)",
 )
 def mid(**kwargs):
     """
-    Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say.
+    Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say
     """
     text = say.phoneme_text_from_midi(**kwargs)
     output_file = kwargs.get("output_file")

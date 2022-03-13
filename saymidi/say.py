@@ -92,7 +92,7 @@ def cmd(
     sample_size: Optional[int] = 32,
     sample_rate: Optional[int] = 22050,
     quality: int = 127,
-    progres: bool = False,
+    progress: bool = False,
     interactive: bool = False,
     text_color: Optional[str] = None,
     bg_color: Optional[str] = None,
@@ -240,7 +240,7 @@ def cmd(
             cmd.extend(["-a", audio_device])
 
     # progress bar
-    if progres:
+    if progress:
         cmd.append("--progress")
 
     # interactivity
@@ -343,7 +343,7 @@ def phoneme_text_from_note(
 
 def phoneme_text_from_midi(
     midi_file: str,
-    phoneme: str,
+    phoneme: Optional[str] = None,
     randomize_phoneme: Optional[str] = None,
     max_duration: int = SAY_PHONEME_MAX_DURATION,
     loops: int = 1,
@@ -389,7 +389,13 @@ def random_phoneme(
     style: Optional[str] = None,
     choices: Optional[List[str]] = None,
 ) -> str:
-    """ """
+    """
+    Generate a random phoneme.
+    Args:
+        voice: Either Fred, Alex, or Veronica
+        style: Either drone, noise, or note
+        choices: A list of phonemes to choose from
+    """
     if choices:
         return random.choice(choices)
     if (style and not voice) or (voice and not style):
