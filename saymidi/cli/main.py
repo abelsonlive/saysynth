@@ -3,7 +3,7 @@ import sys
 import click
 
 from .. import say
-from ..constants import SAY_EMPHASIS_VELOCITY_STEPS, SAY_PHONEME_MAX_DURATION
+from ..constants import SAY_EMPHASIS_VELOCITY_STEPS, SAY_PHONEME_MAX_DURATION, SAY_TUNED_VOICES, SAY_PHONEME_CLASSES
 
 
 @click.group()
@@ -25,7 +25,9 @@ def cli():
     help=(
         "Randomize the phoneme for every note. " 
         "If `all` is passed, all phonemes will be used. "
-        "Alternatively pass a voice and style, eg: Fred:drone."
+        "Alternatively pass a voice and style, eg: Fred:drone. "
+        f"Valid voices include: {', '.join(SAY_TUNED_VOICES)}. "
+        f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)} "
     )
 )
 @click.option(
