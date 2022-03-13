@@ -349,6 +349,7 @@ def phoneme_text_from_midi(
     loops: int = 1,
     octave: Optional[int] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
+    randomize_velocity: Optional[Tuple[int, int]] = None,
     sig_digits_duration: int = 5,
     **kwargs,
 ) -> str:
@@ -359,12 +360,19 @@ def phoneme_text_from_midi(
     text = "[[inpt TUNE]]\n"
     for _ in range(0, loops, 1):
         for note in midi.process(midi_file):
+
+            # handle phoneme randomization
             if randomize_phoneme:
                 if randomize_phoneme == "all":
                     phoneme = random_phoneme()
                 else:
                     voice, style = randomize_phoneme.split(":")
                     phoneme = random_phoneme(voice, style)
+
+            # handle velocity randomization
+            if randomize_velocity:
+                note["velocity"] = midi.random_velocity(*randomize_velocity)
+
             text += phoneme_text_from_note(
                 phoneme=phoneme,
                 max_duration=max_duration,

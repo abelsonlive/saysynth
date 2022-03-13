@@ -21,7 +21,7 @@ def cli():
     "-p", "--phoneme", default="m", help="The phoneme to use.", show_default=True
 )
 @click.option(
-    "-r", "--randomize-phoneme", show_default=True,
+    "-rp", "--randomize-phoneme", show_default=True,
     help=(
         "Randomize the phoneme for every note. " 
         "If `all` is passed, all phonemes will be used. "
@@ -58,6 +58,13 @@ def cli():
     show_default=True,
     default=SAY_EMPHASIS_VELOCITY_STEPS,
     help="The midi velocity values at which to add emphasis to a phoneme",
+)
+@click.option(
+    "-rv",
+    "--randomize-velocity",
+    type=int,
+    nargs=2,
+    help="A min and max velocity value to apply to each phoneme",
 )
 def mid(**kwargs):
     """
