@@ -27,7 +27,7 @@ def cli():
         "If `all` is passed, all phonemes will be used. "
         "Alternatively pass a voice and style, eg: Fred:drone. "
         f"Valid voices include: {', '.join(SAY_TUNED_VOICES)}. "
-        f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)} "
+        f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
     )
 )
 @click.option(

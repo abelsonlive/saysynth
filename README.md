@@ -40,6 +40,7 @@ You can see the full list of options via `sm mid --help`. Happy droning!
 
 ## todo
 - [ ] more unit tests
+- [ ] come up with better name and release to PyPI
 - [ ] optionally run the say command in python rather than always piping out to `say`
 - [ ] drone generator that requires no midi file and accepts note names (eg. C3)
 - [ ] use threading to spawn multiple say commands to create polyphonic drones which are mostly in sync.
