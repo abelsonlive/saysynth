@@ -90,13 +90,17 @@ import os
 import subprocess
 from typing import Optional, List
 
+from . import midi
+from .utils import midi_to_freq, frange
 from .constants import (
     SAY_MAX_SAMPLE_RATE,
+    SAY_PHONEME_SILENCE,
     SAY_SAMPLE_SIZES,
     SAY_DATA_TYPES,
     SAY_ENDIANESS,
     SAY_EXECUTABLE,
     SAY_COLORS,
+    SAY_PHONEME_MAX_DURATION,
 )
 
 
@@ -116,12 +120,13 @@ def _gen_data_format_arg(
         )
     if sample_size not in SAY_SAMPLE_SIZES:
         raise ValueError(
-            'Invalid `sample_size`. Choose from: {", ".join(SAY_SAMPLE_SIZES)}'
+            f'Invalid `sample_size`. Choose from: {", ".join(SAY_SAMPLE_SIZES)}'
         )
 
     # allow pass passing sample rate as small number (eg: 24 -> 24000)
     if sample_rate < 1000:
         sample_rate *= 1000
+
     # don't allow a sample rate greater than the maximum
     if sample_rate > SAY_MAX_SAMPLE_RATE:
         sample_rate = SAY_MAX_SAMPLE_RATE
@@ -247,6 +252,63 @@ def run(args: Optional[List] = None, verbose: bool = False, **kwargs):
     """
     if not args:
         args = cmd(**kwargs)
-    if verbose:
-        print(f'Executing:\n\t{" ".join(args)}')
     subprocess.run(args)
+
+
+def text_from_note(
+    note: dict,
+    phoneme: str,
+    max_duration: int = SAY_PHONEME_MAX_DURATION,
+    octave: Optional[int] = None,
+    sig_digits: int = 2,
+) -> str:
+    """
+    Generate say text for an individual note
+    """
+    text_format = "{phon} {{D {dur:.2f}; P {freq}:0 {freq}:100}}\n"
+    dur = note["duration"]
+    if note["type"] != "silence":
+        freq = midi_to_freq(note["note"])
+        phon = phoneme
+    else:
+        freq = 0.0
+        phon = SAY_PHONEME_SILENCE
+    
+    # octave adjustment
+    if octave:
+        if octave < 0:
+            freq = freq * (1.0 / (abs(octave)*2.0))
+        else:
+            freq = freq * (octave * 2.0)
+
+    # return one note if the duration is short enough
+    if dur <= max_duration:
+        return text_format.format(phon=phon, dur=dur, freq=freq)
+
+    # otherwise return a list of phonemes for max duration
+    texts = []
+    for dur_step in frange(max_duration, dur, max_duration, sig_digits):
+        texts.append(text_format.format(phon=phon, dur=max_duration, freq=freq))
+    
+    # add final step and return
+    texts.append(text_format.format(phon=phon, dur=(dur - dur_step), freq=freq))
+    return "".join(texts)
+
+
+def text_from_midi(
+    midi_file: str,
+    phoneme: str,
+    max_duration: int = SAY_PHONEME_MAX_DURATION,
+    loops: int = 1,
+    octave: Optional[int] = None,
+    sig_digits: int = 5,
+) -> str:
+    """
+    Generate a text file for input to say from a midi file, optionally looping it.
+    TODO: vary phonemes
+    """
+    text = "[[inpt TUNE]]\n"
+    for _ in range(0, loops, 1):
+        for note in midi.process(midi_file):
+            text += text_from_note(note, phoneme, max_duration, octave, sig_digits)
+    return text
