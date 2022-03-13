@@ -1,6 +1,6 @@
 import os
 import mido
-from typing import Generator, Dict, List
+from typing import Generator, Dict, List, Any
 
 from .utils import midi_to_note
 
@@ -39,7 +39,7 @@ def load(midi_file: str) -> List[mido.Message]:
     return messages
 
 
-def process(midi_file: str) -> Generator[Dict, None, None]:
+def process(midi_file: str) -> Generator[Dict[str, Any], None, None]:
     """
     Load a midi file and yield say-friendly parameters
     """
@@ -53,7 +53,6 @@ def process(midi_file: str) -> Generator[Dict, None, None]:
         # we get a note off message
         if i > 0 and curr_msg.type == "note_off":
             if prev_msg.type != "note_on":
-                print(prev_msg, '|', curr_msg)
                 raise ValueError(
                     f"Overlapping note {midi_to_note(prev_msg.note)} found at message #{i} @ {total_time:.2f}s. "
                     "Only fully monophonic tracks are supported. "
