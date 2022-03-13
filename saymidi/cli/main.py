@@ -70,7 +70,7 @@ def cli():
 )
 def mid(**kwargs):
     """
-    Generate a text-file for input to saymidi play (or to pipe into say)
+    Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say.
     """
     text = say.phoneme_text_from_midi(**kwargs)
     output_file = kwargs.get("output_file")
