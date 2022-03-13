@@ -10,7 +10,7 @@ config = {
     "author_email": "hey@gltd.email",
     "description": "A soundfont generator for say",
     "url": "http://globally.ltd",
-    "entry_points": {"console_scripts": ["saymidi=saymidi.cli.main:cli"]},
+    "entry_points": {"console_scripts": ["saymidi=saymidi.cli.main:cli", "sm=saymidi.cli.main:cli"]},
 }
 
 setup(**config)
