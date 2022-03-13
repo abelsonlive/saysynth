@@ -90,8 +90,10 @@ import os
 import subprocess
 from typing import Optional, List
 
+from midi_utils import midi_to_freq, freq_to_octave
+
 from . import midi
-from .utils import midi_to_freq, frange, freq_to_octave
+from .utils import frange
 from .constants import (
     SAY_MAX_SAMPLE_RATE,
     SAY_PHONEME_SILENCE,

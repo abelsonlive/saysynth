@@ -7,7 +7,7 @@ import os
 import click
 
 from . import say
-from .utils import midi_to_note
+from midi_utils import midi_to_note
 
 
 def _generate_file(dir, midi, rate, voice, text):

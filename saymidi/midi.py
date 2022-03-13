@@ -2,7 +2,7 @@ import os
 import mido
 from typing import Generator, Dict, List, Any
 
-from .utils import midi_to_note
+from midi_utils import midi_to_note
 
 
 def load(midi_file: str) -> List[mido.Message]:

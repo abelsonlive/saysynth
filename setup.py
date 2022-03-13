@@ -5,7 +5,7 @@ config = {
     "name": "saymidi",
     "version": "0.0.1",
     "packages": find_packages(),
-    "install_requires": ["click"],
+    "install_requires": ["click", "mido", "midi-utils"],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
     "description": "A soundfont generator for say",
