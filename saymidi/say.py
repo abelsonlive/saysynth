@@ -21,6 +21,7 @@ from .constants import (
     SAY_PHONEME_CLASSES,
     SAY_ALL_PHONEMES,
     SAY_TUNED_VOICES,
+    SAY_TUNE_TAG,
     SAY_PHONEME_VOICE_CLASSES,
 )
 
@@ -286,7 +287,7 @@ def phoneme_format(
 ):
     """
     Format note text.
-    TODO: Handle intra-note modulation?
+    TODO: Handle intra-note modulation? Use volm tag for velocity?
     """
     if is_silence:
         return f"{SAY_PHONEME_SILENCE} {{D {duration}}}\n"
@@ -299,8 +300,10 @@ def phoneme_text_from_note(
     duration: float,
     velocity: int,
     phoneme: str,
+    randomize_phoneme: Optional[str] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
-    max_duration: int = SAY_PHONEME_MAX_DURATION,
+    randomize_velocity: Optional[Tuple[int, int]] = None,
+    max_phoneme_duration: int = SAY_PHONEME_MAX_DURATION,
     octave: Optional[int] = None,
     sig_digits_duration: int = 2,
     **kwargs,
@@ -320,17 +323,33 @@ def phoneme_text_from_note(
     else:
         frequency = None
 
+    # handle phoneme randomization
+    if randomize_phoneme:
+        if randomize_phoneme == "all":
+            phoneme = random_phoneme()
+        else:
+            voice, style = randomize_phoneme.split(":")
+            phoneme = random_phoneme(voice, style)
+
+    # handle velocity randomization
+    if randomize_velocity:
+        velocity = midi.random_velocity(*randomize_velocity)
+
     # generate emphasis
     emphasis = phoneme_emphasis_from_velocity(velocity, velocity_steps)
 
     # return one note if the duration is short enough
-    if duration <= max_duration:
+    if duration <= max_phoneme_duration:
         return phoneme_format(phoneme, duration, frequency, emphasis, is_silence)
 
-    # otherwise create multiple phonemes which add up to the max_duration
+    # otherwise create multiple phonemes which add up to the max_phoneme_duration
     texts = []
-    for dur_step in frange(max_duration, duration, max_duration, sig_digits_duration):
-        text = phoneme_format(phoneme, max_duration, frequency, emphasis, is_silence)
+    for dur_step in frange(
+        max_phoneme_duration, duration, max_phoneme_duration, sig_digits_duration
+    ):
+        text = phoneme_format(
+            phoneme, max_phoneme_duration, frequency, emphasis, is_silence
+        )
         texts.append(text)
 
     # add final step and return
@@ -345,7 +364,7 @@ def phoneme_text_from_midi(
     midi_file: str,
     phoneme: Optional[str] = None,
     randomize_phoneme: Optional[str] = None,
-    max_duration: int = SAY_PHONEME_MAX_DURATION,
+    max_phoneme_duration: int = SAY_PHONEME_MAX_DURATION,
     loops: int = 1,
     octave: Optional[int] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
@@ -357,27 +376,16 @@ def phoneme_text_from_midi(
     Generate a text blob for input to say from a midi file, optionally looping it.
     TODO: vary phonemes
     """
-    text = "[[inpt TUNE]]\n"
+    text = f"{SAY_TUNE_TAG}\n"
     for _ in range(0, loops, 1):
         for note in midi.process(midi_file):
-
-            # handle phoneme randomization
-            if randomize_phoneme:
-                if randomize_phoneme == "all":
-                    phoneme = random_phoneme()
-                else:
-                    voice, style = randomize_phoneme.split(":")
-                    phoneme = random_phoneme(voice, style)
-
-            # handle velocity randomization
-            if randomize_velocity:
-                note["velocity"] = midi.random_velocity(*randomize_velocity)
-
             text += phoneme_text_from_note(
                 phoneme=phoneme,
-                max_duration=max_duration,
+                max_phoneme_duration=max_phoneme_duration,
                 octave=octave,
                 velocity_steps=velocity_steps,
+                randomize_velocity=randomize_velocity,
+                randomize_phoneme=randomize_phoneme,
                 sig_digits_duration=sig_digits_duration,
                 **note,
             )

@@ -10,6 +10,9 @@ SAY_FILE_FORMATS = ["wav", "aiff"]
 # voices which respect [[TUNE]] input
 SAY_TUNED_VOICES = ["Alex", "Fred", "Victoria"]
 
+# opening tag for tuned input to say
+SAY_TUNE_TAG = "[[inpt TUNE]]"
+
 # colors which can used to style the interactive output
 SAY_COLORS = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 

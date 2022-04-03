@@ -13,7 +13,9 @@ Generate music with the say command. Sounds like this:
 
 ## usage 
 
-So far, there is one command `sm mid` which accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement. 
+### `sm mid`
+
+`sm mid` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement. 
 
 `sm mid` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
 
@@ -33,7 +35,19 @@ sm mid examples/arp.mid --phoneme m | say -v Fred
 
 Here, we pass in a midi file and generate a series pitches all with the phoneme `m`. `sm mid` fills in gaps between notes with silence using the `%` phoneme.
 
-You can see the full list of options via `sm mid --help`. Happy droning!
+You can see the full list of options via `sm mid --help`.
+
+### `sm drone`
+
+`sm drone` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic drone.
+
+Example:
+
+```
+sm drone D#3 -rp Fred:drone | say -v Fred & 
+```
+
+You can see the full list of options via `sm drone --help`.
 
 ## references
 
@@ -44,7 +58,7 @@ You can see the full list of options via `sm mid --help`. Happy droning!
 - [ ] more unit tests
 - [ ] come up with better name and release to PyPI
 - [ ] optionally run the say command in python rather than always piping out to `say`
-- [ ] drone generator that requires no midi file and accepts note names (eg. C3)
+- [x] drone generator that requires no midi file and accepts note names (eg. C3)
 - [ ] use threading to spawn multiple say commands to create polyphonic drones which are mostly in sync.
 
 ## ideas
