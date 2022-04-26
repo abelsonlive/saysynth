@@ -17,7 +17,7 @@ SAY_TUNE_TAG = "[[inpt TUNE]]"
 SAY_COLORS = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
 # values for --data-format to determine the endianess
-SAY_ENDIANESS = ["BI", "LI"]
+SAY_ENDIANESS = ["BE", "LE"]
 
 # values for --data-format to determine the data type
 SAY_DATA_TYPES = ["F", "I", "UI"]

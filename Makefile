@@ -10,3 +10,6 @@ lint:
 
 build: clean
 	pip install -e .
+
+kill-say:
+	pgrep say | xargs kill -9 

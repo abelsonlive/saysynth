@@ -224,11 +224,11 @@ def cmd(
     # output_file specific params
     if output_file:
         cmd.extend(["-o", output_file])
-        # always specify data format
-        cmd.append(
-            f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
-        )
-        cmd.append(f"--quality={quality}")
+        # # always specify data format
+        # cmd.append(
+        #     f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
+        # )
+        # cmd.append(f"--quality={quality}")
         if stereo:
             cmd.append(f"--channels=2")
     else:
@@ -258,7 +258,8 @@ def run(args: Optional[List] = None, **kwargs):
     """
     if not args:
         args = cmd(**kwargs)
-    subprocess.run(args)
+    # TODO: handle logging / errors
+    subprocess.run([str(a) for a in args])
 
 
 def phoneme_emphasis_from_velocity(
@@ -294,6 +295,31 @@ def phoneme_format(
     return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}\n"
 
 
+def _randomize_phoneme_params(
+    phoneme: str,
+    randomize_phoneme: bool,
+    velocity: int,
+    randomize_velocity: bool,
+    velocity_steps: Tuple[int, int],
+) -> Tuple[str, int, int]:
+
+    # handle phoneme randomization
+    if randomize_phoneme:
+        if randomize_phoneme == "all":
+            phoneme = random_phoneme()
+        else:
+            voice, style = randomize_phoneme.split(":")
+            phoneme = random_phoneme(voice, style)
+
+    # handle velocity randomization
+    if randomize_velocity:
+        velocity = midi.random_velocity(*randomize_velocity)
+
+    # generate emphasis
+    emphasis = phoneme_emphasis_from_velocity(velocity, velocity_steps)
+    return phoneme, velocity, emphasis
+
+
 def phoneme_text_from_note(
     note: Union[int, str],  # accept a midi note or note name
     type: str,
@@ -306,6 +332,7 @@ def phoneme_text_from_note(
     max_phoneme_duration: int = SAY_PHONEME_MAX_DURATION,
     octave: Optional[int] = None,
     sig_digits_duration: int = 2,
+    randomize_segments: bool = False,
     **kwargs,
 ) -> str:
     """
@@ -323,20 +350,9 @@ def phoneme_text_from_note(
     else:
         frequency = None
 
-    # handle phoneme randomization
-    if randomize_phoneme:
-        if randomize_phoneme == "all":
-            phoneme = random_phoneme()
-        else:
-            voice, style = randomize_phoneme.split(":")
-            phoneme = random_phoneme(voice, style)
-
-    # handle velocity randomization
-    if randomize_velocity:
-        velocity = midi.random_velocity(*randomize_velocity)
-
-    # generate emphasis
-    emphasis = phoneme_emphasis_from_velocity(velocity, velocity_steps)
+    phoneme, velocity, emphasis = _randomize_phoneme_params(
+        phoneme, randomize_phoneme, velocity, randomize_velocity, velocity_steps
+    )
 
     # return one note if the duration is short enough
     if duration <= max_phoneme_duration:
@@ -347,6 +363,13 @@ def phoneme_text_from_note(
     for dur_step in frange(
         max_phoneme_duration, duration, max_phoneme_duration, sig_digits_duration
     ):
+
+        # optionally randomize every segment.
+        if randomize_segments:
+            phoneme, velocity, emphasis = _randomize_phoneme_params(
+                phoneme, randomize_phoneme, velocity, randomize_velocity, velocity_steps
+            )
+
         text = phoneme_format(
             phoneme, max_phoneme_duration, frequency, emphasis, is_silence
         )
@@ -369,6 +392,7 @@ def phoneme_text_from_midi(
     octave: Optional[int] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
     randomize_velocity: Optional[Tuple[int, int]] = None,
+    randomize_segments: bool = False,
     sig_digits_duration: int = 5,
     **kwargs,
 ) -> str:
@@ -387,7 +411,7 @@ def phoneme_text_from_midi(
                 randomize_velocity=randomize_velocity,
                 randomize_phoneme=randomize_phoneme,
                 sig_digits_duration=sig_digits_duration,
-                **note,
+                randomize_segments=randomize_segments**note,
             )
     return text
 
