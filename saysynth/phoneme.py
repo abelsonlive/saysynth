@@ -47,7 +47,7 @@ def format_text(
     """
     if is_silence:
         return f"{SAY_PHONEME_SILENCE} {{D {duration}}}\n"
-    return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}\n"
+    return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}"
 
 
 def _get_phoneme_params(
@@ -77,10 +77,10 @@ def _get_phoneme_params(
 
 def text_from_note(
     note: Union[int, str],  # accept a midi note or note name
-    type: str,
     duration: float,
     velocity: int,
     phoneme: str,
+    type: str = "note",
     randomize_phoneme: Optional[str] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
     randomize_velocity: Optional[Tuple[int, int]] = None,
@@ -131,7 +131,34 @@ def text_from_note(
     # add final step and return
     text = format_text(phoneme, (duration - dur_step), frequency, emphasis, is_silence)
     texts.append(text)
-    return "".join(texts)
+    return "\n".join(texts)
+
+
+def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str:
+    """ 
+    Generate drone text from `text_from_note` options
+    """
+    # set each phonemes duration to the max phoneme duration
+    kwargs["duration"] = kwargs["phoneme_duration"]
+
+    loops = 0
+    duration = 0
+    drone_text = f"{SAY_TUNE_TAG}\n"
+    while True:
+        drone_text += f"{text_from_note(**kwargs)}\n"
+
+        # check for max loops
+        if phoneme_loops:
+            loops += 1
+            if loops >= phoneme_loops:
+                break
+
+        # check for max duration
+        if max_duration:
+            duration += kwargs["duration"]
+            if duration >= max_duration:
+                break
+    return drone_text
 
 
 def text_from_midi(

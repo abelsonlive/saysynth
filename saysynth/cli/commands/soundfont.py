@@ -108,5 +108,5 @@ def run(**kwargs):
         say.run(cmd)
         if not os.path.exists(output_file):
             raise RuntimeError(f"File {output_file} was not successfully created")
-        # cleanup tempfile
+        # cleansup tempfile
         os.remove(input_file_name)

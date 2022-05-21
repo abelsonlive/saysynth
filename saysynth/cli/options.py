@@ -94,3 +94,30 @@ voice_opt = click.option(
 )
 
 SAY_OPTIONS = [rate_opt, voice_opt]
+
+# Chord Options
+
+chord_opt = click.option(
+    "-c",
+    "--chord",
+    required=False,
+    type=str,
+    help="An optional name of a chord to build using the note as root.",
+)
+inversion_opt = click.option(
+    "-inv",
+    "--inversion",
+    default=[],
+    required=False,
+    type=lambda x: [int(i.strip()) for i in x.split(",")],
+    help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord.",
+)
+stack_opt = click.option(
+    "--stack",
+    default=0,
+    required=False,
+    type=int,
+    help="Stack a chord up (eg: '1' or '2') or down(eg: '-1' or '-2').",
+)
+
+CHORD_OPTIONS = [chord_opt, inversion_opt, stack_opt]
