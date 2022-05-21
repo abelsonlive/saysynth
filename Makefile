@@ -13,3 +13,7 @@ build: clean
 
 kill-say:
 	pgrep say | xargs kill -9 
+
+pypi: clean
+	python setup.py sdist
+	twine upload dist/*
