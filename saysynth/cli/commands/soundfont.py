@@ -5,15 +5,11 @@ import click
 from midi_utils import midi_to_note, note_to_midi, midi_scale
 from midi_utils import ROOT_TO_MIDI, SCALES
 
-from saymidi import say
-from saymidi import utils
-from saymidi.constants import (
-    SAY_ALL_PHONEMES,
-    SAY_EMPHASIS_VELOCITY_STEPS,
-    SAY_TUNED_VOICES,
-    SAY_PHONEME_CLASSES,
+from saysynth import say, phoneme, utils
+from saysynth.constants import (
     SAY_TUNE_TAG,
 )
+from saysynth.cli.options import SAY_OPTIONS, group_options, VELOCITY_OPTIONS, PHONEME_OPTIONS
 
 @click.command()
 @click.option(
@@ -30,25 +26,15 @@ from saymidi.constants import (
 @click.option(
     "-c",
     "--scale",
-    type=click.choice(SCALES),
+    type=click.Choice(SCALES),
     default="minor",
     show_default=True,
     help="Scale name to use",
 )
 @click.option(
-    "-k", "--key", type=ROOT_TO_MIDI.keys(), default="C", show_default=True, help="Root note of scale"
+    "-k", "--key", type=click.Choice(ROOT_TO_MIDI.keys()), default="C", show_default=True, help="Root note of scale"
 )
-@click.option(
-    "-r", "--rate", type=int, default=70, show_default=True, help="Rate to speak at"
-)
-@click.option(
-    "-v",
-    "--voice",
-    type=click.Choice(SAY_TUNED_VOICES),
-    default="Victoria",
-    show_default=True,
-    help="Voice to use",
-)
+@group_options(*SAY_OPTIONS)
 @click.option(
     "-o",
     "--output-dir",
@@ -65,26 +51,7 @@ from saymidi.constants import (
     show_default=True,
     help="Format of each note's file.",
 )
-@click.option(
-    "-p",
-    "--phoneme",
-    default="m",
-    help="The phoneme to use.",
-    show_default=True,
-    type=click.Choice(SAY_ALL_PHONEMES),
-)
-@click.option(
-    "-rp",
-    "--randomize-phoneme",
-    show_default=True,
-    help=(
-        "Randomize the phoneme for every note. "
-        "If `all` is passed, all phonemes will be used. "
-        "Alternatively pass a voice and style, eg: Fred:drone. "
-        f"Valid voices include: {', '.join(SAY_TUNED_VOICES)}. "
-        f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
-    ),
-)
+@group_options(*PHONEME_OPTIONS)
 @click.option(
     "-d",
     "--duration",
@@ -92,30 +59,7 @@ from saymidi.constants import (
     type=int,
     help="The duration each note of the soundfont in milliseconds.",
 )
-@click.option(
-    "-vl",
-    "--velocity",
-    type=int,
-    show_default=True,
-    default=100,
-    help="The midi velocity value to use for each note.",
-)
-@click.option(
-    "-vs",
-    "--velocity-steps",
-    type=int,
-    nargs=2,
-    show_default=True,
-    default=SAY_EMPHASIS_VELOCITY_STEPS,
-    help="The midi velocity values at which to add emphasis to a note",
-)
-@click.option(
-    "-rv",
-    "--randomize-velocity",
-    type=int,
-    nargs=2,
-    help="Randomize a note's emphasis by supplying a min and max midi velocity (eg: -rv 40 120)",
-)
+@group_options(*VELOCITY_OPTIONS)
 @click.option(
     "-rs",
     "--randomize-segments",
@@ -123,7 +67,7 @@ from saymidi.constants import (
     default=False,
     help="Randomize every segment of a note. Only applies when --randomize-velocity and --randomize-phoneme are set.",
 )
-def exec(**kwargs):
+def run(**kwargs):
     """
     Given a scale and other parameters, generate a soundfont of each note as an .aiff or .wav file.
     """
@@ -153,7 +97,7 @@ def exec(**kwargs):
         # generate input file of text
         input_file_name = utils.make_tempfile()
         with open(input_file_name, "w") as f:
-            f.write(f"{SAY_TUNE_TAG}\n{say.phoneme_text_from_note(**kwargs)}")
+            f.write(f"{SAY_TUNE_TAG}\n{phoneme.text_from_note(**kwargs)}")
         cmd = say.cmd(
             input_file=input_file_name,
             voice=kwargs["voice"],

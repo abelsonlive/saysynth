@@ -2,8 +2,8 @@ from setuptools import setup, find_packages
 
 
 config = {
-    "name": "saymidi",
-    "version": "0.0.3",
+    "name": "saysynth",
+    "version": "0.0.4",
     "packages": find_packages(),
     "install_requires": ["click", "mido", "midi-utils"],
     "author": "Brian Abelson",
@@ -11,7 +11,7 @@ config = {
     "description": "A musical generator for say",
     "url": "http://globally.ltd",
     "entry_points": {
-        "console_scripts": ["saymidi=saymidi.cli.main:cli", "sm=saymidi.cli.main:cli"]
+        "console_scripts": ["saysynth=saysynth.cli:main", "sy=saysynth.cli:main"]
     },
 }
 

@@ -6,7 +6,7 @@ test:
 	pytest -vv
 
 lint:
-	black saymidi/*.py saymidi/*/*.py scripts/*.py tests/*.py *.py
+	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
 
 build: clean
 	pip install -e .
