@@ -56,9 +56,9 @@ You can see the full list of options via `sm drone --help`.
 
 ## todo
 - [ ] more unit tests
+- [x] cleanup cli module
 - [ ] come up with better name and release to PyPI
 - [ ] optionally run the say command in python rather than always piping out to `say`
-- [x] drone generator that requires no midi file and accepts note names (eg. C3)
 - [ ] use threading to spawn multiple say commands to create polyphonic drones which are mostly in sync.
 
 ## ideas
