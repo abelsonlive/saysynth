@@ -1,4 +1,4 @@
-from argparse import ArgumentError
+
 import click
 import os
 
@@ -11,7 +11,7 @@ COMMAND_NAMES = [
 ]
 
 
-class CLI(click.MultiCommand):
+class SaySynthCLI(click.MultiCommand):
     commands = COMMAND_NAMES
 
     def list_commands(self, ctx):
@@ -19,7 +19,7 @@ class CLI(click.MultiCommand):
 
     def get_command(self, ctx, name):
         if name not in self.commands:
-            raise ArgumentError(f"Invalid command name: {name}")
+            raise ValueError(f"Invalid command name: {name}")
         ns = {}
         fn = os.path.join(COMMANDS_FOLDER, name + ".py")
         with open(fn) as f:
@@ -28,7 +28,7 @@ class CLI(click.MultiCommand):
         return ns[COMMAND_METHOD]
 
 
-main = CLI(help="Make the `say` command a synthesizer")
+main = SaySynthCLI(help="Make the `say` command a synthesizer")
 
 if __name__ == "__main__":
     main()

@@ -55,12 +55,15 @@ You can see the full list of options via `sy drone --help`.
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
 ## todo
+- [x] optionally run the say command in python rather than always piping out to `say`
+- [ ] chord generation for drone
+- [ ] sequence command via yaml configuration
 - [ ] more unit tests
-- [ ] come up with better name and release to PyPI
-- [ ] optionally run the say command in python rather than always piping out to `say`
+- [ ] better logging of interactive text across threads
 - [ ] use threading to spawn multiple say commands to create polyphonic drones which are mostly in sync.
 
 ## ideas
 - use pedalboard / guitarboard for realtime audio processing?
   * https://github.com/spotify/pedalboard
   * https://github.com/stefanobazzi/guitarboard
+ 

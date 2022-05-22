@@ -1,5 +1,8 @@
 import click
+
+from midi_utils.constants import CHORDS
 from saysynth.constants import (
+    SAY_COLORS,
     SAY_EMPHASIS_VELOCITY_STEPS,
     SAY_ALL_PHONEMES,
     SAY_TUNED_VOICES,
@@ -46,7 +49,7 @@ phoneme_duration_opt = click.option(
     default=SAY_PHONEME_MAX_DURATION,
     show_default=True,
     type=int,
-    help="The max duration (in milliseconds) of an individual phoneme",
+    help="The max duration in ms of an individual phoneme",
 )
 
 PHONEME_OPTIONS = [phoneme_opt, randomize_phoneme_opt, phoneme_duration_opt]
@@ -88,12 +91,98 @@ voice_opt = click.option(
     "-v",
     "--voice",
     type=click.Choice(SAY_TUNED_VOICES),
-    default="Victoria",
+    default="Fred",
     show_default=True,
     help="Voice to use",
 )
+# input_file_opt = click.option(
+#     '-i',
+#     "--input-file",
+#     type=click.File(mode = "w"),
+#     help="File to read text input from"
+# )
+output_file_opt = click.option(
+    "-ao",
+    "--audio-output-file",
+    type=str,
+    help="File to write audio output to",
+)
+audio_device_opt = click.option(
+    "-ad",
+    "--audio-device",
+    type=str,
+    help="Name of the audio device to send the signal to",
+)
+networks_send_opt = click.option(
+    "-ns", "--network-send", type=str, help="Network address to send the signal to"
+)
+stereo_opt = click.option(
+    "-st",
+    "--stereo",
+    is_flag=True,
+    default=False,
+    help="Whether or not to generate a stereo signal",
+)
+sample_size_opt = click.option(
+    "-ss",
+    "--sample-size",
+    type=int,
+    default=32,
+    help="Sample size of the signal (1:32)",
+)
+sample_rate_opt = click.option(
+    "-sr",
+    "--sample-rate",
+    type=int,
+    default=22050,
+    help="Sample rate of the signal (0:22050)",
+)
+quality_opt = click.option(
+    "-q", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
+)
+progress_bar_opt = click.option(
+    "-pg",
+    "--progress",
+    is_flag=True,
+    default=False,
+    help="Whether or not to display an interactive progress bar",
+)
+interactive_opt = click.option(
+    "-in",
+    "--interactive",
+    is_flag=True,
+    default=False,
+    help="Whether or not to display highlighted text",
+)
+text_color_opt = click.option(
+    "-tc",
+    "--text-color",
+    type=click.Choice(SAY_COLORS),
+    help="The text color to use when displaying highlighted text",
+)
+bg_color_opt = click.option(
+    "-bc",
+    "--bg-color",
+    type=click.Choice(SAY_COLORS),
+    help="The background color to use when displaying highlighted text",
+)
 
-SAY_OPTIONS = [rate_opt, voice_opt]
+
+SAY_OPTIONS = [
+    rate_opt,
+    voice_opt,
+    output_file_opt,
+    audio_device_opt,
+    networks_send_opt,
+    stereo_opt,
+    sample_size_opt,
+    sample_rate_opt,
+    quality_opt,
+    progress_bar_opt,
+    interactive_opt,
+    text_color_opt,
+    bg_color_opt,
+]
 
 # Chord Options
 
@@ -101,11 +190,11 @@ chord_opt = click.option(
     "-c",
     "--chord",
     required=False,
-    type=str,
+    type=click.Choice([c.lower() for c in CHORDS.keys()]),
     help="An optional name of a chord to build using the note as root.",
 )
 inversion_opt = click.option(
-    "-inv",
+    "-nv",
     "--inversion",
     default=[],
     required=False,
@@ -113,6 +202,7 @@ inversion_opt = click.option(
     help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord.",
 )
 stack_opt = click.option(
+    "-k",
     "--stack",
     default=0,
     required=False,

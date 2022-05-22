@@ -135,7 +135,7 @@ def text_from_note(
 
 
 def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str:
-    """ 
+    """
     Generate drone text from `text_from_note` options
     """
     # set each phonemes duration to the max phoneme duration
@@ -189,7 +189,8 @@ def text_from_midi(
                 randomize_velocity=randomize_velocity,
                 randomize_phoneme=randomize_phoneme,
                 sig_digits_duration=sig_digits_duration,
-                randomize_segments=randomize_segments**note,
+                randomize_segments=randomize_segments,
+                **note,
             )
     return text
 

@@ -69,7 +69,7 @@ def cmd(
     voice: Optional[str] = None,
     rate: Optional[int] = None,
     input_file: Optional[str] = None,
-    output_file: Optional[str] = None,
+    audio_output_file: Optional[str] = None,
     service_name: Optional[str] = None,
     network_send: Optional[str] = None,
     audio_device: Optional[str] = None,
@@ -84,6 +84,7 @@ def cmd(
     text_color: Optional[str] = None,
     bg_color: Optional[str] = None,
     executable: str = SAY_EXECUTABLE,
+    **kwargs,
 ) -> List:
     """
     A python wrapper around the say command.
@@ -185,10 +186,10 @@ def cmd(
             raise ValueError("`input_file`: {input_file} does not exist!")
 
     # verify file_format:
-    if output_file:
+    if audio_output_file:
         if not (
-            output_file.lower().endswith(".wav")
-            or output_file.lower().endswith(".aiff")
+            audio_output_file.lower().endswith(".wav")
+            or audio_output_file.lower().endswith(".aiff")
         ):
             raise ValueError("`output_file` must be of type .wav or .aiff")
 
@@ -208,8 +209,8 @@ def cmd(
         cmd.extend(["-r", rate])
 
     # output_file specific params
-    if output_file:
-        cmd.extend(["-o", output_file])
+    if audio_output_file:
+        cmd.extend(["-o", audio_output_file])
         # # always specify data format
         # cmd.append(
         #     f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
