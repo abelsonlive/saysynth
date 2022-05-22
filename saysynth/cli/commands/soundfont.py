@@ -9,7 +9,7 @@ from saysynth import say, phoneme, utils
 from saysynth.constants import (
     SAY_TUNE_TAG,
 )
-from saysynth.cli.options import SAY_OPTIONS, group_options, VELOCITY_OPTIONS, PHONEME_OPTIONS
+from saysynth.cli.options import group_options, VELOCITY_OPTIONS, PHONEME_OPTIONS, voice_opt, rate_opt
 
 @click.command()
 @click.option(
@@ -34,7 +34,7 @@ from saysynth.cli.options import SAY_OPTIONS, group_options, VELOCITY_OPTIONS, P
 @click.option(
     "-k", "--key", type=click.Choice(ROOT_TO_MIDI.keys()), default="C", show_default=True, help="Root note of scale"
 )
-@group_options(*SAY_OPTIONS)
+@group_options(voice_opt, rate_opt)
 @click.option(
     "-o",
     "--output-dir",
