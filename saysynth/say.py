@@ -2,6 +2,7 @@ import os
 import subprocess
 from typing import Optional, List
 
+from . import utils
 from .constants import (
     SAY_MAX_SAMPLE_RATE,
     SAY_SAMPLE_SIZES,
@@ -174,9 +175,8 @@ def cmd(
             The audio converter quality level between 0 (lowest) and 127 (highest).
 
     """
-    # validate input
     if not text and not input_file:
-        raise ValueError("Must provide an input `string` or `input_file`")
+        raise ValueError("Must provide `text` or `input_file`")
 
     # override text if input file is provided
     elif input_file:
@@ -238,12 +238,25 @@ def cmd(
     return cmd
 
 
-def run(args: Optional[List] = None, **kwargs):
+def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     """
     Execute a command given a list of arguments () outputted by `cmd`
     or by supplying the kwargs that `cmd` accepts
     """
+    # write text as input file
+    tempfile = None
+    if kwargs.get("text") and use_tempfile:
+        text = kwargs.pop("text")
+        tempfile = utils.make_tempfile()
+        with open(tempfile, "w") as f:
+            f.write(text)
+        kwargs["input_file"] = tempfile
+
     if not args:
         args = cmd(**kwargs)
     # TODO: handle logging / errors
-    subprocess.run([str(a) for a in args])
+    try:
+        subprocess.run([str(a) for a in args])
+    finally:
+        if tempfile:
+            os.remove(tempfile)

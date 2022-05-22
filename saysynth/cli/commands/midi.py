@@ -3,8 +3,8 @@ import sys
 
 import click
 
-from saysynth import phoneme, utils, say
-from saysynth.cli.options import PHONEME_OPTIONS, group_options, randomize_velocity_opt, velocity_steps_opt, SAY_OPTIONS
+from saysynth import phoneme, say
+from saysynth.cli.options import PHONEME_OPTIONS, group_options, randomize_velocity_opt, velocity_steps_opt, SAY_OPTIONS, prepare_options_for_say
 
 # # # ##
 # Midi #
@@ -57,17 +57,6 @@ def run(**kwargs):
         sys.stdout.write(text)
         sys.exit(0)
 
-    # handle some param edge cases
-    rp = kwargs.get('randomize_phoneme') 
-    if rp and ":" in rp:
-        kwargs['voice'] = rp.split(':')[0].strip().title()
-
-    # write text to tempfile and execute say
-    input_file_name = utils.make_tempfile()
-    with open(input_file_name, "w") as f:
-        f.write(text)
-    kwargs['input_file'] = input_file_name
-    try:
-        say.run(**kwargs)
-    finally:
-        os.remove(input_file_name)
+    # execute say
+    kwargs = prepare_options_for_say(text, **kwargs)
+    say.run(**kwargs)
