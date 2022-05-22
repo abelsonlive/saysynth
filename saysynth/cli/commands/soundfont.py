@@ -26,7 +26,7 @@ from saysynth.cli.options import group_options, VELOCITY_OPTIONS, PHONEME_OPTION
 @click.option(
     "-c",
     "--scale",
-    type=click.Choice(SCALES),
+    type=click.Choice([s.lower() for s in SCALES]),
     default="minor",
     show_default=True,
     help="Scale name to use",
@@ -89,10 +89,10 @@ def run(**kwargs):
         kwargs["midi"] = midi
         kwargs["note"] = midi_to_note(midi)
 
-        # generate output file name
-        output_file = os.path.join(
+        # generate audio output file name
+        audio_output_file = os.path.join(
             kwargs["output_dir"],
-            f"{midi:02d}-{kwargs['note']}-{kwargs['voice'].lower()}-{kwargs['rate']}.{kwargs['format']}",
+            f"{kwargs['voice'].lower()}-{kwargs['rate']}-{midi:02d}.{kwargs['format']}",
         )
         # generate input file of text
         input_file_name = utils.make_tempfile()
@@ -102,11 +102,10 @@ def run(**kwargs):
             input_file=input_file_name,
             voice=kwargs["voice"],
             rate=kwargs["rate"],
-            output_file=output_file,
+            audio_output_file=audio_output_file,
         )
-        click.echo(f'Executing: {" ".join([str(p) for p in cmd])}')
         say.run(cmd)
-        if not os.path.exists(output_file):
-            raise RuntimeError(f"File {output_file} was not successfully created")
+        if not os.path.exists(audio_output_file):
+            raise RuntimeError(f"File {audio_output_file} was not successfully created")
         # cleansup tempfile
         os.remove(input_file_name)

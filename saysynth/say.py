@@ -210,10 +210,10 @@ def cmd(
         # cmd.append(
         #     f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
         # )
-        cmd.append(f"--quality={quality}")
         if stereo:
             cmd.append(f"--channels=2")
     else:
+        cmd.append(f"--quality={quality}")
         # handle network output if output file is not specified
         if service_name:
             cmd.extend(["-n", service_name])
@@ -250,12 +250,7 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
         args = cmd(**kwargs)
     try:
         p = subprocess.Popen(args, stdout=subprocess.PIPE)
-        if not kwargs.get('interactive'):
-            p.wait()
-        while True:
-            for line in p.stdout.readline().decode('utf-8').split('\n'):
-                sys.stdout.write(line + "\n")
-
+        p.wait()
     finally:
         if tempfile:
             os.remove(tempfile)

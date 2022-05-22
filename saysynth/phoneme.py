@@ -76,7 +76,7 @@ def _get_phoneme_params(
 
 
 def text_from_note(
-    note: Union[int, str],  # accept a midi note or note name
+    note: Union[int, str],
     duration: float,
     velocity: int,
     phoneme: str,
@@ -133,18 +133,23 @@ def text_from_note(
     texts.append(text)
     return f" ".join(texts) + " "
 
-def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str:
+def drone_from_note(    
+    note: Union[int, str],
+    velocity: int = 100,
+    phoneme: str = "m", 
+    **kwargs) -> str:
     """
     Generate drone text from `text_from_note` options
     """
     # set each phonemes duration to the max phoneme duration
-    kwargs["duration"] = kwargs["phoneme_duration"]
-
+    duration = kwargs["phoneme_duration"]
+    max_duration = kwargs.get('max_duration')
+    phoneme_loops = kwargs.get('phoneme_loops')
     loops = 0
-    duration = 0
+    total_duration = 0
     drone_text = f"{SAY_TUNE_TAG} "
     while True:
-        drone_text += f"{text_from_note(**kwargs)} "
+        drone_text += f"{text_from_note(note, duration, velocity, phoneme, **kwargs)} "
 
         # check for max loops
         if phoneme_loops:
@@ -154,8 +159,8 @@ def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str
 
         # check for max duration
         if max_duration:
-            duration += kwargs["duration"]
-            if duration >= max_duration:
+            total_duration += duration
+            if total_duration >= max_duration:
                 break
     return drone_text
 

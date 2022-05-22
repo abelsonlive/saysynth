@@ -1,9 +1,12 @@
 import os
+import copy
 import sys
+from multiprocessing import Pool
 
 import click
 
-from saysynth import phoneme, utils, say
+from midi_utils import chord
+from saysynth import phoneme, say
 from saysynth.cli.options import CHORD_OPTIONS, PHONEME_OPTIONS, SAY_OPTIONS, VELOCITY_OPTIONS, group_options, prepare_options_for_say
 
 
@@ -53,14 +56,24 @@ def run(**kwargs):
         if output_file:
             with open(output_file, "w") as f:
                 f.write(text)
-            sys.exit(0)
 
         # if we're not executing say, write text to stdout
-        if not kwargs.get('exec'):
+        elif not kwargs.get('exec'):
             sys.stdout.write(text)
-            sys.exit(0)
 
-        # execute say
-        kwargs = prepare_options_for_say(text, **kwargs)
-        say.run(**kwargs)
-        sys.exit(0)
+        else:
+            # execute say
+            kwargs = prepare_options_for_say(text, **kwargs)
+            say.run(**kwargs)
+
+    # spawn multiple commands, one per note in the chord
+    else:
+        kwargs['root'] = kwargs.pop('note')
+        commands = []
+        for note in chord.midi_chord(**kwargs):
+            print(kwargs)
+            cmd_kwargs = copy.copy(kwargs)
+            cmd_kwargs['text'] = phoneme.drone_from_note(note, type="note", **kwargs)
+            commands.append(cmd_kwargs)
+        print(commands)
+

@@ -210,7 +210,7 @@ inversion_opt = click.option(
     "--inversion",
     default=[],
     required=False,
-    type=lambda x: [int(i.strip()) for i in x.split(",")],
+    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
     help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord.",
 )
 stack_opt = click.option(
