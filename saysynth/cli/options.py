@@ -168,12 +168,14 @@ text_color_opt = click.option(
     "-tc",
     "--text-color",
     type=click.Choice(SAY_COLORS),
+    default="white",
     help="The text color to use when displaying highlighted text",
 )
 bg_color_opt = click.option(
     "-bc",
     "--bg-color",
     type=click.Choice(SAY_COLORS),
+    default="black",
     help="The background color to use when displaying highlighted text",
 )
 

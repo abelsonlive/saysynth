@@ -1,4 +1,5 @@
 import os
+import sys
 import subprocess
 from typing import Optional, List
 
@@ -43,27 +44,21 @@ def _gen_data_format_arg(
     return f"{endianess}{data_type}{sample_size}@{int(sample_rate)}"
 
 
-def _gen_interactive_arg(interactive: bool, text_color: str, bg_color: str):
+def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
     """
     Generate a string to pass to --interactive
     """
     if bg_color and not text_color:
         text_color = "white"  # default text color if only background is supplied
-
-    # if both bg_color and text are supplied, assume interactivity
-    if text_color and bg_color:
-        if text_color not in SAY_COLORS:
-            raise ValueError(
-                f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}'
-            )
-        if bg_color not in SAY_COLORS:
-            raise ValueError(
-                f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}'
-            )
-        return "--interactive={text_color}/{bg_color}"
-    if interactive:
-        return "--interactive"
-
+    if text_color not in SAY_COLORS:
+        raise ValueError(
+            f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}'
+        )
+    if bg_color not in SAY_COLORS:
+        raise ValueError(
+            f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}'
+        )
+    return f"--interactive={text_color}/{bg_color}"
 
 def cmd(
     text: Optional[str] = None,
@@ -215,7 +210,7 @@ def cmd(
         # cmd.append(
         #     f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
         # )
-        # cmd.append(f"--quality={quality}")
+        cmd.append(f"--quality={quality}")
         if stereo:
             cmd.append(f"--channels=2")
     else:
@@ -232,10 +227,9 @@ def cmd(
         cmd.append("--progress")
 
     # interactivity
-    interactive_arg = _gen_interactive_arg(interactive, text_color, bg_color)
-    if interactive_arg:
-        cmd.append(interactive_arg)
-    return cmd
+    if interactive:
+        cmd.append(_gen_interactive_arg(text_color, bg_color))
+    return [str(a) for a in cmd]
 
 
 def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
@@ -254,9 +248,10 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
 
     if not args:
         args = cmd(**kwargs)
-    # TODO: handle logging / errors
     try:
-        subprocess.run([str(a) for a in args])
+        p = subprocess.Popen(args, stdout=subprocess.PIPE)
+        while True:
+            sys.stdout.write(p.stdout.readline().decode('utf-8'))
     finally:
         if tempfile:
             os.remove(tempfile)

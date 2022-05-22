@@ -46,7 +46,7 @@ def format_text(
     TODO: Handle intra-note modulation? Use volm tag for velocity?
     """
     if is_silence:
-        return f"{SAY_PHONEME_SILENCE} {{D {duration}}}\n"
+        return f"{SAY_PHONEME_SILENCE} {{D {duration}}}"
     return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}"
 
 

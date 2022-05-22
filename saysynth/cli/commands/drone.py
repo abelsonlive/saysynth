@@ -63,3 +63,4 @@ def run(**kwargs):
         # execute say
         kwargs = prepare_options_for_say(text, **kwargs)
         say.run(**kwargs)
+        sys.exit(0)
