@@ -43,7 +43,7 @@ def run(**kwargs):
     """
 
     # generate the text
-    text = phoneme.text_from_midi(**kwargs)
+    text = phoneme.text_from_midi(**kwargs).replace("\n", " ")
 
     # handle writing text to file
     output_file = kwargs.get("output_file")

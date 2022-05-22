@@ -131,8 +131,7 @@ def text_from_note(
     # add final step and return
     text = format_text(phoneme, (duration - dur_step), frequency, emphasis, is_silence)
     texts.append(text)
-    return "\n".join(texts)
-
+    return f" ".join(texts) + " "
 
 def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str:
     """
@@ -143,9 +142,9 @@ def drone_from_note(max_duration=1_000_000, phoneme_loops=None, **kwargs) -> str
 
     loops = 0
     duration = 0
-    drone_text = f"{SAY_TUNE_TAG}\n"
+    drone_text = f"{SAY_TUNE_TAG} "
     while True:
-        drone_text += f"{text_from_note(**kwargs)}\n"
+        drone_text += f"{text_from_note(**kwargs)} "
 
         # check for max loops
         if phoneme_loops:

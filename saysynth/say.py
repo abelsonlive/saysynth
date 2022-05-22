@@ -250,8 +250,12 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
         args = cmd(**kwargs)
     try:
         p = subprocess.Popen(args, stdout=subprocess.PIPE)
+        if not kwargs.get('interactive'):
+            p.wait()
         while True:
-            sys.stdout.write(p.stdout.readline().decode('utf-8'))
+            for line in p.stdout.readline().decode('utf-8').split('\n'):
+                sys.stdout.write(line + "\n")
+
     finally:
         if tempfile:
             os.remove(tempfile)

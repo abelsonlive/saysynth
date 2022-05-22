@@ -11,7 +11,7 @@ lint:
 build: clean
 	pip install -e .
 
-kill-say:
+stop:
 	pgrep say | xargs kill -9 
 
 pypi:
