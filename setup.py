@@ -1,11 +1,10 @@
 from setuptools import setup, find_packages
 
-
 config = {
     "name": "saysynth",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "packages": find_packages(),
-    "install_requires": ["click", "mido", "midi-utils"],
+    "install_requires": ["charset-normalizer", "click", "mido", "midi-utils"],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
     "description": "A musical generator for say",
