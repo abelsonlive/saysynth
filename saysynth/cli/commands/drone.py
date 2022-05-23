@@ -71,9 +71,7 @@ def run(**kwargs):
         kwargs['root'] = kwargs.pop('note')
         commands = []
         for note in chord.midi_chord(**kwargs):
-            print(kwargs)
             cmd_kwargs = copy.copy(kwargs)
             cmd_kwargs['text'] = phoneme.drone_from_note(note, type="note", **kwargs)
             commands.append(cmd_kwargs)
-        print(commands)
-
+        say.spawn(commands)

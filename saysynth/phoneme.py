@@ -133,18 +133,17 @@ def text_from_note(
     texts.append(text)
     return f" ".join(texts) + " "
 
-def drone_from_note(    
-    note: Union[int, str],
-    velocity: int = 100,
-    phoneme: str = "m", 
-    **kwargs) -> str:
+
+def drone_from_note(
+    note: Union[int, str], velocity: int = 100, phoneme: str = "m", **kwargs
+) -> str:
     """
     Generate drone text from `text_from_note` options
     """
     # set each phonemes duration to the max phoneme duration
     duration = kwargs["phoneme_duration"]
-    max_duration = kwargs.get('max_duration')
-    phoneme_loops = kwargs.get('phoneme_loops')
+    max_duration = kwargs.get("max_duration")
+    phoneme_loops = kwargs.get("phoneme_loops")
     loops = 0
     total_duration = 0
     drone_text = f"{SAY_TUNE_TAG} "
@@ -182,7 +181,7 @@ def text_from_midi(
     Generate a text blob for input to say from a midi file, optionally looping it.
     TODO: vary phonemes
     """
-    text = f"{SAY_TUNE_TAG}\n"
+    text = f"{SAY_TUNE_TAG} "
     for _ in range(0, loops, 1):
         for note in midi.process(midi_file):
             text += text_from_note(

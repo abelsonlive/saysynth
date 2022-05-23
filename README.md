@@ -55,11 +55,12 @@ You can see the full list of options via `sy drone --help`.
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
 ## todo
-- [ ] chord generation for drone
-- [ ] velocity changes say volume setting
+- [ ] attack/decay via say volume setting
+- [ ] velocity changes via say volume setting
 - [ ] sequence command via yaml configuration
 - [ ] more unit tests
-- [ ] better logging of interactive text across threads
+- [ ] what to log?
+- [x] chord generation for drone
 
 ## ideas
 - use pedalboard / guitarboard for realtime audio processing?

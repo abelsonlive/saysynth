@@ -1,7 +1,8 @@
 import os
-import sys
+from multiprocessing import Pool
 import subprocess
-from typing import Optional, List
+from this import d
+from typing import Optional, List, Dict, Any
 
 from . import utils
 from .constants import (
@@ -51,14 +52,11 @@ def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
     if bg_color and not text_color:
         text_color = "white"  # default text color if only background is supplied
     if text_color not in SAY_COLORS:
-        raise ValueError(
-            f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}'
-        )
+        raise ValueError(f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}')
     if bg_color not in SAY_COLORS:
-        raise ValueError(
-            f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}'
-        )
+        raise ValueError(f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}')
     return f"--interactive={text_color}/{bg_color}"
+
 
 def cmd(
     text: Optional[str] = None,
@@ -254,3 +252,18 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     finally:
         if tempfile:
             os.remove(tempfile)
+
+
+def _run_fx(kwargs: Dict[str, Any]):
+    """
+    utility for passing kwargs into run fx
+    """
+    return run(**kwargs)
+
+
+def spawn(commands: List[Dict[str, Any]]):
+    """
+    Spawn multiple say processes in parallel
+    """
+    p = Pool(len(commands))
+    p.map(_run_fx, commands)
