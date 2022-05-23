@@ -22,4 +22,14 @@ def here(f, *args):
 
 
 def make_tempfile(format: str = "txt"):
+    """
+    Make a tempfile
+    """
     return tempfile.mkstemp(suffix=f".{format}")[-1]
+
+def bpm_to_time(bpm=120.00, count=1, timesig="4/4"):
+    """
+    Take a bpm 
+    """
+    time_segs = timesig.split('/')
+    return (60.00/float(bpm))*float(time_segs[0]) * float(count)

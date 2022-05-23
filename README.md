@@ -55,6 +55,7 @@ You can see the full list of options via `sy drone --help`.
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
 ## todo
+- [ ] bpm / note length settings for max phoneme duration in drone
 - [ ] attack/decay via say volume setting
 - [ ] velocity changes via say volume setting
 - [ ] sequence command via yaml configuration

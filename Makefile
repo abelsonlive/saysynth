@@ -1,6 +1,6 @@
 
-clean:
-	find . | grep -E "(__pycache__|\.pyc|\.pyo|\.egg-info|dist)" | xargs rm -rf
+# clean:
+# 	find . | grep -E "(__pycache__|\.pyc|\.pyo|\.egg-info|dist)" | xargs rm -rf
 
 test:
 	pytest -vv
@@ -8,7 +8,7 @@ test:
 lint:
 	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
 
-build: clean
+build:
 	pip install -e .
 
 stop:
