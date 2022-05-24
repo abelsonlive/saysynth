@@ -8,6 +8,7 @@ from saysynth.constants import (
     SAY_TUNED_VOICES,
     SAY_PHONEME_CLASSES,
     SAY_PHONEME_MAX_DURATION,
+    SAY_VOLUME_RANGE,
 )
 
 
@@ -61,8 +62,38 @@ phoneme_duration_opt = click.option(
     type=int,
     help="The max duration in ms of an individual phoneme",
 )
+phoneme_bpm_opt = click.option(
+    "-pb",
+    "--phoneme-bpm",
+    default=None,
+    type=float,
+    help="The bpm to use when calculating phoneme duration",
+)
+phoneme_count_opt = click.option(
+    "-pc",
+    "--phoneme-count",
+    default=1,
+    type=str,
+    show_default=True,
+    help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",
+)
+phoneme_time_sig_opt = click.option(
+    "-pts",
+    "--phoneme-time-sig",
+    default="4/4",
+    type=str,
+    show_default=True,
+    help="The time signature to use when calculating phoneme duration",
+)
 
-PHONEME_OPTIONS = [phoneme_opt, randomize_phoneme_opt, phoneme_duration_opt]
+PHONEME_OPTIONS = [
+    phoneme_opt,
+    randomize_phoneme_opt,
+    phoneme_duration_opt,
+    phoneme_bpm_opt,
+    phoneme_count_opt,
+    phoneme_time_sig_opt,
+]
 
 # Velocity Options
 
@@ -83,6 +114,15 @@ velocity_steps_opt = click.option(
     default=SAY_EMPHASIS_VELOCITY_STEPS,
     help="The midi velocity values at which to add emphasis to a note",
 )
+volume_range_opt = click.option(
+    "-vr",
+    "--volume-range",
+    type=float,
+    nargs=2,
+    show_default=True,
+    default=SAY_VOLUME_RANGE,
+    help="The mix and maximum volumes (range 0.0:1.0) to use when mapping from midi velocities",
+)
 randomize_velocity_opt = click.option(
     "-rv",
     "--randomize-velocity",
@@ -91,7 +131,12 @@ randomize_velocity_opt = click.option(
     help="Randomize a note's emphasis by supplying a min and max midi velocity (eg: -rv 40 120)",
 )
 
-VELOCITY_OPTIONS = [velocity_opt, velocity_steps_opt, randomize_velocity_opt]
+VELOCITY_OPTIONS = [
+    velocity_opt,
+    velocity_steps_opt,
+    volume_range_opt,
+    randomize_velocity_opt,
+]
 
 # Say Options
 rate_opt = click.option(

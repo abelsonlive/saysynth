@@ -1,13 +1,18 @@
-import os
 import copy
 import sys
-from multiprocessing import Pool
 
 import click
 
 from midi_utils import chord
 from saysynth import phoneme, say
-from saysynth.cli.options import CHORD_OPTIONS, PHONEME_OPTIONS, SAY_OPTIONS, VELOCITY_OPTIONS, group_options, prepare_options_for_say
+from saysynth.cli.options import (
+    CHORD_OPTIONS,
+    PHONEME_OPTIONS,
+    SAY_OPTIONS,
+    VELOCITY_OPTIONS,
+    group_options,
+    prepare_options_for_say
+)
 
 
 # # # # #

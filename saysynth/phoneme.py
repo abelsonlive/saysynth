@@ -4,7 +4,7 @@ from typing import Optional, List, Union, Tuple
 from midi_utils import midi_to_freq, note_to_midi, freq_to_octave
 
 from . import midi
-from .utils import frange
+from .utils import bpm_to_time, frange, rescale
 from .constants import (
     SAY_PHONEME_SILENCE,
     SAY_PHONEME_MAX_DURATION,
@@ -14,6 +14,7 @@ from .constants import (
     SAY_TUNED_VOICES,
     SAY_TUNE_TAG,
     SAY_PHONEME_VOICE_CLASSES,
+    SAY_VOLUME_RANGE,
 )
 
 
@@ -34,11 +35,25 @@ def get_emphasis(
     return ""
 
 
+def get_volume_tag(
+    velocity: Optional[int] = None,
+    volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
+) -> str:
+    """
+    Translate a midi velocity value (0-127) into a pair of say volume tags, eg: "[[ volm +0.1 ]]"
+    """
+    if not velocity:
+        return ""
+    volume = rescale(velocity, [0, 127], volume_range)
+    return f"[[ volm {volume} ]]"
+
+
 def format_text(
     phoneme: str,
     duration: float,
     frequency: float,
     emphasis: int,
+    volume_tag: str,
     is_silence: bool,
 ):
     """
@@ -47,7 +62,7 @@ def format_text(
     """
     if is_silence:
         return f"{SAY_PHONEME_SILENCE} {{D {duration}}}"
-    return f"{emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}"
+    return f"{volume_tag} {emphasis}{phoneme} {{D {duration}; P {frequency}:0 {frequency}:100}}"
 
 
 def _get_phoneme_params(
@@ -56,6 +71,7 @@ def _get_phoneme_params(
     velocity: int,
     randomize_velocity: bool,
     velocity_steps: Tuple[int, int],
+    volume_range: Tuple[float, float],
 ) -> Tuple[str, int, int]:
 
     # handle phoneme randomization
@@ -72,7 +88,20 @@ def _get_phoneme_params(
 
     # generate emphasis
     emphasis = get_emphasis(velocity, velocity_steps)
-    return phoneme, velocity, emphasis
+    # generate volume tags
+    volume_tag = get_volume_tag(velocity, volume_range)
+    return phoneme, velocity, emphasis, volume_tag
+
+
+def _get_phoneme_duration(
+    phoneme_duration, phoneme_bpm=None, phoneme_count=1, phoneme_time_sig="4/4"
+):
+    """
+    calculate phoneme duration or pass it through
+    """
+    if phoneme_bpm:
+        return bpm_to_time(phoneme_bpm, phoneme_count, phoneme_time_sig)
+    return phoneme_duration
 
 
 def text_from_note(
@@ -83,8 +112,12 @@ def text_from_note(
     type: str = "note",
     randomize_phoneme: Optional[str] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
+    volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
     randomize_velocity: Optional[Tuple[int, int]] = None,
     phoneme_duration: int = SAY_PHONEME_MAX_DURATION,
+    phoneme_bpm: float = None,
+    phoneme_count: Optional[Union[str, float, int]] = None,
+    phoneme_time_sig: Optional[str] = None,
     octave: Optional[int] = None,
     sig_digits_duration: int = 2,
     randomize_segments: bool = False,
@@ -105,13 +138,25 @@ def text_from_note(
     else:
         frequency = None
 
-    phoneme, velocity, emphasis = _get_phoneme_params(
-        phoneme, randomize_phoneme, velocity, randomize_velocity, velocity_steps
+    # compute phoneme duration
+    phoneme_duration = _get_phoneme_duration(
+        phoneme_duration, phoneme_bpm, phoneme_count, phoneme_time_sig
+    )
+
+    phoneme, velocity, emphasis, volume_tag = _get_phoneme_params(
+        phoneme,
+        randomize_phoneme,
+        velocity,
+        randomize_velocity,
+        velocity_steps,
+        volume_range,
     )
 
     # return one note if the duration is short enough
     if duration <= phoneme_duration:
-        return format_text(phoneme, duration, frequency, emphasis, is_silence)
+        return format_text(
+            phoneme, duration, frequency, emphasis, volume_tag, is_silence
+        )
 
     # otherwise create multiple phonemes which add up to the phoneme_duration
     texts = []
@@ -121,15 +166,24 @@ def text_from_note(
 
         # optionally randomize every segment.
         if randomize_segments:
-            phoneme, velocity, emphasis = _get_phoneme_params(
-                phoneme, randomize_phoneme, velocity, randomize_velocity, velocity_steps
+            phoneme, velocity, emphasis, volume_tag = _get_phoneme_params(
+                phoneme,
+                randomize_phoneme,
+                velocity,
+                randomize_velocity,
+                velocity_steps,
+                volume_range,
             )
 
-        text = format_text(phoneme, phoneme_duration, frequency, emphasis, is_silence)
+        text = format_text(
+            phoneme, phoneme_duration, frequency, emphasis, volume_tag, is_silence
+        )
         texts.append(text)
 
     # add final step and return
-    text = format_text(phoneme, (duration - dur_step), frequency, emphasis, is_silence)
+    text = format_text(
+        phoneme, (duration - dur_step), frequency, emphasis, volume_tag, is_silence
+    )
     texts.append(text)
     return f" ".join(texts) + " "
 
@@ -169,9 +223,13 @@ def text_from_midi(
     phoneme: Optional[str] = None,
     randomize_phoneme: Optional[str] = None,
     phoneme_duration: int = SAY_PHONEME_MAX_DURATION,
+    phoneme_bpm: float = None,
+    phoneme_count: Optional[Union[str, float, int]] = None,
+    phoneme_time_sig: Optional[str] = None,
     loops: int = 1,
     octave: Optional[int] = None,
     velocity_steps: Tuple[int, int] = SAY_EMPHASIS_VELOCITY_STEPS,
+    volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
     randomize_velocity: Optional[Tuple[int, int]] = None,
     randomize_segments: bool = False,
     sig_digits_duration: int = 5,
@@ -184,16 +242,23 @@ def text_from_midi(
     text = f"{SAY_TUNE_TAG} "
     for _ in range(0, loops, 1):
         for note in midi.process(midi_file):
-            text += text_from_note(
-                phoneme=phoneme,
-                phoneme_duration=phoneme_duration,
-                octave=octave,
-                velocity_steps=velocity_steps,
-                randomize_velocity=randomize_velocity,
-                randomize_phoneme=randomize_phoneme,
-                sig_digits_duration=sig_digits_duration,
-                randomize_segments=randomize_segments,
-                **note,
+            text += (
+                text_from_note(
+                    phoneme=phoneme,
+                    phoneme_duration=phoneme_duration,
+                    phoneme_bpm=phoneme_bpm,
+                    phoneme_count=phoneme_count,
+                    phoneme_time_sig=phoneme_time_sig,
+                    octave=octave,
+                    velocity_steps=velocity_steps,
+                    volume_range=volume_range,
+                    randomize_velocity=randomize_velocity,
+                    randomize_phoneme=randomize_phoneme,
+                    sig_digits_duration=sig_digits_duration,
+                    randomize_segments=randomize_segments,
+                    **note,
+                )
+                + " "
             )
     return text
 

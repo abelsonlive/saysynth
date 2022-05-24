@@ -1,7 +1,6 @@
 import os
 from multiprocessing import Pool
 import subprocess
-from this import d
 from typing import Optional, List, Dict, Any
 
 from . import utils
@@ -265,5 +264,4 @@ def spawn(commands: List[Dict[str, Any]]):
     """
     Spawn multiple say processes in parallel
     """
-    p = Pool(len(commands))
-    p.map(_run_fx, commands)
+    Pool(len(commands)).map(_run_fx, commands)

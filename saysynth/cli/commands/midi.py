@@ -1,10 +1,17 @@
-import os
 import sys
 
 import click
 
 from saysynth import phoneme, say
-from saysynth.cli.options import PHONEME_OPTIONS, group_options, randomize_velocity_opt, velocity_steps_opt, SAY_OPTIONS, prepare_options_for_say
+from saysynth.cli.options import (
+    PHONEME_OPTIONS, 
+    SAY_OPTIONS, 
+    group_options, 
+    prepare_options_for_say,
+    randomize_velocity_opt, 
+    velocity_steps_opt, 
+    volume_range_opt, 
+)
 
 # # # ##
 # Midi #
@@ -28,7 +35,7 @@ from saysynth.cli.options import PHONEME_OPTIONS, group_options, randomize_veloc
     help="The number of octaves to adjust the pitch up or down (eg: -oct 1 or -oct -1)",
 )
 @group_options(*PHONEME_OPTIONS)
-@group_options(velocity_steps_opt, randomize_velocity_opt)
+@group_options(velocity_steps_opt, randomize_velocity_opt, volume_range_opt)
 @click.option(
     "-o",
     "--output-file",

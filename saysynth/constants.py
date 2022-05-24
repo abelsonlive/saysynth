@@ -208,3 +208,6 @@ SAY_PHONEME_MAX_DURATION = 1200
 # the midi velocity values above which
 # we add an emphasis to a phoneme
 SAY_EMPHASIS_VELOCITY_STEPS = [75, 100]
+
+# the min and max range of volume levels to map to midi velocities
+SAY_VOLUME_RANGE = [0.5, 1.0]
