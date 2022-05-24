@@ -109,7 +109,7 @@ velocity_opt = click.option(
     "--velocity",
     type=int,
     show_default=True,
-    default=100,
+    default=110,
     help="The midi velocity value to use for each note.",
 )
 velocity_steps_opt = click.option(
@@ -259,7 +259,7 @@ chord_opt = click.option(
 )
 inversion_opt = click.option(
     "-nv",
-    "--inversion",
+    "--inversions",
     default=[],
     required=False,
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
