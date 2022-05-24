@@ -78,8 +78,8 @@ def _get_phoneme_params(
     if randomize_phoneme:
         if randomize_phoneme == "all":
             phoneme = get_random()
-        elif ',' in randomize_phoneme:
-            choices = [c.strip() for c in randomize_phoneme.split(',')]
+        elif "," in randomize_phoneme:
+            choices = [c.strip() for c in randomize_phoneme.split(",")]
             phoneme = get_random(choices=choices)
         else:
             voice, style = randomize_phoneme.split(":")

@@ -56,6 +56,8 @@ You can see the full list of options via `sy drone --help`.
 
 ## todo
 - [ ] attack/decay via say volume setting in drone
+- [ ] add intra-phoneme pitch modulation
+- [ ] glide or portamento?
 - [ ] sequence command via yaml configuration
 - [ ] more unit tests
 - [ ] what to log?

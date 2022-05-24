@@ -57,7 +57,7 @@ randomize_segments_opt = click.option(
     "-rs",
     "--randomize-segments",
     is_flag=True,
-    help="Randomize every segment of a phoneme"
+    help="Randomize every segment of a phoneme",
 )
 
 phoneme_duration_opt = click.option(
@@ -257,21 +257,30 @@ chord_opt = click.option(
     type=click.Choice([c.lower() for c in CHORDS.keys()]),
     help="An optional name of a chord to build using the note as root.",
 )
-inversion_opt = click.option(
-    "-nv",
-    "--inversions",
+chord_velocities_opt = click.option(
+    "-cv",
+    "--chord-velocities",
+    required=False,
+    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
+    help="A list of integers (eg: '50,100,127') specifying the midi velocity each note i the chord. The length of this list much match the number of notes in the chord. --volume-range anyd --velocity-steps also modify this parameter",
+)
+chord_inversions_opt = click.option(
+    "-ci",
+    "--chord-inversions",
+    "inversions",
     default=[],
     required=False,
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord.",
+    help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord (post-stack).",
 )
-stack_opt = click.option(
-    "-k",
-    "--stack",
+chord_stack_opt = click.option(
+    "-cs",
+    "--chord-stack",
+    "stack",
     default=0,
     required=False,
     type=int,
     help="Stack a chord up (eg: '1' or '2') or down(eg: '-1' or '-2').",
 )
 
-CHORD_OPTIONS = [chord_opt, inversion_opt, stack_opt]
+CHORD_OPTIONS = [chord_opt, chord_inversions_opt, chord_stack_opt, ]
