@@ -27,9 +27,14 @@ def make_tempfile(format: str = "txt"):
     """
     return tempfile.mkstemp(suffix=f".{format}")[-1]
 
+
 def bpm_to_time(bpm=120.00, count=1, timesig="4/4"):
     """
-    Take a bpm 
+    Take a bpm, note count, and timesig and return a length in seconds
     """
-    time_segs = timesig.split('/')
-    return (60.00/float(bpm))*float(time_segs[0]) * float(count)
+    if isinstance(count, str):
+        if "/" in count:
+            numerator, denominator = count.split("/")
+            count = float(numerator) / float(denominator)
+    time_segs = timesig.split("/")
+    return (60.00 / float(bpm)) * float(time_segs[0]) * float(count)

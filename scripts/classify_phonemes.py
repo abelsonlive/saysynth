@@ -6,8 +6,8 @@ from pprint import pprint
 
 import click
 
-from saymidi import say
-from saymidi.constants import SAY_ALL_PHONEMES, SAY_TUNED_VOICES
+from saysynth import say
+from saysynth.constants import SAY_ALL_PHONEMES, SAY_TUNED_VOICES
 
 TEXT_PATTERN = (
     "[[inpt TUNE]] ~"
