@@ -48,10 +48,16 @@ randomize_phoneme_opt = click.option(
     help=(
         "Randomize the phoneme for every note. "
         "If `all` is passed, all phonemes will be used. "
-        "Alternatively pass a voice and style, eg: Fred:drone. "
+        "Alternatively pass a list of phonemes (eg 'm,l,n') or a voice and style, eg: Fred:drone. "
         f"Valid voices include: {', '.join(SAY_TUNED_VOICES)}. "
         f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
     ),
+)
+randomize_segments_opt = click.option(
+    "-rs",
+    "--randomize-segments",
+    is_flag=True,
+    help="Randomize every segment of a phoneme"
 )
 
 phoneme_duration_opt = click.option(
@@ -89,6 +95,7 @@ phoneme_time_sig_opt = click.option(
 PHONEME_OPTIONS = [
     phoneme_opt,
     randomize_phoneme_opt,
+    randomize_segments_opt,
     phoneme_duration_opt,
     phoneme_bpm_opt,
     phoneme_count_opt,
