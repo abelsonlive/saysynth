@@ -51,7 +51,6 @@ def run(**kwargs):
     """
     Given a note name (or midi note number), stream text required to generate a continuous drone for input to say
     """
-
     # generate the text if a chord isn't passed in
     if not kwargs.get('chord'):
         text = phoneme.drone_from_note(**kwargs)

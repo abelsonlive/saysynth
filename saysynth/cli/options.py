@@ -65,7 +65,7 @@ phoneme_duration_opt = click.option(
     "--phoneme-duration",
     default=SAY_PHONEME_MAX_DURATION,
     show_default=True,
-    type=int,
+    type=float,
     help="The max duration in ms of an individual phoneme",
 )
 phoneme_bpm_opt = click.option(
@@ -78,7 +78,7 @@ phoneme_bpm_opt = click.option(
 phoneme_count_opt = click.option(
     "-pc",
     "--phoneme-count",
-    default=1,
+    default=4,
     type=str,
     show_default=True,
     help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",

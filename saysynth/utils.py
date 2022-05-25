@@ -40,7 +40,7 @@ def bpm_to_time(
             numerator, denominator = count.split("/")
             count = float(numerator) / float(denominator)
     time_segs = timesig.split("/")
-    return (60.00 / float(bpm)) * float(time_segs[0]) * float(count)
+    return (60.00 / float(bpm)) * float(time_segs[0]) * float(count) * 1000.0
 
 
 def rescale(x, range_x, range_y, sig_digits=3):

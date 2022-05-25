@@ -97,13 +97,13 @@ def _get_phoneme_params(
 
 
 def _get_phoneme_duration(
-    phoneme_duration, phoneme_bpm=None, phoneme_count=1, phoneme_time_sig="4/4"
+    phoneme_duration, phoneme_bpm=None, phoneme_count=1, phoneme_time_sig="4/4", **kwargs
 ):
     """
     calculate phoneme duration or pass it through
     """
     if phoneme_bpm:
-        return bpm_to_time(phoneme_bpm, phoneme_count, phoneme_time_sig) * 1000.0
+        return int(bpm_to_time(phoneme_bpm, phoneme_count, phoneme_time_sig))
     return phoneme_duration
 
 
@@ -156,15 +156,24 @@ def text_from_note(
     )
 
     # return one note if the duration is short enough
+
     if duration <= phoneme_duration:
         return format_text(
-            phoneme, duration, frequency, emphasis, volume_tag, is_silence
+            phoneme,
+            duration,
+            frequency,
+            emphasis,
+            volume_tag,
+            is_silence
         )
 
     # otherwise create multiple phonemes which add up to the phoneme_duration
     texts = []
     for dur_step in frange(
-        phoneme_duration, duration, phoneme_duration, sig_digits_duration
+        phoneme_duration,
+        duration,
+        phoneme_duration,
+        sig_digits_duration
     ):
 
         # optionally randomize every segment.
@@ -179,13 +188,23 @@ def text_from_note(
             )
 
         text = format_text(
-            phoneme, phoneme_duration, frequency, emphasis, volume_tag, is_silence
+            phoneme,
+            phoneme_duration,
+            frequency,
+            emphasis,
+            volume_tag,
+            is_silence
         )
         texts.append(text)
 
     # add final step and return
     text = format_text(
-        phoneme, (duration - dur_step), frequency, emphasis, volume_tag, is_silence
+        phoneme,
+        (duration - dur_step),
+        frequency,
+        emphasis,
+        volume_tag,
+        is_silence
     )
     texts.append(text)
     return f" ".join(texts) + " "
@@ -197,15 +216,20 @@ def drone_from_note(
     """
     Generate drone text from `text_from_note` options
     """
+    max_duration = kwargs.pop("max_duration")
+
     # set each phonemes duration to the max phoneme duration
-    duration = kwargs["phoneme_duration"]
-    max_duration = kwargs.get("max_duration")
+    phoneme_duration = _get_phoneme_duration(**kwargs)
+    # override phoneme duration
+    if max_duration < phoneme_duration:
+        phoneme_duration = float(max_duration)
     phoneme_loops = kwargs.get("phoneme_loops")
+
     loops = 0
     total_duration = 0
     drone_text = f"{SAY_TUNE_TAG} "
     while True:
-        drone_text += f"{text_from_note(note, duration, velocity, phoneme, **kwargs)} "
+        drone_text += f"{text_from_note(note, phoneme_duration, velocity, phoneme, **kwargs)} "
 
         # check for max loops
         if phoneme_loops:
@@ -215,7 +239,7 @@ def drone_from_note(
 
         # check for max duration
         if max_duration:
-            total_duration += duration
+            total_duration += phoneme_duration
             if total_duration >= max_duration:
                 break
     return drone_text
