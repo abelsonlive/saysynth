@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 config = {
     "name": "saysynth",
-    "version": "0.0.10",
+    "version": "0.0.11",
     "packages": find_packages(),
     "install_requires": ["charset-normalizer", "click", "mido", "midi-utils"],
     "author": "Brian Abelson",
