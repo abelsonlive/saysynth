@@ -223,6 +223,8 @@ def drone_from_note(
     # override phoneme duration
     if max_duration < phoneme_duration:
         phoneme_duration = float(max_duration)
+
+
     phoneme_loops = kwargs.get("phoneme_loops")
 
     loops = 0
@@ -231,17 +233,19 @@ def drone_from_note(
     while True:
         drone_text += f"{text_from_note(note, phoneme_duration, velocity, phoneme, **kwargs)} "
 
+        # check for max duration
+        # note: if phoneme_loops is also set, max duration will be handled first
+        if max_duration:
+            total_duration += phoneme_duration
+            if total_duration >= max_duration:
+                break
+
         # check for max loops
         if phoneme_loops:
             loops += 1
             if loops >= phoneme_loops:
                 break
 
-        # check for max duration
-        if max_duration:
-            total_duration += phoneme_duration
-            if total_duration >= max_duration:
-                break
     return drone_text
 
 

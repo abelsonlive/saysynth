@@ -128,7 +128,7 @@ volume_range_opt = click.option(
     nargs=2,
     show_default=True,
     default=SAY_VOLUME_RANGE,
-    help="The mix and maximum volumes (range 0.0:1.0) to use when mapping from midi velocities",
+    help="The min and max volumes (range: 0.0-1.0) to use when mapping from midi velocities",
 )
 randomize_velocity_opt = click.option(
     "-rv",
