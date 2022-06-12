@@ -2,16 +2,19 @@ import sys
 
 import click
 
-from saysynth import phoneme, say
+from saysynth import MidiTrack
 from saysynth.cli.options import (
-    PHONEME_OPTIONS, 
-    SAY_OPTIONS, 
-    group_options, 
+    phoneme_opts,
+    segment_opts,
+    adsr_opts,
+    say_opts,
     prepare_options_for_say,
-    randomize_velocity_opt, 
-    velocity_steps_opt, 
-    volume_range_opt, 
+    velocity_emphasis_opt,
+    volume_range_opt,
+    randomize_velocity_opt,
+    group_options
 )
+from saysynth.lib import say
 
 # # # ##
 # Midi #
@@ -28,29 +31,24 @@ from saysynth.cli.options import (
     type=int,
     help="The number of times to loop the midi file",
 )
-@click.option(
-    "-oct",
-    "--octave",
-    type=int,
-    help="The number of octaves to adjust the pitch up or down (eg: -oct 1 or -oct -1)",
-)
-@group_options(*PHONEME_OPTIONS)
-@group_options(velocity_steps_opt, randomize_velocity_opt, volume_range_opt)
+@phoneme_opts
+@group_options(velocity_emphasis_opt, volume_range_opt, randomize_velocity_opt)
+@adsr_opts
+@segment_opts
 @click.option(
     "-o",
     "--output-file",
     type=str,
     help="A filepath to write the generated text to",
 )
-@click.option('-x', '--exec', is_flag=True, default=False, help="Run the generated text through the say command")
-@group_options(*SAY_OPTIONS)
+@say_opts
 def run(**kwargs):
     """
     Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say
     """
 
     # generate the text
-    text = phoneme.text_from_midi(**kwargs)
+    text = str(MidiTrack(**kwargs))
 
     # handle writing text to file
     output_file = kwargs.get("output_file")

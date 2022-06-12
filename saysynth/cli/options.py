@@ -1,13 +1,15 @@
+from itertools import count
+from tokenize import group
 import click
 
 from midi_utils.constants import CHORDS
 from saysynth.constants import (
     SAY_COLORS,
-    SAY_EMPHASIS_VELOCITY_STEPS,
+    SAY_EMPHASIS,
     SAY_ALL_PHONEMES,
     SAY_TUNED_VOICES,
     SAY_PHONEME_CLASSES,
-    SAY_PHONEME_MAX_DURATION,
+    SAY_SEGMENT_MAX_DURATION,
     SAY_VOLUME_RANGE,
 )
 
@@ -24,12 +26,52 @@ def group_options(*options):
 def prepare_options_for_say(text: str, **kwargs):
     # handle some param edge cases
     rp = kwargs.get("randomize_phoneme")
+    # for convenience, set the voice option to the one specified
+    # in randomize phoneme.
     if rp and ":" in rp:
         kwargs["voice"] = rp.split(":")[0].strip().title()
     kwargs["text"] = text
     kwargs["use_tempfile"] = True
     return kwargs
 
+
+# Duration Options
+
+duration_opt = click.option(
+    "-d",
+    "--duration",
+    default=1_000_000,
+    type=int,
+    help="The duration of the note in milliseconds.",
+)
+
+bpm_opt = click.option(
+    "-db",
+    "--duration-bpm",
+    "bpm",
+    default=None,
+    type=float,
+    help="The bpm to use when calculating note duration. Using this option will override --duration",
+)
+count_opt = click.option(
+    "-dc",
+    "--duration-count",
+    "count",
+    default=4,
+    type=str,
+    show_default=True,
+    help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
+)
+time_sig_opt = click.option(
+    "-dts",
+    "--duration-time-sig",
+    default="4/4",
+    type=str,
+    show_default=True,
+    help="The time signature to use when calculating note duration",
+)
+
+duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
 
 # Phoneme Options
 
@@ -53,54 +95,62 @@ randomize_phoneme_opt = click.option(
         f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
     ),
 )
+
+phoneme_opts = group_options(
+    phoneme_opt,
+    randomize_phoneme_opt,
+)
+
+# Segment Options
+
 randomize_segments_opt = click.option(
     "-rs",
     "--randomize-segments",
-    is_flag=True,
-    help="Randomize every segment of a phoneme",
+    type=lambda x: [str(s) for s in x.split(",")] if len(x) else [],
+    required=False,
+    default=[],
+    help="Randomize every segment's 'phoneme', 'note', and/or 'velocity'. Use commas to separate multiple randomization strategies",
 )
 
-phoneme_duration_opt = click.option(
-    "-pd",
-    "--phoneme-duration",
-    default=SAY_PHONEME_MAX_DURATION,
+segment_duration_opt = click.option(
+    "-sd",
+    "--segment-duration",
+    default=SAY_SEGMENT_MAX_DURATION,
     show_default=True,
     type=float,
-    help="The max duration in ms of an individual phoneme",
+    help="The duration an individual phoneme",
 )
-phoneme_bpm_opt = click.option(
-    "-pb",
-    "--phoneme-bpm",
+segment_bpm_opt = click.option(
+    "-sb",
+    "--segment-bpm",
     default=None,
     type=float,
     help="The bpm to use when calculating phoneme duration",
 )
-phoneme_count_opt = click.option(
-    "-pc",
-    "--phoneme-count",
+segment_count_opt = click.option(
+    "-sc",
+    "--segment-count",
     default=4,
     type=str,
     show_default=True,
     help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",
 )
-phoneme_time_sig_opt = click.option(
-    "-pts",
-    "--phoneme-time-sig",
+segment_time_sig_opt = click.option(
+    "-sts",
+    "--segment-time-sig",
     default="4/4",
     type=str,
     show_default=True,
     help="The time signature to use when calculating phoneme duration",
 )
 
-PHONEME_OPTIONS = [
-    phoneme_opt,
-    randomize_phoneme_opt,
+segment_opts = group_options(
     randomize_segments_opt,
-    phoneme_duration_opt,
-    phoneme_bpm_opt,
-    phoneme_count_opt,
-    phoneme_time_sig_opt,
-]
+    segment_duration_opt,
+    segment_bpm_opt,
+    segment_count_opt,
+    segment_time_sig_opt,
+)
 
 # Velocity Options
 
@@ -112,14 +162,15 @@ velocity_opt = click.option(
     default=110,
     help="The midi velocity value to use for each note.",
 )
-velocity_steps_opt = click.option(
-    "-vs",
-    "--velocity-steps",
+velocity_emphasis_opt = click.option(
+    "-ve",
+    "--velocity-emphasis",
+    "emphasis",
     type=int,
     nargs=2,
     show_default=True,
-    default=SAY_EMPHASIS_VELOCITY_STEPS,
-    help="The midi velocity values at which to add emphasis to a note",
+    default=SAY_EMPHASIS,
+    help="Two midi velocity values (between 0 and 127) at which to add emphasis to a note/segment",
 )
 volume_range_opt = click.option(
     "-vr",
@@ -135,17 +186,67 @@ randomize_velocity_opt = click.option(
     "--randomize-velocity",
     type=int,
     nargs=2,
-    help="Randomize a note's emphasis by supplying a min and max midi velocity (eg: -rv 40 120)",
+    help="Randomize a note's velocity by supplying a min and max midi velocity (eg: -rv 40 120)",
 )
 
-VELOCITY_OPTIONS = [
+velocity_opts = group_options(
     velocity_opt,
-    velocity_steps_opt,
+    velocity_emphasis_opt,
     volume_range_opt,
     randomize_velocity_opt,
-]
+)
+
+
+# ADSR Options
+
+attack_opt = click.option(
+    "-at",
+    "--attack",
+    default=0.0,
+    show_default=True,
+    type=float,
+    help="The percentage of the duration it takes to reach the max volume of the note",
+)
+decay_opt = click.option(
+    "-de",
+    "--decay",
+    default=0.0,
+    type=float,
+    help="The percentage of the duration it takes to reach the sustain volume of the note",
+)
+sustain_opt = click.option(
+    "-su",
+    "--sustain",
+    default=1.0,
+    type=float,
+    show_default=True,
+    help="The the sustain volume of the note",
+)
+release_opt = click.option(
+    "-re",
+    "--release",
+    default=0.0,
+    type=float,
+    show_default=True,
+    help="The percentage of the duration it takes to reach the min volume of the note",
+)
+
+adsr_opts = group_options(
+    attack_opt,
+    decay_opt,
+    sustain_opt,
+    release_opt,
+)
 
 # Say Options
+exec_opt = click.option(
+    "-x",
+    "--exec",
+    is_flag=True,
+    default=False,
+    help="Run the generated text through the say command.",
+)
+
 rate_opt = click.option(
     "-r", "--rate", type=int, default=70, show_default=True, help="Rate to speak at"
 )
@@ -232,7 +333,8 @@ bg_color_opt = click.option(
 )
 
 
-SAY_OPTIONS = [
+say_opts = group_options(
+    exec_opt,
     rate_opt,
     voice_opt,
     output_file_opt,
@@ -246,7 +348,7 @@ SAY_OPTIONS = [
     interactive_opt,
     text_color_opt,
     bg_color_opt,
-]
+)
 
 # Chord Options
 
@@ -254,6 +356,7 @@ chord_opt = click.option(
     "-c",
     "--chord",
     required=False,
+    default="min6_9",
     type=click.Choice([c.lower() for c in CHORDS.keys()]),
     help="An optional name of a chord to build using the note as root.",
 )
@@ -280,7 +383,11 @@ chord_stack_opt = click.option(
     default=0,
     required=False,
     type=int,
-    help="Stack a chord up (eg: '1' or '2') or down(eg: '-1' or '-2').",
+    help="Stack a chord up (eg: '1' or '2') or down (eg: '-1' or '-2').",
 )
 
-CHORD_OPTIONS = [chord_opt, chord_inversions_opt, chord_stack_opt, ]
+chord_opts = group_options(
+    chord_opt,
+    chord_inversions_opt,
+    chord_stack_opt,
+)

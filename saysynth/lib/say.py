@@ -3,8 +3,8 @@ from multiprocessing import Pool
 import subprocess
 from typing import Optional, List, Dict, Any
 
-from . import utils
-from .constants import (
+from ..utils import make_tempfile
+from ..constants import (
     SAY_MAX_SAMPLE_RATE,
     SAY_SAMPLE_SIZES,
     SAY_DATA_TYPES,
@@ -238,7 +238,7 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     tempfile = None
     if kwargs.get("text") and use_tempfile:
         text = kwargs.pop("text")
-        tempfile = utils.make_tempfile()
+        tempfile = make_tempfile()
         with open(tempfile, "w") as f:
             f.write(text)
         kwargs["input_file"] = tempfile
@@ -253,9 +253,9 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
             os.remove(tempfile)
 
 
-def _run_fx(kwargs: Dict[str, Any]):
+def _run_spawn(kwargs: Dict[str, Any]):
     """
-    utility for passing kwargs into run fx
+    utility for passing kwargs into `run` within `spawn`
     """
     return run(**kwargs)
 
@@ -264,4 +264,4 @@ def spawn(commands: List[Dict[str, Any]]):
     """
     Spawn multiple say processes in parallel
     """
-    Pool(len(commands)).map(_run_fx, commands)
+    Pool(len(commands)).map(_run_spawn, commands)

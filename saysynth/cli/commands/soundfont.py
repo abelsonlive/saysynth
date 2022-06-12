@@ -5,11 +5,12 @@ import click
 from midi_utils import midi_to_note, note_to_midi, midi_scale
 from midi_utils import ROOT_TO_MIDI, SCALES
 
-from saysynth import say, phoneme, utils
+from saysynth import utils, Note
 from saysynth.constants import (
     SAY_TUNE_TAG,
 )
-from saysynth.cli.options import group_options, VELOCITY_OPTIONS, PHONEME_OPTIONS, voice_opt, rate_opt
+from saysynth.cli.options import group_options, velocity_opts, phoneme_opts, segment_opts, voice_opt, rate_opt, duration_opts
+from saysynth.lib import say
 
 @click.command()
 @click.option(
@@ -51,22 +52,11 @@ from saysynth.cli.options import group_options, VELOCITY_OPTIONS, PHONEME_OPTION
     show_default=True,
     help="Format of each note's file.",
 )
-@group_options(*PHONEME_OPTIONS)
-@click.option(
-    "-d",
-    "--duration",
-    default=1_000_000,
-    type=int,
-    help="The duration each note of the soundfont in milliseconds.",
-)
-@group_options(*VELOCITY_OPTIONS)
-@click.option(
-    "-rs",
-    "--randomize-segments",
-    type=bool,
-    default=False,
-    help="Randomize every segment of a note. Only applies when --randomize-velocity and --randomize-phoneme are set.",
-)
+@duration_opts
+@velocity_opts
+@phoneme_opts
+@segment_opts
+@group_options(voice_opt, rate_opt)
 def run(**kwargs):
     """
     Given a scale and other parameters, generate a soundfont of each note as an .aiff or .wav file.
@@ -97,7 +87,7 @@ def run(**kwargs):
         # generate input file of text
         input_file_name = utils.make_tempfile()
         with open(input_file_name, "w") as f:
-            f.write(f"{SAY_TUNE_TAG}\n{phoneme.text_from_note(**kwargs)}")
+            f.write(f"{SAY_TUNE_TAG}\n{str(Note(**kwargs))}")
         cmd = say.cmd(
             input_file=input_file_name,
             voice=kwargs["voice"],
@@ -107,5 +97,5 @@ def run(**kwargs):
         say.run(cmd)
         if not os.path.exists(audio_output_file):
             raise RuntimeError(f"File {audio_output_file} was not successfully created")
-        # cleansup tempfile
+        # cleanup tempfile
         os.remove(input_file_name)

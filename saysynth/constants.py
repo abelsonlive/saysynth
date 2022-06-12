@@ -203,11 +203,11 @@ SAY_PHONEME_SILENCE = "%"
 # this is about the number of
 # milliseconds for an individual phoneme
 # at which the duration of output stops changing
-SAY_PHONEME_MAX_DURATION = 1200
+SAY_SEGMENT_MAX_DURATION = 1200
 
 # the midi velocity values above which
 # we add an emphasis to a phoneme
-SAY_EMPHASIS_VELOCITY_STEPS = [75, 100]
+SAY_EMPHASIS = [75, 100]
 
 # the min and max range of volume levels to map to midi velocities
-SAY_VOLUME_RANGE = [0.5, 1.0]
+SAY_VOLUME_RANGE = [0.0, 1.0]

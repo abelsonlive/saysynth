@@ -46,10 +46,12 @@ def bpm_to_time(
 def rescale(x, range_x, range_y, sig_digits=3):
 
     # Figure out how 'wide' each range is
-    x_span = max(range_x) - min(range_x)
-    y_span = max(range_y) - min(range_y)
+    x_min = min(range_x)
+    y_min = min(range_y)
+    x_span = max(range_x) - x_min
+    y_span = max(range_y) - y_min
 
     # Compute the scale factor between left and right values
     scale_factor = float(y_span) / float(x_span)
 
-    return round(min(range_y) + (x - min(range_x)) * scale_factor, sig_digits)
+    return round(y_min + (x - x_min) * scale_factor, sig_digits)

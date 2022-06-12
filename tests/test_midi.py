@@ -1,5 +1,5 @@
 from saysynth.utils import here
-from saysynth import midi
+from saysynth.lib import midi
 
 
 def test_valid_midi_file():

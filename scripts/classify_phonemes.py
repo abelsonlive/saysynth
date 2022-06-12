@@ -6,7 +6,7 @@ from pprint import pprint
 
 import click
 
-from saysynth import say
+from saysynth.lib import say
 from saysynth.constants import SAY_ALL_PHONEMES, SAY_TUNED_VOICES
 
 TEXT_PATTERN = (

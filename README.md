@@ -55,10 +55,13 @@ You can see the full list of options via `sy drone --help`.
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
 ## todo
-- [ ] attack/decay via say volume setting in drone
-- [ ] add intra-phoneme pitch modulation
-- [ ] glide or portamento?
+- [x] refactor to class-based model: Phoneme, Note, Part
 - [ ] sequence command via yaml configuration
+- [ ] multitrack midifile execution (similar to chord)
+- [ ] custom note list for a chord
+- [ ] arpeggiation via `midi-utils` ?
+- [ ] controls for intra-phoneme pitch modulation ?
+- [ ] glide or portamento?
 - [ ] more unit tests
 - [ ] what to log?
 - [x] bpm / note length settings for max phoneme duration in drone
