@@ -56,10 +56,10 @@ You can see the full list of options via `sy drone --help`.
 
 ## todo
 - [x] refactor to class-based model: Phoneme, Note, Part
-- [ ] sequence command via yaml configuration
-- [ ] multitrack midifile execution (similar to chord)
-- [ ] custom note list for a chord
-- [ ] arpeggiation via `midi-utils` ?
+- [ ] (5) sequence command via yaml configuration
+- [ ] (3) multitrack midifile execution (similar to chord)
+- [ ] (1) custom note list for a chord
+- [ ] (4) arpeggiation via `midi-utils` ?
 - [ ] controls for intra-phoneme pitch modulation ?
 - [ ] glide or portamento?
 - [ ] more unit tests
