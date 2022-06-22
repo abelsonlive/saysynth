@@ -56,7 +56,7 @@ You can see the full list of options via `sy drone --help`.
 
 ## todo
 
-- [ ] ()
+- [ ] (6) word-to-phoneme conversion
 - [ ] (5) sequence command via yaml configuration
 - [ ] (3) multitrack midifile execution (similar to chord)
 - [ ] (1) custom note list for a chord
