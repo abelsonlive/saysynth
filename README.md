@@ -37,17 +37,61 @@ Here, we pass in a midi file and generate a series pitches all with the phoneme 
 
 You can see the full list of options via `sy midi --help`.
 
-### `sy drone`
+### `sy note`
 
-`sy drone` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic drone.
+`sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
 Example:
 
 ```
-sy drone D#3 -rp Fred:drone | say -v Fred & 
+sy note D#3 -rp Fred:drone | say -v Fred &
 ```
 
-You can see the full list of options via `sy drone --help`.
+You can see the full list of options via `sy note --help`.
+
+### `sy chord`
+
+`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic note,
+
+Example:
+
+```
+sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+```
+
+You can see the full list of options via `sy chord --help`.
+
+### `sy seq`
+
+`sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed.
+
+The `yaml` file might look something like this:
+
+```yaml
+tracks:
+  - type: chord
+    options:
+      root: E3
+      chord: min6
+      duration_bpm: 80
+      duration_count: 128
+      segment_bpm: 80
+  - type: note
+    options:
+      start_bpm: 80
+      start_count: 2
+      root: F#3
+      duration_bpm: 80
+```
+
+Example:
+
+```
+sy seq examples/sequence.yml
+```
+
+You can see the full list of options via `sy seq --help`.
+
 
 ## references
 
@@ -57,7 +101,6 @@ You can see the full list of options via `sy drone --help`.
 ## todo
 
 - [ ] (6) word-to-phoneme conversion
-- [x] (5) sequence command via yaml configuration
 - [ ] (1) custom note list for a chord
 - [ ] (4) arpeggiation via `midi-utils` ?
 - [ ] (5) controls for intra-phoneme pitch modulation ?

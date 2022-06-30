@@ -9,7 +9,7 @@ tracks:
       segment_count: 1/2
       attack: 0.3
       decay: 0.3
-      sustain: 0.9
+      sustain: 0.7
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
@@ -26,7 +26,7 @@ tracks:
       segment_count: 1/2
       attack: 0.3
       decay: 0.3
-      sustain: 0.9
+      sustain: 0.7
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
@@ -43,11 +43,11 @@ tracks:
       segment_count: 1/2
       attack: 0.3
       decay: 0.3
-      sustain: 0.9
+      sustain: 0.6
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
-      volume_range: [0.4, 0.80]
+      volume_range: [0.2, 0.60]
       exec: yes
   - type: note
     options:
@@ -58,9 +58,9 @@ tracks:
       segment_count: 1/2
       attack: 0.3
       decay: 0.3
-      sustain: 0.9
+      sustain: 0.6
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
-      volume_range: [0.4, 0.80]
+      volume_range: [0.2, 0.50]
       exec: yes
