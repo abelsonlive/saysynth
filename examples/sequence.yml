@@ -30,13 +30,13 @@ tracks:
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
-      volume_range: [0.4, 0.80]
+      volume_range: [0.4, 0.7]
       exec: yes
   - type: note
     options:
       start_bpm: 80
       start_count: 4
-      root: F#5
+      root: F#4
       duration_bpm: 80
       duration_count: 128
       segment_bpm: 80
@@ -47,11 +47,13 @@ tracks:
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
-      volume_range: [0.2, 0.60]
+      volume_range: [0.2, 0.50]
       exec: yes
   - type: note
     options:
-      root: B5
+      root: B4
+      start_bpm: 80
+      start_count: 8
       duration_bpm: 80
       duration_count: 150
       segment_bpm: 80
