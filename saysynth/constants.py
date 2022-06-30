@@ -205,6 +205,9 @@ SAY_PHONEME_SILENCE = "%"
 # at which the duration of output stops changing
 SAY_SEGMENT_MAX_DURATION = 1200
 
+# this is the number of milliseconds to use for an individual segment of silence
+SAY_SEGMENT_SILENCE_DURATION = 1000
+
 # the midi velocity values above which
 # we add an emphasis to a phoneme
 SAY_EMPHASIS = [75, 100]

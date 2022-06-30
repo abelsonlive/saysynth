@@ -6,12 +6,13 @@ from saysynth import MidiTrack
 from saysynth.cli.options import (
     phoneme_opts,
     segment_opts,
+    start_opts,
     adsr_opts,
     say_opts,
-    prepare_options_for_say,
     velocity_emphasis_opt,
     volume_range_opt,
     randomize_velocity_opt,
+    prepare_options_for_say,
     group_options
 )
 from saysynth.lib import say
@@ -20,28 +21,6 @@ from saysynth.lib import say
 # Midi #
 # # # ##
 
-
-@click.command()
-@click.argument("midi_file", required=True)
-@click.option(
-    "-l",
-    "--loops",
-    default=1,
-    show_default=True,
-    type=int,
-    help="The number of times to loop the midi file",
-)
-@phoneme_opts
-@group_options(velocity_emphasis_opt, volume_range_opt, randomize_velocity_opt)
-@adsr_opts
-@segment_opts
-@click.option(
-    "-o",
-    "--output-file",
-    type=str,
-    help="A filepath to write the generated text to",
-)
-@say_opts
 def run(**kwargs):
     """
     Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say
@@ -65,3 +44,30 @@ def run(**kwargs):
     # execute say
     kwargs = prepare_options_for_say(text, **kwargs)
     say.run(**kwargs)
+
+
+
+@click.command()
+@click.argument("midi_file", required=True)
+@click.option(
+    "-l",
+    "--loops",
+    default=1,
+    show_default=True,
+    type=int,
+    help="The number of times to loop the midi file",
+)
+@start_opts
+@phoneme_opts
+@group_options(velocity_emphasis_opt, volume_range_opt, randomize_velocity_opt)
+@adsr_opts
+@segment_opts
+@click.option(
+    "-o",
+    "--output-file",
+    type=str,
+    help="A filepath to write the generated text to",
+)
+@say_opts
+def cli(**kwargs):
+    return run(**kwargs)

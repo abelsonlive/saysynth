@@ -1,7 +1,7 @@
 import click
 import os
 
-COMMAND_METHOD = "run"
+COMMAND_METHOD = "cli"
 COMMANDS_FOLDER = os.path.join(os.path.dirname(__file__), "commands")
 COMMAND_NAMES = [
     filename[:-3]
@@ -27,7 +27,7 @@ class SaySynthCLI(click.MultiCommand):
         return ns[COMMAND_METHOD]
 
 
-main = SaySynthCLI(help="Make the `say` command a synthesizer")
+main = SaySynthCLI(help="Turn the `say` command into a synthesizer")
 
 if __name__ == "__main__":
     main()

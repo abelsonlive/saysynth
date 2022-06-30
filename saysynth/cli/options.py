@@ -48,7 +48,7 @@ duration_opt = click.option(
 bpm_opt = click.option(
     "-db",
     "--duration-bpm",
-    "bpm",
+    "duration_bpm",
     default=None,
     type=float,
     help="The bpm to use when calculating note duration. Using this option will override --duration",
@@ -56,7 +56,7 @@ bpm_opt = click.option(
 count_opt = click.option(
     "-dc",
     "--duration-count",
-    "count",
+    "duration_count",
     default=4,
     type=str,
     show_default=True,
@@ -65,6 +65,7 @@ count_opt = click.option(
 time_sig_opt = click.option(
     "-dts",
     "--duration-time-sig",
+    "duration_time_sig",
     default="4/4",
     type=str,
     show_default=True,
@@ -100,6 +101,58 @@ phoneme_opts = group_options(
     phoneme_opt,
     randomize_phoneme_opt,
 )
+
+# Start Options
+
+
+randomize_start_opt = click.option(
+    "-rt",
+    "--randomize-start",
+    type=int,
+    nargs=2,
+    help="Randomize the number of milliseconds to silence to add before the say text. The first number passed in is the minimum of the range, the second is the max.",
+)
+
+start_opt = click.option(
+    "-t",
+    "--start",
+    default=0,
+    show_default=True,
+    type=float,
+    help="The number of milliseconds of silence to add before the say text.",
+)
+start_bpm_opt = click.option(
+    "-tb",
+    "--start-bpm",
+    default=None,
+    type=float,
+    help="The bpm to use when calculating start time",
+)
+start_count_opt = click.option(
+    "-tc",
+    "--start-count",
+    default=4,
+    type=str,
+    show_default=True,
+    help="The note length to use when calculating start time (eg: 1/8 or 0.123 or 3)",
+)
+start_time_sig_opt = click.option(
+    "-tts",
+    "--start-time-sig",
+    default="4/4",
+    type=str,
+    show_default=True,
+    help="The time signature to use when calculating start time",
+)
+
+start_opts = group_options(
+    randomize_start_opt,
+    start_opt,
+    start_bpm_opt,
+    start_count_opt,
+    start_time_sig_opt,
+)
+
 
 # Segment Options
 
@@ -318,14 +371,14 @@ interactive_opt = click.option(
     help="Whether or not to display highlighted text",
 )
 text_color_opt = click.option(
-    "-tc",
+    "-cf",
     "--text-color",
     type=click.Choice(SAY_COLORS),
     default="white",
     help="The text color to use when displaying highlighted text",
 )
 bg_color_opt = click.option(
-    "-bc",
+    "-cb",
     "--bg-color",
     type=click.Choice(SAY_COLORS),
     default="black",
