@@ -29,13 +29,11 @@ def run(**kwargs):
             f.write(text)
 
     # if we're not executing say, write text to stdout
-    elif not kwargs.get('exec'):
+    elif not kwargs.get('exec', False):
         sys.stdout.write(text)
 
     else:
-        # execute say
-        kwargs = prepare_options_for_say(text, **kwargs)
-        say.run(**kwargs)
+        say.run(**prepare_options_for_say(text, **kwargs))
 
 @click.command()
 @click.argument("note", type=note_to_midi, required=True)
