@@ -1,5 +1,3 @@
-from itertools import count
-from tokenize import group
 import click
 
 from midi_utils.constants import CHORDS
@@ -413,6 +411,15 @@ chord_opt = click.option(
     type=click.Choice([c.lower() for c in CHORDS.keys()]),
     help="An optional name of a chord to build using the note as root.",
 )
+chord_notes_opt = click.option(
+    "-cn",
+    "--chord-notes",
+    "notes",
+    required=False,
+    default=None,
+    type=lambda x: [int(i) for i in x.split(",")] if x else [],
+    help="An optional list of midi numbers to build a chord from the root.",
+)
 chord_velocities_opt = click.option(
     "-cv",
     "--chord-velocities",
@@ -441,6 +448,7 @@ chord_stack_opt = click.option(
 
 chord_opts = group_options(
     chord_opt,
+    chord_notes_opt,
     chord_inversions_opt,
     chord_stack_opt,
 )

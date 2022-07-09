@@ -303,11 +303,13 @@ class Chord:
     def __init__(self, **kwargs):
         og_note = kwargs.pop("note", "A1")
         self.root = kwargs.pop("root", og_note)  # root == note
+        self.root_midi = note_to_midi(self.root)
         self.note_options = kwargs
         # check for arbitrary notes
         notes = kwargs.pop("notes", [])
         if len(notes):
-            self.midi_notes = [note_to_midi(n) for n in notes]
+            self.midi_notes = [self.root_midi + n for n in notes]
+
         # otherwise use chord
         else:
             self.midi_notes = midi_chord(root=self.root, **self.note_options)
