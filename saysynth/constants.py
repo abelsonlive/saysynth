@@ -103,7 +103,7 @@ SAY_PHONEME_VOICE_CLASSES = {
             "N",
             "r",
         ],
-        "noise": ["C", "d", "D", "f", "J", "k", "p", "s", "S", "t", "T", "v", "z"],
+        "noise": ["C", "d", "D", "f", "J", "k", "p", "s", "S", "t", "T", "v", "z", "Z"],
         "note": ["AA", "UH", "UX", "AW", "b", "g", "w", "y", "Z"],
     },
     "Fred": {
@@ -133,8 +133,8 @@ SAY_PHONEME_VOICE_CLASSES = {
             "v",
             "w",
             "y",
-            "z",
-            "Z",
+            # "z",
+            # "Z",
         ],
         "note": [  # all of Fred's drones work as notes.
             "AE",

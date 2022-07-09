@@ -146,7 +146,7 @@ class Note:
         """
 
         self.segment_options = segment_options
-        self.note = segment_options.pop("root", note)  # root == note
+        self.note = note_to_midi(segment_options.pop("root", note))  # root == note
         self.name = midi_to_note(self.note)
         self.phoneme = phoneme
 
