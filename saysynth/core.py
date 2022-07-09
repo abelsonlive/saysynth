@@ -146,7 +146,7 @@ class Note:
         """
 
         self.segment_options = segment_options
-        self.note = segment_options.pop("root", note) # root == note
+        self.note = segment_options.pop("root", note)  # root == note
         self.phoneme = phoneme
 
         # start position
