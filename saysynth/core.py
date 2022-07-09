@@ -1,7 +1,7 @@
 import random
 from typing import Optional, List, Union, Tuple
 
-from midi_utils import midi_to_freq, note_to_midi, midi_chord, ADSR
+from midi_utils import midi_to_freq, note_to_midi, midi_chord, midi_to_note, ADSR
 
 from .lib import midi, say
 from .cli.options import prepare_options_for_say
@@ -147,6 +147,7 @@ class Note:
 
         self.segment_options = segment_options
         self.note = segment_options.pop("root", note)  # root == note
+        self.name = midi_to_note(self.note)
         self.phoneme = phoneme
 
         # start position
@@ -303,7 +304,13 @@ class Chord:
         og_note = kwargs.pop("note", "A1")
         self.root = kwargs.pop("root", og_note)  # root == note
         self.note_options = kwargs
-        self.midi_notes = midi_chord(root=self.root, **self.note_options)
+        # check for arbitrary notes
+        notes = kwargs.pop("notes", [])
+        if len(notes):
+            self.midi_notes = [note_to_midi(n) for n in notes]
+        # otherwise use chord
+        else:
+            self.midi_notes = midi_chord(root=self.root, **self.note_options)
 
     def get_kwargs(self, **kwargs):
         """

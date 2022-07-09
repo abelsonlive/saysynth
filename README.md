@@ -107,6 +107,7 @@ You can see the full list of options via `sy seq --help`.
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
+- [ ] (2) Improve soundfont to include all phoneme + velocity params.
 
 
 ## ideas
