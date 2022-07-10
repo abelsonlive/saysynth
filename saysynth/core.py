@@ -148,8 +148,15 @@ class Note(object):
 
         self.segment_options = segment_options
         root = segment_options.pop("root", None)
-        self.note = note_to_midi(root or note or 60) # root == note
-        self.name = midi_to_note(self.note)
+
+        if root or note:
+            self.note = note_to_midi(root or note) # root == note
+            self.name = midi_to_note(self.note)
+        else:
+            self.note = 0
+            self.name = 'silence'
+
+        # phoneme
         self.phoneme = phoneme
 
         # start position
@@ -283,7 +290,7 @@ class Note(object):
         total_time = 0
         index = 0
         for index, total_time in enumerate(segment_breaks[1:]):
-            segment = self._get_segment(index, note, velocity, phoneme, type="note")
+            segment = self._get_segment(index, note, velocity, phoneme, type=self.segment_options.get('type', 'note'))
             self._segments.append(segment)
 
         if total_time < self.duration and len(self._segments) < self.segment_count:
@@ -296,13 +303,13 @@ class Note(object):
                     velocity,
                     phoneme,
                     duration=self.duration - total_time,
-                    type="note",
+                    type=self.segment_options.get('type', 'note'),
                 )
             )
         return self._segments
 
     def to_text(self):
-        return "\n".join([s.to_text() for s in self.segments]) + "\n~\n"
+        return "\n".join([s.to_text() for s in self.segments])
 
     def to_say_text(self):
         return SAY_TUNE_TAG + "\n" + self.to_text()

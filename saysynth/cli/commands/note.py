@@ -39,14 +39,7 @@ def run(**kwargs):
         say.run(**prepare_options_for_say(text, **kwargs))
 
 @click.command()
-@click.option(
-    "-no",
-    "--note",
-    type=note_to_midi,
-    help="The note to play",
-    default="A2",
-    show_default=True,
-)
+@click.argument("root", type=note_to_midi, default="A2")
 @start_opts
 @duration_opts
 @phoneme_opts

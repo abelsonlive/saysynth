@@ -166,7 +166,7 @@ randomize_segments_opt = click.option(
 segment_duration_opt = click.option(
     "-sd",
     "--segment-duration",
-    default=None,
+    default=SAY_SEGMENT_MAX_DURATION,
     show_default=True,
     type=lambda x: float(x) if x else None,
     help="The duration an individual phoneme",
@@ -415,7 +415,7 @@ chord_notes_opt = click.option(
     "-cn",
     "--chord-notes",
     required=False,
-    default=None,
+    default=[],
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
     help="An optional list of midi numbers to build a chord from the root.",
 )

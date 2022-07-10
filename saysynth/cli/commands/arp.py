@@ -42,15 +42,8 @@ def run(**kwargs):
         say.run(**prepare_options_for_say(text, **kwargs))
 
 @click.command()
+@click.argument("root", type=note_to_midi, default="A2")
 @arp_opts
-@click.option(
-    "-ro",
-    "--root",
-    type=note_to_midi,
-    help="A root name of the chord",
-    default="A2",
-    show_default=True,
-)
 @chord_opts
 @velocity_emphasis_opt
 @volume_range_opt
