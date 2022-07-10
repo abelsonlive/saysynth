@@ -1,7 +1,3 @@
-
-# scratchpad:
-# sy note B4 -db 80 -dc 16 -sb 160 -sc 1/4 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -vr 0.0 0.7 -x -p n -ad sy-3
-
 tracks:
 
   # Initial drone-y chord
@@ -9,12 +5,12 @@ tracks:
     options:
       stereo: true
       start_bpm: 80
-      start_count: 32
+      start_count: 0
       root: E2
       rate: 160
       chord: min6
       duration_bpm: 80
-      duration_count: 256
+      duration_count: 128
       segment_bpm: 80
       segment_count: 1/2
       attack: 0.2
@@ -26,26 +22,6 @@ tracks:
       volume_range: [0.0, 0.9]
       exec: yes
       audio_device: sy-1
-
-  - type: note
-    options:
-      stereo: true
-      root: F#2
-      rate: 160
-      start_bpm: 80
-      start_count: 0
-      duration_bpm: 80
-      duration_count: 288
-      segment_bpm: 80
-      segment_count: 1/4
-      attack: 0.2
-      decay: 0.5
-      sustain: 0.7
-      release: 0.3
-      randomize_segments: phoneme
-      randomize_phoneme: l,m,n,OH
-      exec: yes
-      audio_device: sy-2
 
   - type: note
     options:

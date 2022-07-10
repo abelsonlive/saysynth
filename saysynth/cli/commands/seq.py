@@ -7,13 +7,14 @@ from pathos.multiprocessing import ProcessingPool as Pool
 import yaml
 import click
 
-from saysynth.cli.commands import chord, midi, note
+from saysynth.cli.commands import chord, midi, note, arp
 
 
 TRACK_FUNCS = {
     "chord": chord.run,
     "midi": midi.run,
     "note": note.run,
+    "arp": arp.run,
 }
 
 def _run_track_func(kwargs):

@@ -1,7 +1,15 @@
 import random
-from typing import Optional, List, Union, Tuple
+import copy
+from typing import Optional, List, Union, Tuple, Dict, Any
 
-from midi_utils import midi_to_freq, note_to_midi, midi_chord, midi_to_note, ADSR
+from midi_utils import (
+    midi_arp,
+    midi_to_freq,
+    note_to_midi,
+    midi_chord,
+    midi_to_note,
+    ADSR,
+)
 
 from .lib import midi, say
 from .cli.options import prepare_options_for_say
@@ -20,7 +28,7 @@ from .constants import (
 )
 
 
-class Segment:
+class Segment(object):
     # a segment represents an individaul part-of-speech (phoneme) in say
     # a segment can have a duration, a rate, and a sequences of pitches
     # its final state is a string for input to say
@@ -87,7 +95,7 @@ class Segment:
             return "1"
         return ""
 
-    def __str__(self):
+    def to_text(self):
         """ "
         Format phoneme text.
         TODO: Handle intra-note modulation?
@@ -100,21 +108,14 @@ class Segment:
         return str(self) == str(other)
 
 
-def _get_time(at, bpm, count, time_sig):
-    # start position
-    if bpm:
-        return bpm_to_time(bpm, count, time_sig)
-    return at
-
-
-class Note:
+class Note(object):
     def __init__(
         self,
         note: Union[int, str] = "A3",
         phoneme: str = "m",
         # start position
         start: Optional[int] = 0,
-        start_bpm: Optional[Union[float, int]] = None,
+        start_bpm: Optional[Union[float, int]] = 120,
         start_count: Union[str, float, int] = 0,
         start_time_sig: str = "4/4",
         # envelope
@@ -124,14 +125,14 @@ class Note:
         sustain: Union[float, int] = 1,
         release: Union[float, int] = 0,
         # length
-        duration: Union[float, int] = 1000.0,
-        duration_bpm: Optional[Union[float, int]] = None,
+        duration: Optional[Union[float, int]] = None,
+        duration_bpm: Optional[Union[float, int]] = 120,
         duration_count: Union[str, float, int] = 1,
         duration_time_sig: str = "4/4",
         # segmentation
-        segment_duration: int = SAY_SEGMENT_MAX_DURATION,
-        segment_bpm: Optional[float] = None,
-        segment_count: Optional[Union[str, float, int]] = 1.0 / 64.0,
+        segment_duration: Optional[int] = None,
+        segment_bpm: Optional[float] = 120,
+        segment_count: Optional[Union[str, float, int]] = 1.0 / 8.0,
         segment_time_sig: Optional[str] = "4/4",
         # randomization
         randomize_phoneme: Optional[str] = None,
@@ -146,30 +147,35 @@ class Note:
         """
 
         self.segment_options = segment_options
-        self.note = note_to_midi(segment_options.pop("root", note))  # root == note
+        root = segment_options.pop("root", None)
+        self.note = note_to_midi(root or note or 60) # root == note
         self.name = midi_to_note(self.note)
         self.phoneme = phoneme
 
         # start position
-        self.start = _get_time(start, start_bpm, start_count, start_time_sig)
+        self.start = start
+        if not self.start:
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
         if randomize_start:
             self.start = random.choice(
                 range(self.randomize_start[0], self.randomize_start[1] + 1)
             )
 
         # duration
-        self.duration = _get_time(
-            duration, duration_bpm, duration_count, duration_time_sig
-        )
+        self.duration = duration
+        if not self.duration:
+            self.duration = bpm_to_time(duration_bpm, duration_count, duration_time_sig)
 
         # velocity
         self.velocity = velocity
 
         # segmentation
-        self.segment_duration = min(
-            SAY_SEGMENT_MAX_DURATION,
-            _get_time(segment_duration, segment_bpm, segment_count, segment_time_sig),
-        )
+        self.segment_duration = segment_duration
+        if not self.segment_duration:
+            self.segment_duration = bpm_to_time(
+                segment_bpm, segment_count, segment_time_sig
+            )
+        self.segment_duration = min(SAY_SEGMENT_MAX_DURATION, self.segment_duration)
         self.segment_count = int(self.duration / self.segment_duration) + 1
         self._segments = []
 
@@ -188,11 +194,7 @@ class Note:
         if self.randomize_phoneme:
             if self.randomize_phoneme == "all":
                 return random.choice(SAY_ALL_PHONEMES)
-            elif "," in self.randomize_phoneme:
-                return random.choice(
-                    [c.strip() for c in self.randomize_phoneme.split(",")]
-                )
-            else:
+            elif ':' in self.randomize_phoneme:
                 voice, style = self.randomize_phoneme.split(":")
                 voice = voice.title()  # allow for lowercase
                 try:
@@ -203,6 +205,10 @@ class Note:
                         f"`voice` must be one of: {', '.join(SAY_TUNED_VOICES)}. "
                         f"`style` must be one of: {', '.join(SAY_PHONEME_CLASSES)}"
                     )
+            else:
+                return random.choice(
+                    [c.strip() for c in self.randomize_phoneme.split(",")]
+                )
         return self.phoneme
 
     def _get_note(self):
@@ -217,6 +223,11 @@ class Note:
             )
         return self.velocity
 
+    def _get_segment_kwargs(self, **kwargs):
+        opts = copy.copy(self.segment_options)
+        opts.update(kwargs)
+        return opts
+
     def _get_segment(
         self,
         index=0,
@@ -224,7 +235,6 @@ class Note:
         velocity=0,
         phoneme=None,
         duration=None,
-        type="silence",
         **kwargs,
     ):
         # optionally randomize every segment.
@@ -237,11 +247,10 @@ class Note:
 
         return Segment(
             note=note,
-            type=type,
             velocity=velocity * self.adsr.get_value(index),
             phoneme=phoneme,
             duration=duration or self.segment_duration,
-            **self.segment_options,
+            **self._get_segment_kwargs(**kwargs),
         )
 
     @property
@@ -256,11 +265,10 @@ class Note:
         velocity = self._get_velocity()
         phoneme = self._get_phoneme()
 
-        if self.start > 0:
-
+        if self.start and self.start > 0:
             # create multiple silent phonemes which add up to the desired start position
-            start_breaks = frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
-            for index, total_start_time in enumerate(start_breaks):
+            start_breaks = list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))
+            for index, total_start_time in enumerate(start_breaks[1:]):
                 segment = self._get_segment(index, type="silence", velocity=0)
                 self._segments.append(segment)
 
@@ -271,12 +279,15 @@ class Note:
                 )
 
         # create multiple phonemes which add up to the phoneme_duration
-        segment_breaks = frange(0.0, self.duration, self.segment_duration, 10)
-        for index, total_time in enumerate(segment_breaks):
+        segment_breaks = list(frange(0.0, self.duration, self.segment_duration, 10))
+        total_time = 0
+        index = 0
+        for index, total_time in enumerate(segment_breaks[1:]):
             segment = self._get_segment(index, note, velocity, phoneme, type="note")
             self._segments.append(segment)
 
         if total_time < self.duration and len(self._segments) < self.segment_count:
+
             # add final step
             self._segments.append(
                 self._get_segment(
@@ -290,14 +301,17 @@ class Note:
             )
         return self._segments
 
-    def __str__(self):
-        return SAY_TUNE_TAG + "\n" + "\n".join([str(s) for s in self.segments])
+    def to_text(self):
+        return "\n".join([s.to_text() for s in self.segments]) + "\n~\n"
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + "\n" + self.to_text()
 
     def __eq__(self, other):
-        return str(self) == str(other)
+        return self.to_text() == other.to_text()
 
 
-class Chord:
+class Chord(object):
     _notes = []
 
     def __init__(self, **kwargs):
@@ -306,7 +320,7 @@ class Chord:
         self.root_midi = note_to_midi(self.root)
         self.note_options = kwargs
         # check for arbitrary notes
-        notes = kwargs.pop("notes", [])
+        notes = kwargs.pop("chord_notes", [])
         if len(notes):
             self.midi_notes = [self.root_midi + n for n in notes]
 
@@ -343,20 +357,123 @@ class Chord:
         commands = []
         for note in self.notes:
             cmd_kwargs = prepare_options_for_say(
-                text=str(note), **self.get_kwargs(note=note.note, type="note")
+                text=note.to_say_text(), **self.get_kwargs(note=note.note, type="note")
             )
             commands.append(cmd_kwargs)
         say.spawn(commands)
 
 
-class MidiTrack:
+class Arp(object):
+    _notes = []
+
+    def __init__(
+        self,
+        notes: List[int] = [],  # arbitrary list of notes to arpeggiate
+        root: str = "A3",  # root note of chord
+        chord: str = "min6_9",  # chord name,
+        inversions: List[int] = [],  # inversions list
+        stack: int = 0,  # stack a chord up or down
+        styles: List[str] = ["down"],
+        octaves: List[int] = [0],  # a list of octaves to add to the notes (eg: [-1, 2])
+        velocities: List[int] = [100],
+        # a list of velocities to apply across notes,
+        # velocities are retrieved using a modulo so
+        # this can be any duration and will be applied
+        # in order
+        beat_bpm: float = 131.0,  # bpm to use when determining beat length
+        beat_count: Union[float, int, str] = "1/16",  # count of one beat of the arp
+        beat_time_sig: str = "4/4",  # time signature of arp
+        beat_duration: Optional[float] = None,  # the time of the note in ms
+        note_bpm: float = 131.0,  # bpm to use when determining note duration
+        note_count: Union[
+            float, int, str
+        ] = "3/64",  # count of note legth (should be less than or equat to beat count)
+        note_time_sig: str = "4/4",  # time signature of arp
+        note_duration: Optional[float] = None,  # arbitrary duration of note in ms
+        randomize_start: Optional[List[int]] = None,
+        start_bpm: float = 131.0,  # bpm to use when determining the start of the arp and adds silence at the beginning
+        start_count: Union[float, int, str] = 0,  # the start beat count
+        start_time_sig: str = "4/4",  # time signature to use when determining start
+        start_duration: Optional[
+            float
+        ] = None,  # the amount of silence to add at the beginning in ms
+        duration_bpm: float = 131.0,  # bpm to use when determining note duration
+        duration_count: Union[float, int, str] = "16",  # the duration beat count
+        duration_time_sig: str = "4/4",  # time signature to use when determining duration
+        duration: Optional[float] = None,  # the total duration of the pattern in ms
+        loops: Optional[int] = None,
+        **note_options,
+    ):
+        self.styles = styles
+
+        if randomize_start:
+            start_duration = random.choice(
+                range(randomize_start[0], randomize_start[1] + 1)
+            )
+
+        self.sequence = midi_arp(
+            notes=notes,
+            root=root,
+            chord=chord,
+            inversions=inversions,
+            stack=stack,
+            octaves=octaves,
+            styles=styles,
+            velocities=velocities,
+            beat_bpm=beat_bpm,
+            beat_count=beat_count,
+            beat_time_sig=beat_time_sig,
+            beat_duration=beat_duration,
+            note_bpm=note_bpm,
+            note_count=note_count,
+            note_time_sig=note_time_sig,
+            note_duration=note_duration,
+            start_bpm=start_bpm,
+            start_count=start_count,
+            start_time_sig=start_time_sig,
+            start_duration=start_duration,
+            duration_bpm=duration_bpm,
+            duration_count=duration_count,
+            duration_time_sig=duration_time_sig,
+            duration=duration,
+            loops=loops,
+        )
+        self.note_options = note_options
+
+    def get_kwargs(self, **kwargs):
+        """
+        get kwargs + update with new ones
+        used for mapping similar kwards over different notes
+        """
+        d = dict(self.note_options.items())
+        d.update(kwargs)
+        return d
+
+    @property
+    def notes(self):
+        if not len(self._notes):
+            for note in self.sequence:
+                self._notes.append(Note(**self.get_kwargs(**note)))
+        return self._notes
+
+    def to_text(self):
+        return "\n".join([n.to_text() for n in self.notes])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + "\n" + self.to_text()
+
+    def __repr__(self):
+        return f"<Arp {','.join(self.styles)}"
+
+
+class MidiTrack(object):
     def __init__(
         self,
         midi_file: str,
         loops: int = 1,
         # start position
-        start: Optional[int] = 0,
-        start_bpm: Optional[Union[float, int]] = None,
+        start: Optional[int] = None,
+        start_bpm: Optional[Union[float, int]] = 120,
         start_count: Union[str, float, int] = 0,
         start_time_sig: str = "4/4",
         **kwargs,
@@ -366,7 +483,10 @@ class MidiTrack:
         """
         self.midi_file = midi_file
         self.loops = loops
-        self.start = _get_time(start, start_bpm, start_count, start_time_sig)
+
+        self.start = start
+        if not self.start:
+            self.start =  bpm_to_time(start_bpm, start_count, start_time_sig)
         self.start_segment_count = int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
         self.kwargs = kwargs
         self._notes = []
@@ -389,7 +509,7 @@ class MidiTrack:
         # create multiple silent segments which add up to the start position
         if not len(self._start_segments):
             for _, total_time in enumerate(
-                frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
+                list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[1:]
             ):
                 self._start_segments.append(
                     Segment(
@@ -411,14 +531,11 @@ class MidiTrack:
                 )
         return "\n".join(self._start_segments)
 
-    def __str__(self):
-        return (
-            SAY_TUNE_TAG
-            + "\n"
-            + self._get_start_text()
-            + "\n"
-            + "\n".join(map(str, self.notes))
-        )
+    def to_text(self):
+        return self._get_start_text() + "\n" + "\n".join(map(str, self.notes))
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + "\n" + self.to_text()
 
     def __repr__(self):
         return f"<MidiTrack {self.midi_file}>"

@@ -27,7 +27,7 @@ def run(**kwargs):
     """
 
     # generate the text
-    text = str(MidiTrack(**kwargs))
+    text = MidiTrack(**kwargs).to_say_text()
 
     # handle writing text to file
     output_file = kwargs.get("output_file")

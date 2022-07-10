@@ -26,7 +26,6 @@ def run(**kwargs):
     Given a note name (or midi note number), stream text required to generate a continuous drone for input to say
     """
     # generate chord
-
     chord = Chord(**kwargs)
     # handle writing text to multiple files
     output_file = kwargs.pop("output_file", None)
@@ -37,7 +36,7 @@ def run(**kwargs):
 
 
 @click.command()
-@click.argument("root", type=note_to_midi, required=True)
+@click.argument("root", type=note_to_midi, default="A2")
 @chord_opts
 @start_opts
 @duration_opts

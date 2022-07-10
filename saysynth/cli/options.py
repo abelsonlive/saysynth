@@ -1,6 +1,7 @@
 import click
 
 from midi_utils.constants import CHORDS
+from midi_utils.arp import STYLES
 from saysynth.constants import (
     SAY_COLORS,
     SAY_EMPHASIS,
@@ -38,7 +39,7 @@ def prepare_options_for_say(text: str, **kwargs):
 duration_opt = click.option(
     "-d",
     "--duration",
-    default=1_000_000,
+    default=None,
     type=int,
     help="The duration of the note in milliseconds.",
 )
@@ -47,9 +48,9 @@ bpm_opt = click.option(
     "-db",
     "--duration-bpm",
     "duration_bpm",
-    default=None,
+    default=120,
     type=float,
-    help="The bpm to use when calculating note duration. Using this option will override --duration",
+    help="The bpm to use when calculating note duration.",
 )
 count_opt = click.option(
     "-dc",
@@ -110,11 +111,10 @@ randomize_start_opt = click.option(
     nargs=2,
     help="Randomize the number of milliseconds to silence to add before the say text. The first number passed in is the minimum of the range, the second is the max.",
 )
-
 start_opt = click.option(
     "-t",
     "--start",
-    default=0,
+    default=None,
     show_default=True,
     type=float,
     help="The number of milliseconds of silence to add before the say text.",
@@ -122,14 +122,14 @@ start_opt = click.option(
 start_bpm_opt = click.option(
     "-tb",
     "--start-bpm",
-    default=None,
+    default=120,
     type=float,
     help="The bpm to use when calculating start time",
 )
 start_count_opt = click.option(
     "-tc",
     "--start-count",
-    default=4,
+    default=0,
     type=str,
     show_default=True,
     help="The note length to use when calculating start time (eg: 1/8 or 0.123 or 3)",
@@ -166,22 +166,22 @@ randomize_segments_opt = click.option(
 segment_duration_opt = click.option(
     "-sd",
     "--segment-duration",
-    default=SAY_SEGMENT_MAX_DURATION,
+    default=None,
     show_default=True,
-    type=float,
+    type=lambda x: float(x) if x else None,
     help="The duration an individual phoneme",
 )
 segment_bpm_opt = click.option(
     "-sb",
     "--segment-bpm",
-    default=None,
+    default=120.0,
     type=float,
     help="The bpm to use when calculating phoneme duration",
 )
 segment_count_opt = click.option(
     "-sc",
     "--segment-count",
-    default=4,
+    default=1/16,
     type=str,
     show_default=True,
     help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",
@@ -352,7 +352,7 @@ sample_rate_opt = click.option(
     help="Sample rate of the signal (0:22050)",
 )
 quality_opt = click.option(
-    "-q", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
+    "-qu", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
 )
 progress_bar_opt = click.option(
     "-pg",
@@ -414,10 +414,9 @@ chord_opt = click.option(
 chord_notes_opt = click.option(
     "-cn",
     "--chord-notes",
-    "notes",
     required=False,
     default=None,
-    type=lambda x: [int(i) for i in x.split(",")] if x else [],
+    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
     help="An optional list of midi numbers to build a chord from the root.",
 )
 chord_velocities_opt = click.option(
@@ -451,4 +450,142 @@ chord_opts = group_options(
     chord_notes_opt,
     chord_inversions_opt,
     chord_stack_opt,
+)
+
+# Arp Options
+
+#
+notes_opt = click.option(
+    "-ns",
+    "--notes",
+    required=False,
+    default=[],
+    type=lambda x: [i.strip() for i in x.split(",")] if x else [],
+    help="a list of note names / midi note numbers to argpeggiate",
+)
+
+octaves_opt = click.option(
+    "-oc",
+    "--octaves",
+    required=False,
+    default=[],
+    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
+    help="a list of octaves to add to the notes",
+)
+
+styles_opt = click.option(
+    "-sl",
+    "--styles",
+    required=False,
+    default="down",
+    type=lambda x: [str(i.strip().lower()) for i in x.split(",")] if x else [],
+    help=f"A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
+)
+
+velocities_opt = click.option(
+    "-vl",
+    "--velocities",
+    required=False,
+    default="100",
+    show_default=True,
+    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
+    help="a list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo operator is performed.",
+)
+
+loops_opt = click.option(
+    "-l",
+    "--loops",
+    default=4,
+    show_default=True,
+    type=int,
+    help="The number of times to loop the notes",
+)
+
+## beat duration
+
+beat_duration_opt = click.option(
+    "-bd",
+    "--beat-duration",
+    default=None,
+    required=False,
+    type=int,
+    help="The duration of the note in milliseconds.",
+)
+beat_bpm_opt = click.option(
+    "-bb",
+    "--beat-bpm",
+    default=120,
+    type=float,
+    show_default=True,
+    help="The bpm to use when calculating note duration. --duration",
+)
+beat_count_opt = click.option(
+    "-bc",
+    "--beat-count",
+    default=4,
+    type=str,
+    show_default=True,
+    help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
+)
+beat_time_sig_opt = click.option(
+    "-bts",
+    "--beat-time-sig",
+    default="4/4",
+    type=str,
+    show_default=True,
+    help="The time signature to use when calculating note duration",
+)
+
+## note duration
+
+note_duration_opt = click.option(
+    "-od",
+    "--note-duration",
+    default=None,
+    required=False,
+    type=int,
+    help="The duration of a single note in the arp. Defaults to the beat duration",
+)
+note_bpm_opt = click.option(
+    "-nb",
+    "--note-bpm",
+    "note_bpm",
+    default=120,
+    type=float,
+    show_default=True,
+    help="The bpm to use when calculating note duration. --duration",
+)
+note_count_opt = click.option(
+    "-nc",
+    "--note-count",
+    "note_count",
+    default=4,
+    type=str,
+    show_default=True,
+    help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
+)
+note_time_sig_opt = click.option(
+    "-nts",
+    "--note-time-sig",
+    default="4/4",
+    type=str,
+    show_default=True,
+    help="The time signature to use when calculating note duration",
+)
+
+
+arp_opts = group_options(
+    notes_opt,
+    octaves_opt,
+    styles_opt,
+    velocities_opt,
+    loops_opt,
+    beat_duration_opt,
+    beat_bpm_opt,
+    beat_count_opt,
+    beat_time_sig_opt,
+    note_duration_opt,
+    note_bpm_opt,
+    note_count_opt,
+    note_time_sig_opt,
 )

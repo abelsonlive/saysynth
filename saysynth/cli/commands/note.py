@@ -6,6 +6,8 @@ from midi_utils import note_to_midi
 from saysynth import Note, say
 from saysynth.cli.options import (
     say_opts,
+    chord_opts,
+    arp_opts,
     start_opts,
     velocity_opts,
     phoneme_opts,
@@ -14,13 +16,14 @@ from saysynth.cli.options import (
     duration_opts,
     prepare_options_for_say
 )
+from saysynth.core import Chord
 from saysynth.lib import say
 
 def run(**kwargs):
     """
     Given a note name (or midi note number), stream text required to generate a continuous drone for input to say
     """
-    text = str(Note(**kwargs))
+    text = Note(**kwargs).to_say_text()
 
     # handle writing text to file
     output_file = kwargs.get("output_file")
@@ -36,7 +39,14 @@ def run(**kwargs):
         say.run(**prepare_options_for_say(text, **kwargs))
 
 @click.command()
-@click.argument("note", type=note_to_midi, required=True)
+@click.option(
+    "-no",
+    "--note",
+    type=note_to_midi,
+    help="The note to play",
+    default="A2",
+    show_default=True,
+)
 @start_opts
 @duration_opts
 @phoneme_opts
