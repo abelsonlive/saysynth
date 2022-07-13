@@ -11,6 +11,7 @@ config = {
         "midi-utils",
         "pyyaml",
         "pathos",
+        "g2p_en"
     ],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
