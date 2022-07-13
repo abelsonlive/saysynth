@@ -1,0 +1,2 @@
+arp: sy arp F#1 -c min6_9 -bb 160 -bc 1/16 -rp IY -v Fred -l 100 -oc -1,1 -sl up,random,shift_1,random_octaves -x
+chord: sy chord A3 -c maj7 -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp pUW -v Fred -vr  

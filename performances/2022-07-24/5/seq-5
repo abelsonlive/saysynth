@@ -1,0 +1,20 @@
+(.venv) 🏡  saysynth 🐙  main ❗  👉  
+[3]    88195 done       sy chord B3 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOYw -v Fred -vr  
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 &  
+[3] 88399
+(.venv) 🏡  saysynth 🐙  main ❗  👉  
+[4]    88233 done       sy chord B3 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOOf -v Fred -vr  
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 &
+[1]    88282 done       sy chord B3 -c min6 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOYw -v Fred -vr  
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 &
+[1] 88463
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 &
+[4] 88489
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord B4 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOYw -v Fred -vr 0.02 0.2 &
+[6] 88521
+(.venv) 🏡  saysynth 🐙  main ❗  👉  
+[2]    88327 done       sy chord B3 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOOf -v Fred -vr  
+(.venv) 🏡  saysynth 🐙  main ❗  👉  
+[5]  - 88355 done       sy chord B4 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOYw -v Fred -vr  
+(.venv) 🏡  saysynth 🐙  main ❗  👉  
+[3]    88399 done       sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr  
