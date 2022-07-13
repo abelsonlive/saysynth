@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 config = {
     "name": "saysynth",
-    "version": "0.0.22",
+    "version": "0.0.23",
     "packages": find_packages(),
     "install_requires": [
         "charset-normalizer",
