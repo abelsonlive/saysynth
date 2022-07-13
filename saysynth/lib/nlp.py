@@ -55,12 +55,12 @@ def word_to_syllable_count(word: str) -> int:
         return count
 
 
-def process_text_for_say(text) -> List[Tuple[int, List[str]]]:
+def process_text_for_say(text) -> List[Tuple[int, List[str], str]]:
     """
     Get a list of phonemes + syllable counts for each word in a text
     """
     return [
-        (word_to_syllable_count(word), word_to_say_phonemes(word))
+        (word_to_syllable_count(word), word_to_say_phonemes(word), word)
         if word not in [",", ".", "?", "!", "-", ":", ";"]
         else (1, ["%"])  # silence
         for word in word_tokenize(text)

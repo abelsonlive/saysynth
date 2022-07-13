@@ -11,7 +11,7 @@ from midi_utils import (
     ADSR,
 )
 
-from .lib import midi, say
+from .lib import midi, say, nlp
 from .cli.options import prepare_options_for_say
 from .utils import bpm_to_time, frange, rescale
 from .constants import (
@@ -26,6 +26,20 @@ from .constants import (
     SAY_PHONEME_VOICE_CLASSES,
     SAY_VOLUME_RANGE,
 )
+
+
+class Word(object):
+    def __init__(self, *args):
+        self.text = args[2]
+        self.syllables = args[0]
+        self.phonemes = args[1]
+
+
+class Lyrics(object):
+    # A lyric object is initialized from a text and containes info about the words in a song
+    def __init__(self, text):
+        self.text = text
+        self.words = [Word(*word) for word in nlp.process_text_for_say(text)]
 
 
 class Segment(object):
