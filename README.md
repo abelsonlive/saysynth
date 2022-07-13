@@ -99,12 +99,15 @@ You can see the full list of options via `sy seq --help`.
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
 ## todo
-- [ ] (6) word-to-phoneme conversion
+
+- [ ] (1) add more pitches to midi utils
+- [ ] (3) add individual track launching/config overrides in seq.yml
 - [ ] (5) controls for intra-phoneme pitch modulation ?
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
 - [ ] (2) Improve soundfont to include all phoneme + velocity params.
+- [x] (6) word-to-phoneme conversion
 - [x] (4) arpeggiation via `midi-utils` ?
 - [x] (1) custom note list for a chord
 
