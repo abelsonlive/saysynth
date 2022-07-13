@@ -1,17 +1,22 @@
+globals:
+  start_bpm: 80
+  duration_bpm: 80
+  segment_bpm: 80
+  rate: 160
+  stereo: true
+  exec: true
+
 tracks:
 
   # Initial drone-y chord
-  - type: chord
+  drone_1:
+    type: chord
     options:
-      stereo: true
-      start_bpm: 80
       start_count: 0
       root: E2
       rate: 160
       chord: min6
-      duration_bpm: 80
       duration_count: 128
-      segment_bpm: 80
       segment_count: 1/2
       attack: 0.2
       decay: 0.4
@@ -20,19 +25,15 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.0, 0.9]
-      exec: yes
       audio_device: sy-1
 
-  - type: note
+  note_b3:
+    type: note
     options:
       stereo: true
       root: B3
-      rate: 160
-      start_bpm: 80
       start_count: 8
-      duration_bpm: 80
       duration_count: 128
-      segment_bpm: 80
       segment_count: 1/6
       attack: 0.3
       decay: 0.3
@@ -41,19 +42,15 @@ tracks:
       randomize_segments: phoneme,octave
       randomize_phoneme: l,m,n,OH
       volume_range: [0.05, 0.4]
-      exec: yes
       audio_device: sy-3
 
-  - type: note
+  note_d4:
+    type: note
     options:
-      stereo: true
       root: D4
       rate: 160
-      start_bpm: 80
       start_count: 32
-      duration_bpm: 80
       duration_count: 128
-      segment_bpm: 80
       segment_count: 1/6
       attack: 0.3
       decay: 0.3
@@ -63,5 +60,4 @@ tracks:
       randomize_segments: phoneme,octave,velocity
       phoneme: EY
       volume_range: [0.05, 0.4]
-      exec: yes
       audio_device: sy-4

@@ -14,8 +14,6 @@ from saysynth.cli.options import (
     duration_opts,
     start_opts
 )
-from saysynth.lib import say
-
 
 # # # # #
 # Chord #

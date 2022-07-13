@@ -1,0 +1,5 @@
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 
+[1] 87413
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E3 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 
+[2] 87454
+(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord B4 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 

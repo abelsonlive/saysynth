@@ -18,3 +18,9 @@
 [5]  - 88355 done       sy chord B4 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1 -rp wOYw -v Fred -vr  
 (.venv) 🏡  saysynth 🐙  main ❗  👉  
 [3]    88399 done       sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr  
+
+####
+
+one: sy chord B1 -c min7 -x -re 0.5 -at 0.5 -d 480000 -sc 1 -rp AA -v Fred -vr 0.02 0.2 -ad sy-1 & 
+ 6912  sy chord B2 -c min7 -x -re 0.5 -at 0.5 -d 480000 -sc 1 -rp AA -v Alex -vr 0.02 0.2 -ad sy-2 & 
+ 6913  sy chord B3 -c min7 -x -re 0.5 -at 0.5 -d 480000 -sc 1 -rp AA -v Victoria -vr 0.02 0.2 -ad sy-3 & 

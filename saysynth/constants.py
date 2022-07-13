@@ -102,7 +102,7 @@ SAY_PHONEME_VOICE_CLASSES = {
             "n",
             "N",
             "r",
-            "Z"
+            "Z",
         ],
         "noise": ["C", "d", "D", "f", "J", "k", "p", "s", "S", "t", "T", "v", "z", "Z"],
         "note": ["AA", "UH", "UX", "AW", "b", "g", "w", "y", "Z"],

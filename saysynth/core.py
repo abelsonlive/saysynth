@@ -150,11 +150,11 @@ class Note(object):
         root = segment_options.pop("root", None)
 
         if root or note:
-            self.note = note_to_midi(root or note) # root == note
+            self.note = note_to_midi(root or note)  # root == note
             self.name = midi_to_note(self.note)
         else:
             self.note = 0
-            self.name = 'silence'
+            self.name = "silence"
 
         # phoneme
         self.phoneme = phoneme
@@ -201,7 +201,7 @@ class Note(object):
         if self.randomize_phoneme:
             if self.randomize_phoneme == "all":
                 return random.choice(SAY_ALL_PHONEMES)
-            elif ':' in self.randomize_phoneme:
+            elif ":" in self.randomize_phoneme:
                 voice, style = self.randomize_phoneme.split(":")
                 voice = voice.title()  # allow for lowercase
                 try:
@@ -274,7 +274,9 @@ class Note(object):
 
         if self.start and self.start > 0:
             # create multiple silent phonemes which add up to the desired start position
-            start_breaks = list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))
+            start_breaks = list(
+                frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
+            )
             for index, total_start_time in enumerate(start_breaks[1:]):
                 segment = self._get_segment(index, type="silence", velocity=0)
                 self._segments.append(segment)
@@ -290,7 +292,13 @@ class Note(object):
         total_time = 0
         index = 0
         for index, total_time in enumerate(segment_breaks[1:]):
-            segment = self._get_segment(index, note, velocity, phoneme, type=self.segment_options.get('type', 'note'))
+            segment = self._get_segment(
+                index,
+                note,
+                velocity,
+                phoneme,
+                type=self.segment_options.get("type", "note"),
+            )
             self._segments.append(segment)
 
         if total_time < self.duration and len(self._segments) < self.segment_count:
@@ -303,7 +311,7 @@ class Note(object):
                     velocity,
                     phoneme,
                     duration=self.duration - total_time,
-                    type=self.segment_options.get('type', 'note'),
+                    type=self.segment_options.get("type", "note"),
                 )
             )
         return self._segments
@@ -493,7 +501,7 @@ class MidiTrack(object):
 
         self.start = start
         if not self.start:
-            self.start =  bpm_to_time(start_bpm, start_count, start_time_sig)
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
         self.start_segment_count = int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
         self.kwargs = kwargs
         self._notes = []

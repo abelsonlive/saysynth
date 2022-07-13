@@ -11,11 +11,11 @@ Generate music with the say command. Sounds like this:
 * activate it `source .venv/bin/activate`
 * install the lib `pip install -e . `
 
-## usage 
+## usage
 
 ### `sy midi`
 
-`sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement. 
+`sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.
 
 `sy midi` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
 
@@ -30,7 +30,7 @@ Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 Here's a simple example of `sy midi` that pipes its output to the `say command`: (**NOTE**: The only `say` voices which accept pitch contours are `Fred`, `Alex` and `Victoria`)
 
 ```shell
-sy midi examples/arp.mid --phoneme m | say -v Fred 
+sy midi examples/arp.mid --phoneme m | say -v Fred
 ```
 
 Here, we pass in a midi file and generate a series pitches all with the phoneme `m`. `sy midi` fills in gaps between notes with silence using the `%` phoneme.
@@ -100,14 +100,17 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo
 
-- [ ] (1) add more pitches to midi utils
-- [ ] (3) add individual track launching/config overrides in seq.yml
-- [ ] (5) controls for intra-phoneme pitch modulation ?
+- [] () Basic text-to-speech via text_to_phonemes
+- [ ] (5) controls for intra-phoneme pitch modulation
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
 - [ ] (2) Improve soundfont to include all phoneme + velocity params.
+- [x] (3) add individual track launching/config overrides in seq.yml
+- [x] (2) add global configs to sequence file.
+- [x] (1) add more pitches to midi utils
 - [x] (6) word-to-phoneme conversion
+- [x] (2) Add syllable counting.
 - [x] (4) arpeggiation via `midi-utils` ?
 - [x] (1) custom note list for a chord
 
@@ -116,4 +119,3 @@ You can see the full list of options via `sy seq --help`.
 - use pedalboard / guitarboard for realtime audio processing?
   * https://github.com/spotify/pedalboard
   * https://github.com/stefanobazzi/guitarboard
- 

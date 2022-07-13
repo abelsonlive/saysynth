@@ -1,7 +1,7 @@
 """
 Play a sequence of commands concurrently via yaml specification
 """
-import sys
+import copy
 from pathos.multiprocessing import ProcessingPool as Pool
 
 import yaml
@@ -17,21 +17,47 @@ TRACK_FUNCS = {
     "arp": arp.run,
 }
 
-def _run_track_func(kwargs):
-    kwargs['exec'] = True
+def _run_track_func(item):
+    name, kwargs = item
     type = kwargs.get('type', None)
     options = kwargs.get('options', {})
+    options['exec'] = True
     if type not in TRACK_FUNCS:
         raise ValueError(f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}')
+    print(f'Starting track {name} with kwargs: {kwargs}')
     return TRACK_FUNCS.get(type)(**options)
 
 def run(**kwargs):
-    seq_config = yaml.safe_load(kwargs['seq_config'])
-    tracks = seq_config.pop('tracks', [])
-    return Pool(len(tracks)).map(_run_track_func, tracks)
+    base_config = yaml.safe_load(kwargs['base_config'])
+    config_overrides = kwargs['config_overrides']
+    globals = base_config.pop('globals', {})
+    tracks = kwargs.get('tracks') or []
+    items = []
+    for track_name, base_track_config in base_config.get('tracks', {}).items():
+
+        # optionally skip tracks
+        if len(tracks):
+            if track_name not in tracks:
+                continue
+
+        # allow for track-specific overrides
+        track_overrides = config_overrides.pop(track_name, {})
+        config_overrides.update(track_overrides)
+
+        # create track config
+        track_config = copy.copy(globals) # start with globals
+        track_config.update(base_track_config) # override with base track configs
+        track_config.update(config_overrides) # override at runtime
+
+        # add to run items
+        items.append((track_name, track_config))
+
+    return Pool(len(items)).map(_run_track_func, items)
 
 
 @click.command()
-@click.argument("seq_config", type=click.File(), required=True)
+@click.argument("base_config", type=click.File(), required=True)
+@click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
+@click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     return run(**kwargs)

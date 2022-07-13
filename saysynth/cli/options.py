@@ -181,7 +181,7 @@ segment_bpm_opt = click.option(
 segment_count_opt = click.option(
     "-sc",
     "--segment-count",
-    default=1/16,
+    default=1 / 16,
     type=str,
     show_default=True,
     help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",
