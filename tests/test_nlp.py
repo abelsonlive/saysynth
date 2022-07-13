@@ -20,7 +20,7 @@ def test_word_to_syllable_count():
     assert syllables == 2
 
 
-def test_word_to_syllable_count():
+def test_process_text_for_say():
     text = "hello world. I am a computer."
     words = nlp.process_text_for_say(text)
     assert words[0][1] == ["h", "AAh", "l", "1OW"]
