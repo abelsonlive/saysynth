@@ -58,7 +58,7 @@ def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
 
 
 def cmd(
-    text: Optional[str] = None,
+    input_text: Optional[str] = None,
     voice: Optional[str] = None,
     rate: Optional[int] = None,
     input_file: Optional[str] = None,
@@ -167,7 +167,7 @@ def cmd(
             The audio converter quality level between 0 (lowest) and 127 (highest).
 
     """
-    if not text and not input_file:
+    if not input_text and not input_file:
         raise ValueError("Must provide `text` or `input_file`")
 
     # override text if input file is provided
@@ -191,8 +191,8 @@ def cmd(
 
     # construct base command
     cmd = [executable]
-    if text:
-        cmd.append(text)
+    if input_text:
+        cmd.append(input_text)
     elif input_file:
         cmd.extend(["-f", input_file])
     if voice:

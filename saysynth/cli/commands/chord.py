@@ -35,6 +35,7 @@ def run(**kwargs):
 
 @click.command()
 @click.argument("root", type=note_to_midi, default="A2")
+@click.option("-tx", "--text", type=str, default=None, help="Text to 'sing', e.g. to use when selecting phonemes.")
 @chord_opts
 @start_opts
 @duration_opts

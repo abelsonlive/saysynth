@@ -1,5 +1,6 @@
 import random
 import copy
+import math
 from typing import Optional, List, Union, Tuple, Dict, Any
 
 from midi_utils import (
@@ -33,6 +34,8 @@ class Word(object):
         self.text = args[2]
         self.syllables = args[0]
         self.phonemes = args[1]
+        self.n_phonemes = len(self.phonemes)
+        self.max_phonemes_per_syllable = math.floor(self.n_phonemes / self.syllables)
 
 
 class Lyrics(object):
@@ -40,6 +43,16 @@ class Lyrics(object):
     def __init__(self, text):
         self.text = text
         self.words = [Word(*word) for word in nlp.process_text_for_say(text)]
+
+        self.n_words = len(self.words)
+        self.n_syllables = sum([word.syllables for word in self.words])
+        self.phonemes = [p for word in self.words for p in word.phonemes]
+        self.n_phonemes = len(self.phonemes)
+
+    def get_phoneme_for_segment(self, index):
+        seg_index = index % self.n_phonemes
+        phon = self.phonemes[seg_index]
+        return phon
 
 
 class Segment(object):
@@ -101,12 +114,12 @@ class Segment(object):
         Translate a midi velocity value (0-127) into a phoneme emphasis value ("", "1", or "2")
         when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
         """
-        if not self.velocity:
-            return ""
-        if self.velocity > self._emphasis[1]:
-            return "2"
-        if self.velocity > self._emphasis[0]:
-            return "1"
+        # if not self.velocity:
+        #     return ""
+        # if self.velocity > self._emphasis[1]:
+        #     return "2"
+        # if self.velocity > self._emphasis[0]:
+        #     return "1"
         return ""
 
     def to_text(self):
@@ -127,6 +140,7 @@ class Note(object):
         self,
         note: Union[int, str] = "A3",
         phoneme: str = "m",
+        text: Optional[str] = None,
         # start position
         start: Optional[int] = 0,
         start_bpm: Optional[Union[float, int]] = 120,
@@ -173,6 +187,11 @@ class Note(object):
         # phoneme
         self.phoneme = phoneme
 
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
         # start position
         self.start = start
         if not self.start:
@@ -210,7 +229,7 @@ class Note(object):
         self.randomize_segments = randomize_segments
         self.randomize_start = randomize_start
 
-    def _get_phoneme(self):
+    def _get_phoneme(self, index):
         # handle phoneme randomization
         if self.randomize_phoneme:
             if self.randomize_phoneme == "all":
@@ -230,6 +249,11 @@ class Note(object):
                 return random.choice(
                     [c.strip() for c in self.randomize_phoneme.split(",")]
                 )
+
+        # handle lyrics
+        if self.lyrics:
+            return self.lyrics.get_phoneme_for_segment(index)
+
         return self.phoneme
 
     def _get_note(self):
@@ -254,7 +278,6 @@ class Note(object):
         index=0,
         note=None,
         velocity=0,
-        phoneme=None,
         duration=None,
         **kwargs,
     ):
@@ -264,12 +287,12 @@ class Note(object):
         if "velocity" in self.randomize_segments and self.randomize_velocity:
             velocity = self._get_velocity()
         if "phoneme" in self.randomize_segments and self.randomize_phoneme:
-            phoneme = self._get_phoneme()
+            phoneme = self._get_phoneme(index=None)
 
         return Segment(
             note=note,
             velocity=velocity * self.adsr.get_value(index),
-            phoneme=phoneme,
+            phoneme=self._get_phoneme(index),
             duration=duration or self.segment_duration,
             **self._get_segment_kwargs(**kwargs),
         )
@@ -284,7 +307,6 @@ class Note(object):
         # get initial value of note + velocity + phoneme
         note = self._get_note()
         velocity = self._get_velocity()
-        phoneme = self._get_phoneme()
 
         if self.start and self.start > 0:
             # create multiple silent phonemes which add up to the desired start position
@@ -310,7 +332,6 @@ class Note(object):
                 index,
                 note,
                 velocity,
-                phoneme,
                 type=self.segment_options.get("type", "note"),
             )
             self._segments.append(segment)
@@ -323,7 +344,6 @@ class Note(object):
                     index + 1,
                     note,
                     velocity,
-                    phoneme,
                     duration=self.duration - total_time,
                     type=self.segment_options.get("type", "note"),
                 )
@@ -386,7 +406,8 @@ class Chord(object):
         commands = []
         for note in self.notes:
             cmd_kwargs = prepare_options_for_say(
-                text=note.to_say_text(), **self.get_kwargs(note=note.note, type="note")
+                input_text=note.to_say_text(),
+                **self.get_kwargs(note=note.note, type="note"),
             )
             commands.append(cmd_kwargs)
         say.spawn(commands)
@@ -397,6 +418,7 @@ class Arp(object):
 
     def __init__(
         self,
+        text: Optional[str] = None,  # text to 'sing'
         notes: List[int] = [],  # arbitrary list of notes to arpeggiate
         root: str = "A3",  # root note of chord
         chord: str = "min6_9",  # chord name,
@@ -441,6 +463,7 @@ class Arp(object):
             )
 
         self.sequence = midi_arp(
+            text=text,
             notes=notes,
             root=root,
             chord=chord,

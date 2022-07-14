@@ -2,14 +2,14 @@ from typing import List, Tuple
 
 import nltk
 
-try:
-    nltk.data.find("tokenizers/punkt")
-except LookupError:
-    nltk.download("cmudict")
-try:
-    nltk.data.find("tokenizers/punkt")
-except LookupError:
-    nltk.download("punkt")
+# try:
+#     nltk.data.find("tokenizers/punkt")
+# except LookupError:
+#     nltk.download("cmudict")
+# try:
+#     nltk.data.find("tokenizers/punkt")
+# except LookupError:
+#     nltk.download("punkt")
 from nltk.tokenize import word_tokenize
 from nltk.corpus import cmudict
 from g2p_en import G2p
@@ -27,6 +27,7 @@ def word_to_g2p_phonemes(text: str) -> List[str]:
 
 def word_to_say_phonemes(text: str) -> List[str]:
     g2p_phonemes = word_to_g2p_phonemes(text)
+    print(g2p_phonemes, text)
     return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in g2p_phonemes]
 
 
@@ -62,6 +63,6 @@ def process_text_for_say(text) -> List[Tuple[int, List[str], str]]:
     return [
         (word_to_syllable_count(word), word_to_say_phonemes(word), word)
         if word not in [",", ".", "?", "!", "-", ":", ";"]
-        else (1, ["%"])  # silence
+        else (1, ["%"], "")  # silence
         for word in word_tokenize(text)
     ]

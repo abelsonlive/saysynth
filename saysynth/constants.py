@@ -226,7 +226,7 @@ G2P_PHONEMES_TO_SAY_PHONEMES = {
     "B": "b",
     "CH": "C",
     "D": "d",
-    "DH": "J",
+    "DH": "T",
     "EH0": "EH",
     "EH1": "1EH",
     "EH2": "2EH",

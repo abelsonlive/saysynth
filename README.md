@@ -100,12 +100,13 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo
 
-- [] () Basic text-to-speech via text_to_phonemes
+- [ ] (3) Add text-to-speech in arp and midi commands
 - [ ] (5) controls for intra-phoneme pitch modulation
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
 - [ ] (2) Improve soundfont to include all phoneme + velocity params.
+- [x] (3) Basic text-to-speech via text_to_phonemes
 - [x] (3) add individual track launching/config overrides in seq.yml
 - [x] (2) add global configs to sequence file.
 - [x] (1) add more pitches to midi utils

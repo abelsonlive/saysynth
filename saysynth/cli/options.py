@@ -22,14 +22,14 @@ def group_options(*options):
     return wrapper
 
 
-def prepare_options_for_say(text: str, **kwargs):
+def prepare_options_for_say(input_text: str, **kwargs):
     # handle some param edge cases
     rp = kwargs.get("randomize_phoneme")
     # for convenience, set the voice option to the one specified
     # in randomize phoneme.
     if rp and ":" in rp:
         kwargs["voice"] = rp.split(":")[0].strip().title()
-    kwargs["text"] = text
+    kwargs["input_text"] = input_text
     kwargs["use_tempfile"] = True
     return kwargs
 
