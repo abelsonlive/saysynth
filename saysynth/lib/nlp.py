@@ -17,21 +17,25 @@ from g2p_en import G2p
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
 
 
-G2P = G2p()
-CMU = cmudict.dict()
+G2P = None
+CMU = None
 
 
 def word_to_g2p_phonemes(text: str) -> List[str]:
+    global G2P
+    if not G2P:
+        G2P = G2p()
     return G2P(text)
 
 
 def word_to_say_phonemes(text: str) -> List[str]:
-    g2p_phonemes = word_to_g2p_phonemes(text)
-    print(g2p_phonemes, text)
-    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in g2p_phonemes]
+    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
 
 
 def word_to_syllable_count(word: str) -> int:
+    global CMU
+    if not CMU:
+        CMU = cmudict.dict()
     try:
         return [len(list(y for y in x if y[-1].isdigit())) for x in CMU[word.lower()]][
             0
