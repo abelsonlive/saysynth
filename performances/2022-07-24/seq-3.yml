@@ -1,0 +1,18 @@
+
+globals:
+  start_bpm: 120
+  duration_bpm: 120
+  segment_bpm: 120
+  rate: 160
+  stereo: true
+  exec: true
+
+tracks:
+
+  # Initial drone-y chord
+  shaker:
+    type: arp
+    options:
+      start_count: 0
+
+      loop: 1000

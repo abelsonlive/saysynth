@@ -1,3 +1,0 @@
-one: sy arp -ro E0 -c min  -bb 40 -bc 1/16 -l 5 -sl 'down' -x -p s  -vl 30,40,50 -l 128 -ad sy-2 &
-two: sy arp -ro E0 -c min -bb 40 -bc 1/16 -l 5 -sl 'down' -x -p m -vl 30,40,50 -l
-three: sy arp -ro E0 -c min  -bb  80 -bc 1/16 -l 5 -sl 'downup' -x -p s  -vl 30,40,50 -l 256 -ad sy-2 &
