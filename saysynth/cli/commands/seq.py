@@ -24,7 +24,7 @@ def _run_track_func(item):
     options['exec'] = True
     if type not in TRACK_FUNCS:
         raise ValueError(f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}')
-    print(f'Starting track {name} with kwargs: {kwargs}')
+    print(f'Starting track {name} with  options: {kwargs}')
     return TRACK_FUNCS.get(type)(**options)
 
 def run(**kwargs):
@@ -33,7 +33,7 @@ def run(**kwargs):
     globals = base_config.pop('globals', {})
     tracks = kwargs.get('tracks') or []
     items = []
-    for track_name, base_track_config in base_config.get('tracks', {}).items():
+    for track_name, track_config in base_config.get('tracks', {}).items():
 
         # optionally skip tracks
         if len(tracks):
@@ -45,9 +45,10 @@ def run(**kwargs):
         config_overrides.update(track_overrides)
 
         # create track config
-        track_config = copy.copy(globals) # start with globals
-        track_config.update(base_track_config) # override with base track configs
-        track_config.update(config_overrides) # override at runtime
+        track_options = copy.copy(globals) # start with globals
+        track_options.update(track_config.get('options', {})) # override with base track configs
+        track_options.update(config_overrides)
+        track_config['options'] = track_options
 
         # add to run items
         items.append((track_name, track_config))
