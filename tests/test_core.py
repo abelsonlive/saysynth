@@ -3,7 +3,7 @@ from saysynth import Segment, Note, MidiTrack, Lyrics, Word
 
 def test_segment():
     segment = Segment(note="A3", velocity=127, duration=100)
-    assert segment.to_text() == "[[ volm 1.0 ]] 2m {D 100; P 440:0 440:100}"
+    assert segment.to_text() == "[[ volm 1.0 ]] 2m {D 100; P 440:0}"
 
 
 def test_note():
@@ -23,11 +23,11 @@ def test_note():
     )
     assert (
         note.segments[0].to_text()
-        == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0 523.25:100}"
+        == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0}"
     )
     assert (
         note.segments[-1].to_text()
-        == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0 523.25:100}"
+        == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0}"
     )
 
 
