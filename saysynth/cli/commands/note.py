@@ -6,8 +6,7 @@ from midi_utils import note_to_midi
 from saysynth import Note, say
 from saysynth.cli.options import (
     say_opts,
-    chord_opts,
-    arp_opts,
+    show_volume_per_segment_opt,
     start_opts,
     velocity_opts,
     phoneme_opts,
@@ -45,6 +44,7 @@ def run(**kwargs):
 @duration_opts
 @phoneme_opts
 @velocity_opts
+@show_volume_per_segment_opt
 @adsr_opts
 @segment_opts
 @click.option(

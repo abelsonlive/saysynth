@@ -292,3 +292,8 @@ SAY_EMPHASIS = [75, 100]
 
 # the min and max range of volume levels to map to midi velocities
 SAY_VOLUME_RANGE = [0.0, 1.0]
+
+# the number of notes per sequence to show volume tags. showing too many can cause random drop-outs
+SAY_SHOW_VOLUME_PER_NOTE = 2
+# the number of segments per note to show volume tags. showing too many can cause random drop-outs
+SAY_SHOW_VOLUME_PER_SEGMENT = 4

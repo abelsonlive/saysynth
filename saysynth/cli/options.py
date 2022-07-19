@@ -10,6 +10,8 @@ from saysynth.constants import (
     SAY_PHONEME_CLASSES,
     SAY_SEGMENT_MAX_DURATION,
     SAY_VOLUME_RANGE,
+    SAY_SHOW_VOLUME_PER_NOTE,
+    SAY_SHOW_VOLUME_PER_SEGMENT,
 )
 
 
@@ -81,7 +83,7 @@ phoneme_opt = click.option(
     default="m",
     help="The phoneme to use.",
     show_default=True,
-    type=click.Choice(SAY_ALL_PHONEMES),
+    type= str, #click.Choice(SAY_ALL_PHONEMES),
 )
 randomize_phoneme_opt = click.option(
     "-rp",
@@ -246,6 +248,30 @@ velocity_opts = group_options(
     volume_range_opt,
     randomize_velocity_opt,
 )
+
+# Show Volume Opts
+
+
+show_volume_per_segment_opt = click.option(
+    "-vps",
+    "--show-volume-per-segment",
+    default=SAY_SHOW_VOLUME_PER_SEGMENT,
+    type=int,
+    show_default=True,
+    help="The number of segments per note to show volume tags. showing too many can cause random drop-outs",
+)
+
+show_volume_per_note_opt = click.option(
+    "-vpn",
+    "--show-volume-per-note",
+    default=SAY_SHOW_VOLUME_PER_NOTE,
+    type=int,
+    show_default=True,
+    help="The number of notes per sequence to show volume tags. showing too many can cause random drop-outs",
+)
+
+
+show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
 
 
 # ADSR Options

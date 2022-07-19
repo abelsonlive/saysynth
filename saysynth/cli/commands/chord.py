@@ -7,6 +7,7 @@ from saysynth import Chord
 from saysynth.cli.options import (
     say_opts,
     velocity_opts,
+    show_volume_opts,
     phoneme_opts,
     segment_opts,
     chord_opts,
@@ -40,6 +41,7 @@ def run(**kwargs):
 @start_opts
 @duration_opts
 @velocity_opts
+@show_volume_opts
 @adsr_opts
 @phoneme_opts
 @segment_opts

@@ -70,6 +70,7 @@ class Segment(object):
         type: str = "note",
         emphasis: Tuple[int, int] = SAY_EMPHASIS,
         volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
+        show_volume: bool = True,
         duration_sig_digits: int = 4,
         **kwargs,
     ):
@@ -80,6 +81,7 @@ class Segment(object):
         self.note = note
         self.is_silence = type == "silence"
         self.volume_range = volume_range
+        self.show_volume = show_volume
         self.duration_sig_digits = duration_sig_digits
 
     @property
@@ -87,10 +89,20 @@ class Segment(object):
         return self._phoneme
 
     @property
+    def phoneme_has_emphasis(self):
+        if (
+            self._phoneme.startswith("0")
+            or self._phoneme.startswith("1")
+            or self._phoneme.startswith("2")
+        ):
+            return True
+        return False
+
+    @property
     def frequency_envelope(self):
         # lookup frequency
         freq = midi_to_freq(note_to_midi(self.note))
-        return f"P {freq}:0 {freq}:100"
+        return f"P {freq}:0"
 
     @property
     def duration(self):
@@ -106,20 +118,25 @@ class Segment(object):
         """
         Translate a midi velocity value (0-127) into a pair of say volume tags, eg: "[[ volm +0.1 ]]"
         """
-        return f"[[ volm {rescale(self.velocity, [0, 127], self.volume_range)} ]]"
+        if self.show_volume:
+            volm = rescale(self.velocity, [0, 127], self.volume_range)
+            return f"[[ volm {volm} ]]"
+        return ""
 
     @property
     def emphasis(self) -> str:
         """
         Translate a midi velocity value (0-127) into a phoneme emphasis value ("", "1", or "2")
         when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+        Don't perform this action when the phoneme already has an emphasis included.
         """
-        # if not self.velocity:
-        #     return ""
-        # if self.velocity > self._emphasis[1]:
-        #     return "2"
-        # if self.velocity > self._emphasis[0]:
-        #     return "1"
+        if not self.phoneme_has_emphasis:
+            if not self.velocity:
+                return ""
+            if self.velocity > self._emphasis[1]:
+                return "2"
+            if self.velocity > self._emphasis[0]:
+                return "1"
         return ""
 
     def to_text(self):
@@ -128,7 +145,7 @@ class Segment(object):
         TODO: Handle intra-note modulation?
         """
         if self.is_silence:
-            return f"{self.volume} {SAY_PHONEME_SILENCE} {{D {self.duration}}}"
+            return f"{SAY_PHONEME_SILENCE} {{D {self.duration}}}"
         return f"{self.volume} {self.emphasis}{self.phoneme} {{D {self.duration}; {self.frequency_envelope}}}"
 
     def __eq__(self, other):
@@ -148,6 +165,8 @@ class Note(object):
         start_time_sig: str = "4/4",
         # envelope
         velocity: int = 127,
+        show_volume_per_segment: int = 3,
+        show_volume: bool = True,
         attack: Union[float, int] = 0,
         decay: Union[float, int] = 0,
         sustain: Union[float, int] = 1,
@@ -208,6 +227,8 @@ class Note(object):
 
         # velocity
         self.velocity = velocity
+        self.show_volume_per_segment = show_volume_per_segment
+        self.show_volume = show_volume
 
         # segmentation
         self.segment_duration = segment_duration
@@ -286,14 +307,13 @@ class Note(object):
             note = self._get_note()
         if "velocity" in self.randomize_segments and self.randomize_velocity:
             velocity = self._get_velocity()
-        if "phoneme" in self.randomize_segments and self.randomize_phoneme:
-            phoneme = self._get_phoneme(index=None)
 
         return Segment(
             note=note,
             velocity=velocity * self.adsr.get_value(index),
             phoneme=self._get_phoneme(index),
             duration=duration or self.segment_duration,
+            show_volume=self.show_volume and index % self.show_volume_per_segment == 0,
             **self._get_segment_kwargs(**kwargs),
         )
 
@@ -431,6 +451,7 @@ class Arp(object):
         # velocities are retrieved using a modulo so
         # this can be any duration and will be applied
         # in order
+        show_volume_per_note: int = 3,
         beat_bpm: float = 131.0,  # bpm to use when determining beat length
         beat_count: Union[float, int, str] = "1/16",  # count of one beat of the arp
         beat_time_sig: str = "4/4",  # time signature of arp
@@ -463,7 +484,6 @@ class Arp(object):
             )
 
         self.sequence = midi_arp(
-            text=text,
             notes=notes,
             root=root,
             chord=chord,
@@ -490,22 +510,25 @@ class Arp(object):
             duration=duration,
             loops=loops,
         )
+        self.show_volume_per_note = show_volume_per_note
         self.note_options = note_options
 
-    def get_kwargs(self, **kwargs):
+    def get_kwargs(self, index, **kwargs):
         """
         get kwargs + update with new ones
         used for mapping similar kwards over different notes
         """
         d = dict(self.note_options.items())
         d.update(kwargs)
+        d["show_volume"] = index % self.show_volume_per_note == 0
         return d
 
     @property
     def notes(self):
         if not len(self._notes):
-            for note in self.sequence:
-                self._notes.append(Note(**self.get_kwargs(**note)))
+            for i, note in enumerate(self.sequence):
+                kwargs = self.get_kwargs(i, **note)
+                self._notes.append(Note(**kwargs))
         return self._notes
 
     def to_text(self):

@@ -106,6 +106,7 @@ You can see the full list of options via `sy seq --help`.
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
 - [ ] (2) Improve soundfont to include all note params
+- [x] (4) Figure out why notes drop out (it's because of too many `[[ volm ]]` tags; add an option which removes these )
 - [x] (3) Basic text-to-speech via text_to_phonemes
 - [x] (3) add individual track launching/config overrides in seq.yml
 - [x] (2) add global configs to sequence file.

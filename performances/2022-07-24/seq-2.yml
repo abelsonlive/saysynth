@@ -44,7 +44,7 @@ tracks:
   drone_3:
     type: chord
     options:
-      start_count: 32
+      start_count: 64
       root: D4
       chord: maj6
       duration_count: 128

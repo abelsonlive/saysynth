@@ -16,6 +16,7 @@ from saysynth.cli.options import (
     duration_opts,
     velocity_emphasis_opt,
     volume_range_opt,
+    show_volume_opts,
     randomize_velocity_opt,
     prepare_options_for_say
 )
@@ -48,6 +49,7 @@ def run(**kwargs):
 @velocity_emphasis_opt
 @volume_range_opt
 @randomize_velocity_opt
+@show_volume_opts
 @start_opts
 @duration_opts
 @phoneme_opts
