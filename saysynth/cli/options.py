@@ -499,12 +499,20 @@ octaves_opt = click.option(
     help="a list of octaves to add to the notes",
 )
 
+def _handle_styles_opt(x):
+    if ',' in x:
+        return [str(i.strip().lower()) for i in x.split(",")]
+    if x:
+        return [x]
+    return []
+
+
 styles_opt = click.option(
     "-sl",
     "--styles",
     required=False,
     default="down",
-    type=lambda x: [str(i.strip().lower()) for i in x.split(",")] if x else [],
+    type=_handle_styles_opt,
     help=f"A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
 )
 

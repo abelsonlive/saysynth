@@ -1,15 +1,17 @@
 globals:
   start_bpm: 100
   duration_bpm: 100
+  beat_bpm: 100
   segment_bpm: 100
   rate: 160
   stereo: true
   exec: true
+  audio_device: sy-1
 
 tracks:
 
   # Initial drone-y chord
-  drone_1:
+  drone_d2:
     type: chord
     options:
       start_count: 0
@@ -17,42 +19,48 @@ tracks:
       chord: maj6_9
       duration_count: 128
       segment_count: 1/2
-      attack: 0.2
-      decay: 0.4
-      sustain: 0.6
-      release: 0.4
       randomize_segments: phoneme
-      randomize_phoneme: 'Fred:drone'
-      volume_range: [0.0, 0.7]
+      randomize_phonemes: m
+      volume_range: [0.0, 0.3]
+      audio_device: sy-3
+
   # Initial drone-y chord
-  drone_2:
+  drone_d3:
     type: chord
     options:
-      start_count: 32
+      start_count: 16
       root: D3
       chord: maj7
       duration_count: 128
-      segment_count: 1/2
-      attack: 0.2
-      decay: 0.4
-      sustain: 0.6
-      release: 0.4
-      randomize_phonemes: AA,AY
-      randomize_segments: phonemes
-      volume_range: [0.0, 0.5]
+      segment_count: 1/4
+      randomize_phonemes: m
+      volume_range: [0.1, 0.3]
+      audio_device: sy-3
+
   # Initial drone-y chord
-  drone_3:
+  drone_d4:
     type: chord
     options:
-      start_count: 64
-      root: D4
+      start_count: 32
+      root: D2
       chord: maj6
       duration_count: 128
       segment_count: 1/2
-      attack: 0.2
-      decay: 0.4
-      sustain: 0.6
-      release: 0.4
-      randomize_phonemes: AA,AY
+      randomize_phonemes: dUW
+      volume_range: [0.1, 0.4]
+      audio_device: sy-3
+
+  siren_arp:
+    type: arp
+    options:
+      root: F#3
+      start_count: 64
+      octaves: [0,2]
+      beat_count: 1/12
+      styles: [downup,random_silence]
+      randomize_phoneme: dUW
       randomize_segments: phonemes
-      volume_range: [0.0, 0.4]
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.4]
+      loops: 100
+      audio_device: sy-4

@@ -3,7 +3,7 @@ globals:
   duration_bpm: 80
   segment_bpm: 80
   rate: 160
-  stereo: true
+  stereo: false
   exec: true
 
 tracks:
@@ -13,7 +13,7 @@ tracks:
     type: chord
     options:
       start_count: 0
-      root: E2
+      root: E1
       rate: 160
       chord: min6
       duration_count: 128
@@ -24,16 +24,15 @@ tracks:
       release: 0.4
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
-      volume_range: [0.0, 0.9]
-      # audio_device: sy-1
+      volume_range: [0.02, 0.7]
+      audio_device: sy-1
 
   note_b3:
     type: note
     options:
-      stereo: true
       root: B3
       start_count: 8
-      duration_count: 128
+      duration_count: 144
       segment_count: 1/6
       attack: 0.3
       decay: 0.3
@@ -42,7 +41,7 @@ tracks:
       randomize_segments: phoneme,octave
       randomize_phoneme: l,m,n,OH
       volume_range: [0.05, 0.4]
-      # audio_device: sy-3
+      audio_device: sy-4
 
   note_d4:
     type: note
@@ -50,7 +49,7 @@ tracks:
       root: D4
       rate: 160
       start_count: 32
-      duration_count: 128
+      duration_count: 160
       segment_count: 1/6
       attack: 0.3
       decay: 0.3
@@ -60,40 +59,46 @@ tracks:
       randomize_segments: phoneme,octave,velocity
       phoneme: EY
       volume_range: [0.05, 0.4]
-      # audio_device: sy-4
+      audio_device: sy-4
+
   chord_b2:
     type: chord
     options:
       root: B2
       chord: min7
-      start_count: 64
+      start_count: 80
       attack: 0.3
       release: 0.5
-      duration: 60000
+      duration_count: 80
       segment_count: 1
       randomize_phoneme: wOY,AA
-      volume_range: [0.05, 0.4]
+      volume_range: [0.05, 0.31]
+      audio_device: sy-2
+
   chord_b3:
     type: chord
     options:
       root: B3
       chord: min7
-      start_count: 80
+      start_count: 96
       attack: 0.3
       release: 0.5
-      duration: 60000
+      duration_count: 64
       segment_count: 1
       randomize_phoneme: wOY,AA
-      volume_range: [0.05, 0.4]
+      volume_range: [0.05, 0.31]
+      audio_device: sy-2
+
   chord_b4:
     type: chord
     options:
       root: B4
       chord: min7
-      start_count: 96
+      start_count: 112
+      duration_count: 48
       attack: 0.3
       release: 0.5
-      duration: 60000
       segment_count: 1
       randomize_phoneme: wOY,AA
-      volume_range: [0.05, 0.4]
+      volume_range: [0.05, 0.31]
+      audio_device: sy-2

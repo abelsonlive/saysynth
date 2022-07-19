@@ -102,7 +102,7 @@ class Segment(object):
     def frequency_envelope(self):
         # lookup frequency
         freq = midi_to_freq(note_to_midi(self.note))
-        return f"P {freq}:0"
+        return f"P {freq}:0 {freq}:100"
 
     @property
     def duration(self):
@@ -159,7 +159,7 @@ class Note(object):
         phoneme: str = "m",
         text: Optional[str] = None,
         # start position
-        start: Optional[int] = 0,
+        start: Optional[int] = None,
         start_bpm: Optional[Union[float, int]] = 120,
         start_count: Union[str, float, int] = 0,
         start_time_sig: str = "4/4",

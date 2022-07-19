@@ -16,7 +16,7 @@ tracks:
       root: F#0
       chord_notes: [0,3,7,14]
       octaves: [1]
-      start_count: 2
+      start_count: 0
       beat_count: 1/16
       style: down
       randomize_phoneme: m,n
@@ -30,7 +30,7 @@ tracks:
       root: F#1
       chord_notes: [2,3,7,14]
       octaves: [1]
-      start_count: 0
+      start_count: 16
       beat_count: 1/16
       style: down,odd_off,random_octaves
       randomize_phoneme: m,n
