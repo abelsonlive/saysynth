@@ -39,8 +39,8 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_segments: phoneme,octave
-      randomize_phoneme: l,m,n,OH
-      volume_range: [0.05, 0.4]
+      randomize_phoneme: AY
+      volume_range: [0.1, 0.4]
       audio_device: sy-4
 
   note_d4:
@@ -50,7 +50,7 @@ tracks:
       rate: 160
       start_count: 32
       duration_count: 160
-      segment_count: 1/6
+      segment_count: 1/3
       attack: 0.3
       decay: 0.3
       sustain: 0.6
@@ -58,7 +58,7 @@ tracks:
       randomize_velocity: [40, 100]
       randomize_segments: phoneme,octave,velocity
       phoneme: EY
-      volume_range: [0.05, 0.4]
+      volume_range: [0.1, 0.4]
       audio_device: sy-4
 
   chord_b2:
