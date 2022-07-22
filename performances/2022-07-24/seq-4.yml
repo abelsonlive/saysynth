@@ -19,7 +19,7 @@ tracks:
       release: 0.2
       chord_notes: [-12,0,4,7,9,14]
       start_count: 0
-      duration_count: 144
+      duration_count: 169
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
       volume_range: [0.0, 0.7]
@@ -35,7 +35,7 @@ tracks:
       release: 0.2
       chord_notes: [-12,0,4,7,9,14]
       start_count: 0
-      duration_count: 144
+      duration_count: 137
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
       volume_range: [0.0, 0.7]
@@ -48,15 +48,15 @@ tracks:
       root: D1
       chord_notes: [7]
       octaves: [0]
-      loops: 48
+      loops: 16
       beat_count: 2
       note_count: 2
       styles: [up]
       randomize_phoneme: EY
       segment_count: 1
       rate: 160
-      velocities: [60,70,90]
-      volume_range: [0.05, 0.4]
+      velocities: [20,30,20]
+      volume_range: [0.05, 0.2]
       audio_device: sy-3
 
   descending_melody:
@@ -66,7 +66,7 @@ tracks:
       root: E2
       chord_notes: [7]
       octaves: [0]
-      loops: 24
+      loops: 16
       beat_count: 4
       note_count: 4
       styles: [down]
@@ -84,7 +84,7 @@ tracks:
       root: D3
       chord_notes: [7]
       octaves: [0]
-      loops: 24
+      loops: 16
       beat_count: 8
       note_count: 8
       styles: [up]
