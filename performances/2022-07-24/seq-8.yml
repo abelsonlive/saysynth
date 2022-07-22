@@ -1,0 +1,78 @@
+
+globals:
+  start_bpm: 142
+  duration_bpm: 142
+  segment_bpm: 142
+  beat_bpm: 142
+  note_bpm: 142
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+  drone:
+    type: chord
+    options:
+      root: A1
+      chord_notes: [0,4,7,9,14]
+      randomize_phoneme: Fred:drone
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.3]
+      duration_count: 144
+      audio_device: sy-1
+
+  bass_arp:
+    type: arp
+    options:
+      root: E1
+      chord: sus
+      start_count: 0
+      note_count: 3/64
+      styles: [down]
+      randomize_phoneme: Z,z,m
+      velocities: [10,20,40]
+      volume_range: [0.08, 0.11]
+      loops: 444
+      duration_count: 396
+      audio_device: sy-2
+
+  rite_aid_chord:
+    type: chord
+    options:
+      start_count: 256
+      attack: 0.5
+      release: 0.5
+      root: E2
+      chord: maj
+      inversions: [-1.0,0,0]
+      octaves: [0]
+      duration_count: 128
+      segment_count: 1/6
+      text: Take a left at dah Rite Aid.
+      voice: Victoria
+      segment_count: 1/18
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.0, 0.6]
+      audio_device: sy-3
+
+  left_lane_chord:
+    type: chord
+    options:
+      start_count: 320
+      attack: 0.5
+      release: 0.5
+      root: E2
+      inversions: [0,-1,0]
+      chord: maj
+      inversions: [-1.0,0,0]
+      octaves: [0]
+      duration_count: 128
+      segment_count: 1/6
+      text: Take a right from dah left lane.
+      voice: Victoria
+      segment_count: 1/18
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.0, 0.6]
+      audio_device: sy-4

@@ -1,0 +1,55 @@
+
+globals:
+  start_bpm: 38
+  duration_bpm: 38
+  segment_bpm: 38
+  beat_bpm: 38
+  note_bpm: 38
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+  drone:
+    type: chord
+    options:
+      root: Ab1
+      chord_notes: [0,3,7,8,10,15]
+      randomize_phoneme: Fred:drone
+      chord_velocities: [60,70,90,59]
+      volume_range: [0.1, 0.3]
+      segment_count: 1/6
+      duration_count: 144
+      audio_device: sy-1
+      attack: 0.3
+
+
+  drone_2:
+    type: chord
+    options:
+      root: Ab2
+      start_count: 16
+      chord_notes: [-12,-9,2,7,8,10,-5]
+      text: liv and liv and liv and liv and
+      chord_velocities: [60,70,90,59]
+      volume_range: [0.0, 0.7]
+      segment_count: 1/3
+      duration_count: 144
+      audio_device: sy-2
+      attack: 0.2
+
+
+  # bass arp
+  drone_3:
+    type: note
+    options:
+      start_count: 32
+      root: F#3
+      chord: maj6
+      attack: 0.2
+      release: 0.8
+      duration_count: 144
+      randomize_phoneme: AA
+      randomize_segments: octaves,velocity
+      volume_range: [0.0, 0.7]
+      audio_device: sy-3

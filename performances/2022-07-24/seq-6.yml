@@ -1,0 +1,69 @@
+
+globals:
+  start_bpm: 65
+  duration_bpm: 65
+  segment_bpm: 65
+  beat_bpm: 65
+  note_bpm: 65
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+  water_chord:
+    type: chord
+    options:
+      root: F#2
+      text: water
+      voice: Victoria
+      attack: 0.3
+      release: 0.7
+      chord_notes: [-12,-5,0,4,9,14]
+      start_count: 0
+      duration_count: 144
+      segment_count: 1/32
+      randomize_segments: octaves,velocity
+      volume_range: [0.01, 0.5]
+      audio_device: sy-1
+
+  fire_note:
+    type: note
+    options:
+      root: F#1
+      text: fire!
+      start_count: 16
+      attack: 0.3
+      release: 0.7
+      duration_count: 96
+      segment_count: 1/6
+      randomize_segments: octaves,velocity
+      volume_range: [0.1, 0.4]
+      audio_device: sy-2
+
+  wind_note:
+    type: note
+    options:
+      root: A#3
+      text: wynd!
+      start_count: 32
+      attack: 0.3
+      release: 0.7
+      duration_count: 80
+      segment_count: 1/6
+      randomize_segments: octaves,velocity
+      volume_range: [0.1, 0.4]
+      audio_device: sy-3
+
+  heart_note:
+    type: note
+    options:
+      root: E4
+      text: heart!
+      start_count: 56
+      attack: 0.3
+      release: 0.7
+      duration_count: 72
+      segment_count: 1/6
+      randomize_segments: octaves,velocity
+      volume_range: [0.1, 0.4]
+      audio_device: sy-4

@@ -52,7 +52,6 @@ def run(**kwargs):
 
         # add to run items
         items.append((track_name, track_config))
-
     return Pool(len(items)).map(_run_track_func, items)
 
 
@@ -61,4 +60,7 @@ def run(**kwargs):
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
-    return run(**kwargs)
+    try:
+        return run(**kwargs)
+    except KeyboardInterrupt as e:
+        pass

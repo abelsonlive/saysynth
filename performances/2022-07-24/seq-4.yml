@@ -1,5 +1,96 @@
-(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E2 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 
-[1] 87413
-(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord E3 -c min -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 
-[2] 87454
-(.venv) 🏡  saysynth 🐙  main ❗  👉  sy chord B4 -c min7 -x -re 0.5 -at 0.5 -d 60000 -sc 1/8 -rp wUW -v Fred -vr 0.02 0.2 & 
+
+globals:
+  start_bpm: 120
+  duration_bpm: 120
+  segment_bpm: 120
+  beat_bpm: 120
+  note_bpm: 120
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+  # bass arp
+  fast_chords:
+    type: chord
+    options:
+      root: A3
+      attack: 0.8
+      release: 0.2
+      chord_notes: [-12,0,4,7,9,14]
+      start_count: 0
+      duration_count: 144
+      randomize_phoneme: AA
+      randomize_segments: octaves,velocity
+      volume_range: [0.0, 0.7]
+      audio_device: sy-1
+
+  # bass arp
+  fast_chords_2:
+    type: chord
+    options:
+      start_count: 32
+      root: D2
+      attack: 0.8
+      release: 0.2
+      chord_notes: [-12,0,4,7,9,14]
+      start_count: 0
+      duration_count: 144
+      randomize_phoneme: AA
+      randomize_segments: octaves,velocity
+      volume_range: [0.0, 0.7]
+      audio_device: sy-2
+
+  low_arp:
+    type: arp
+    options:
+      start_count: 64
+      root: D1
+      chord_notes: [7]
+      octaves: [0]
+      loops: 48
+      beat_count: 2
+      note_count: 2
+      styles: [up]
+      randomize_phoneme: EY
+      segment_count: 1
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.05, 0.4]
+      audio_device: sy-3
+
+  descending_melody:
+    type: arp
+    options:
+      start_count: 80
+      root: E2
+      chord_notes: [7]
+      octaves: [0]
+      loops: 24
+      beat_count: 4
+      note_count: 4
+      styles: [down]
+      randomize_phoneme: EY
+      segment_count: 1/2
+      rate: 160
+      velocities: [30,70,90]
+      volume_range: [0.05, 0.15]
+      audio_device: sy-4
+
+  asecnding_melody:
+    type: arp
+    options:
+      start_count: 96
+      root: D3
+      chord_notes: [7]
+      octaves: [0]
+      loops: 24
+      beat_count: 8
+      note_count: 8
+      styles: [up]
+      randomize_phoneme: EY
+      segment_count: 1/4
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.05, 0.15]
+      audio_device: sy-4

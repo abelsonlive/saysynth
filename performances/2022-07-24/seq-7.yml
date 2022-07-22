@@ -1,0 +1,81 @@
+
+globals:
+  start_bpm: 138
+  duration_bpm: 138
+  segment_bpm: 138
+  beat_bpm: 138
+  note_bpm: 138
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+  # noises
+  high_hats:
+    type: arp
+    options:
+      root: A#1
+      chord_notes: [0,3,7,14]
+      octaves: [1]
+      styles: [random_silence]
+      beat_count: 1/16
+      randomize_phoneme: s,t,c,k
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.3]
+      loops: 200
+      duration_count: 96
+      audio_device: sy-1
+
+  # noises
+  bassline:
+    type: note
+    options:
+      root: A#-1
+      attack: 0.2
+      release: 0.2
+      start_count: 64
+      segment_count: 1/16
+      randomize_phoneme: bIWm
+      randomize_segment: octave
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.3]
+      duration_count: 96
+      audio_device: sy-2
+
+  chord:
+    type: chord
+    options:
+      start_count: 128
+      root: C#1
+      chord: min
+      inversions: [-1.0,0,0]
+      octaves: [0]
+      duration_count: 112
+      segment_count: 1/6
+      text: I do what I ought to do.
+      voice: Alex
+      segment_count: 1/6
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.1]
+      audio_device: sy-3
+
+  high_chord:
+    type: chord
+    options:
+      start_count: 192
+      root: E3
+      chord: maj6_9
+      attack: 0.5
+      release: 0.5
+      inversions: [-1.0,0,0]
+      octaves: [0]
+      duration_count: 96
+      segment_count: 1/6
+      text: do I do what I do.
+      voice: Alex
+      segment_count: 1/6
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0, 0.5]
+      audio_device: sy-4
