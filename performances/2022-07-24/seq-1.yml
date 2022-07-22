@@ -17,7 +17,7 @@ tracks:
       inversions: [-1,0,-1,0]
       rate: 160
       chord: min6
-      duration_count: 80
+      duration_count: 128
       segment_count: 1/2
       attack: 0.2
       decay: 0.4

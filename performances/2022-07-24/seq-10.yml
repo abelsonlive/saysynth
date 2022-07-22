@@ -20,4 +20,4 @@ tracks:
       volume_range: [0.02, 0.2]
       segment_count: 1/16
       duration_count: 96
-      audio_device: sy-4
+      audio_device: sy-2

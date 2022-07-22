@@ -19,7 +19,7 @@ tracks:
       release: 0.2
       chord_notes: [-12,0,4,7,9,14]
       start_count: 0
-      duration_count: 169
+      duration_count: 106
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
       volume_range: [0.0, 0.7]
