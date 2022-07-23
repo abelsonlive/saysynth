@@ -13,7 +13,7 @@ tracks:
     type: chord
     options:
       start_count: 0
-      root: D1
+      root: B1
       chord: maj6_9
       duration_count: 160
       velocities: [50,50,50]
@@ -23,7 +23,7 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_phoneme: AA
-      volume_range: [0.02, 0.7]
+      volume_range: [0.00, 0.21]
       audio_device: sy-3
 
   # Initial drone-y chord
@@ -31,7 +31,7 @@ tracks:
     type: chord
     options:
       start_count: 16
-      root: D2
+      root: B2
       chord: maj7
       duration_count: 144
       segment_count: 1/4
@@ -40,7 +40,7 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_phoneme: AA
-      volume_range: [0.1, 0.3]
+      volume_range: [0.05, 0.17]
       audio_device: sy-3
 
   # Initial drone-y chord
@@ -48,7 +48,7 @@ tracks:
     type: chord
     options:
       start_count: 32
-      root: D3
+      root: B3
       chord: maj6
       inversions: [0,0,-1,-1]
       duration_count: 128
@@ -58,7 +58,7 @@ tracks:
       release: 0.4
       segment_count: 1
       randomize_phonemes: AA
-      volume_range: [0.1, 0.4]
+      volume_range: [0.04, 0.15]
       audio_device: sy-3
 
   beep_arp_1:
@@ -73,7 +73,7 @@ tracks:
       randomize_phoneme: UW
       randomize_segments: phonemes
       velocities: [60,70,90]
-      volume_range: [0.1, 0.4]
+      volume_range: [0.03, 0.11]
       loops: 80
       audio_device: sy-4
 
@@ -89,6 +89,6 @@ tracks:
       randomize_phoneme: UW
       randomize_segments: phonemes
       velocities: [60,70,90]
-      volume_range: [0.1, 0.4]
+      volume_range: [0.03, 0.09]
       loops: 180
-      audio_device: sy-2
+      audio_device: sy-4

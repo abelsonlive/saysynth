@@ -14,6 +14,7 @@ tracks:
     type: chord
     options:
       root: A1
+      start_count: 32
       chord_notes: [0,4,7,9,14]
       randomize_phoneme: Fred:drone
       velocities: [60,70,90]

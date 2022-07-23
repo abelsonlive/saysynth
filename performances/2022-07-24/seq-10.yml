@@ -18,6 +18,7 @@ tracks:
       text: Happy Birthday to you. Happy Birthday to you. Happy Birthday dear hank. Happy Birtday to you.
       voice: Victoria
       volume_range: [0.02, 0.2]
-      segment_count: 1/16
+      segment_count: 1/32
       duration_count: 96
-      audio_device: sy-2
+      release: 0.5
+      audio_device: sy-4

@@ -9,7 +9,6 @@ globals:
   stereo: false
 tracks:
 
-  # bass arp
   bass_arp:
     type: arp
     options:
@@ -37,11 +36,10 @@ tracks:
       beat_count: 3
       randomize_phoneme: s,t,c,k
       velocities: [60,70,90]
-      volume_range: [0.1, 0.3]
+      volume_range: [0.09, 0.31]
       loops: 50
       audio_device: sy-2
 
-  # "melody" arp
   melody_arp1:
     type: arp
     options:
@@ -53,12 +51,11 @@ tracks:
       styles: [down]
       randomize_phoneme: m,n
       randomize_segments: octaves,velocity
-      velocities: [60,70,90]
-      volume_range: [0.1, 0.8]
+      velocities: [69,70,90]
+      volume_range: [0.06, 0.43]
       loops: 50
       audio_device: sy-3
 
-  # "melody" arp
   melody_arp2:
     type: arp
     options:
@@ -71,11 +68,10 @@ tracks:
       randomize_phoneme: m,n
       randomize_segments: octaves,velocity
       velocities: [60,70,90]
-      volume_range: [0.1, 0.5]
+      volume_range: [0.1, 0.39]
       loops: 30
       audio_device: sy-3
 
-  # random noises
   noise_arp:
     type: arp
     options:
@@ -100,11 +96,11 @@ tracks:
       sustain: 0.6
       release: 0.5
       rate: 160
-      volume_range: [0.0, 0.7]
+      volume_range: [0.0, 0.41]
       randomize_phoneme: Fred:drone
       duration_count: 48
       segment_count: 1/8
-      volume_range: [0.0, 0.4]
+      volume_range: [0.0, 0.23]
       audio_device: sy-4
 
   high_arp:
