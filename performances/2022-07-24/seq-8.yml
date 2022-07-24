@@ -1,4 +1,4 @@
-
+# sy arp F#2 -c min -rp UW -bb 142 -bc 1/16 -nc 1/32 -sl down -l 100  -x
 globals:
   start_bpm: 142
   duration_bpm: 142
@@ -9,18 +9,6 @@ globals:
   exec: true
   stereo: false
 tracks:
-
-  drone:
-    type: chord
-    options:
-      root: A1
-      start_count: 32
-      chord_notes: [0,4,7,9,14]
-      randomize_phoneme: Fred:drone
-      velocities: [60,70,90]
-      volume_range: [0.1, 0.27]
-      duration_count: 144
-      audio_device: sy-1
 
   bass_arp:
     type: arp
@@ -35,6 +23,18 @@ tracks:
       volume_range: [0.08, 0.11]
       loops: 444
       duration_count: 396
+      audio_device: sy-1
+
+  drone:
+    type: chord
+    options:
+      root: A1
+      start_count: 32
+      chord_notes: [0,4,7,9,14]
+      randomize_phoneme: Fred:drone
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.27]
+      duration_count: 144
       audio_device: sy-2
 
   rite_aid_chord:
