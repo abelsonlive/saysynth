@@ -37,7 +37,7 @@ tracks:
       duration_count: 96
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.4]
+      volume_range: [0.06, 0.29]
       audio_device: sy-2
 
   wind_note:
@@ -51,7 +51,7 @@ tracks:
       duration_count: 80
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.4]
+      volume_range: [0.09, 0.25]
       audio_device: sy-3
 
   heart_note:
@@ -65,5 +65,5 @@ tracks:
       duration_count: 72
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.4]
+      volume_range: [0.05, 0.24]
       audio_device: sy-4

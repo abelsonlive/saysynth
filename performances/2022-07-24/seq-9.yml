@@ -17,7 +17,7 @@ tracks:
       chord_notes: [0,3,7,8,10,15]
       randomize_phoneme: Fred:drone
       chord_velocities: [60,70,90,59]
-      volume_range: [0.1, 0.3]
+      volume_range: [0.05, 0.27]
       segment_count: 1/6
       duration_count: 144
       audio_device: sy-1
@@ -32,7 +32,7 @@ tracks:
       chord_notes: [-12,-9,2,7,8,10,-5]
       text: liv and liv and liv and liv and
       chord_velocities: [60,70,90,59]
-      volume_range: [0.0, 0.7]
+      volume_range: [0.0, 0.31]
       segment_count: 1/3
       duration_count: 144
       audio_device: sy-2
@@ -51,5 +51,5 @@ tracks:
       duration_count: 144
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
-      volume_range: [0.0, 0.7]
+      volume_range: [0.01, 0.37]
       audio_device: sy-3

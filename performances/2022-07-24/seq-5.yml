@@ -25,7 +25,7 @@ tracks:
       duration_count: 80
       segment_count: 1/16
       randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.5]
+      volume_range: [0.05, 0.31]
       audio_device: sy-1
 
   # bass arp
@@ -39,7 +39,7 @@ tracks:
       duration_count: 96
       segment_count: 1/32
       randomize_segments: octaves,velocity
-      volume_range: [0.3, 0.5]
+      volume_range: [0.1, 0.27]
       audio_device: sy-2
 
   # bass arp
@@ -55,7 +55,7 @@ tracks:
       duration_count: 144
       segment_count: 1/12
       randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.4]
+      volume_range: [0.07, 0.34]
       audio_device: sy-3
 
 
@@ -65,11 +65,11 @@ tracks:
       start_count: 96
       root: E3
       chord: sus2
-      loops: 169
+      loops: 133
       beat_count: 4
       note_count: 4
       styles: [random_shuffle]
-      randomize_phoneme: EY
+      randomize_phoneme: AH,UW
       randomize_segment: velocity
       segment_count: 1/4
       rate: 160
