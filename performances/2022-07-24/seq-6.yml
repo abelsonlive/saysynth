@@ -14,22 +14,23 @@ tracks:
     type: chord
     options:
       root: F#2
-      text: water
+      text: wawer
       voice: Victoria
       attack: 0.3
       release: 0.7
       chord_notes: [-12,-5,0,4,9,14]
       start_count: 0
-      duration_count: 144
+      duration_count: 96
       segment_count: 1/32
       randomize_segments: octaves,velocity
-      volume_range: [0.01, 0.5]
+      volume_range: [0.01, 0.3]
       audio_device: sy-1
 
   fire_note:
-    type: note
+    type: chord
     options:
-      root: F#1
+      root: F#0
+      chord_notes: [0,12]
       text: fire!
       start_count: 16
       attack: 0.3
@@ -37,7 +38,7 @@ tracks:
       duration_count: 96
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.06, 0.29]
+      volume_range: [0.05, 0.4]
       audio_device: sy-2
 
   wind_note:
@@ -51,19 +52,19 @@ tracks:
       duration_count: 80
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.09, 0.25]
+      volume_range: [0.00, 0.22]
       audio_device: sy-3
 
-  heart_note:
+  ohh_note:
     type: note
     options:
-      root: E4
-      text: heart!
+      root: C#3
+      text: ohh
       start_count: 56
       attack: 0.3
       release: 0.7
       duration_count: 72
       segment_count: 1/6
       randomize_segments: octaves,velocity
-      volume_range: [0.05, 0.24]
+      volume_range: [0.02, 0.1]
       audio_device: sy-4

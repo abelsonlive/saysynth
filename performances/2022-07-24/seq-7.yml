@@ -28,18 +28,20 @@ tracks:
 
   # noises
   bassline:
-    type: note
+    type: arp
     options:
-      root: A#-1
-      attack: 0.2
-      release: 0.2
-      start_count: 64
-      segment_count: 1/16
-      randomize_phoneme: bIWm
-      randomize_segment: octave
+      root: A#-0
+      chord: sus2
+      loops: 96
+      beat_count: 4
+      note_count: 4
+      styles: [random_shuffle]
+      randomize_phoneme: AH,UW
+      randomize_segment: velocity
+      segment_count: 1/8
+      rate: 160
       velocities: [60,70,90]
-      volume_range: [0.1, 0.3]
-      duration_count: 96
+      volume_range: [0.1, 0.12]
       audio_device: sy-2
 
   chord:
@@ -54,7 +56,6 @@ tracks:
       segment_count: 1/6
       text: I do what I ought to do.
       voice: Alex
-      segment_count: 1/6
       rate: 160
       velocities: [60,70,90]
       volume_range: [0.01, 0.13]
@@ -75,7 +76,6 @@ tracks:
       segment_count: 1/6
       text: do I do what I do.
       voice: Alex
-      segment_count: 1/6
       rate: 160
       velocities: [60,70,90]
       volume_range: [0, 0.5]

@@ -113,8 +113,8 @@ tracks:
       attack: 0.03
       styles: [random_shuffle,random_silence]
       segment_duration: 144
-      randomize_phoneme: Fred:note
+      randomize_phoneme: Victoria:note
       rate: 160
       velocities: [60,70,90]
-      volume_range: [0.0, 0.1]
+      volume_range: [0.0, 0.0.7]
       audio_device: sy-4
