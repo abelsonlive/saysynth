@@ -10,28 +10,27 @@ globals:
   stereo: false
 tracks:
 
-  # noises
-  high_hats:
-    type: arp
-    options:
-      root: A#1
-      chord_notes: [0,3,7,14]
-      octaves: [1]
-      styles: [random_silence]
-      beat_count: 1/16
-      randomize_phoneme: s,t,c,k
-      velocities: [60,70,90]
-      volume_range: [0.07, 0.27]
-      loops: 200
-      duration_count: 96
-      audio_device: sy-1
+  # # noises
+  # high_hats:
+  #   type: arp
+  #   options:
+  #     root: A#1
+  #     chord_notes: [0,3,7,14]
+  #     octaves: [1]
+  #     styles: [random_silence, three_two, even_off]
+  #     beat_count: 1/16
+  #     randomize_phoneme: s,t,c,k
+  #     velocities: [20,60,80]
+  #     volume_range: [0.00, 0.07]
+  #     loops: 170
+  #     duration_count: 96
+  #     audio_device: sy-1
 
-  # noises
   bassline:
     type: arp
     options:
-      root: A#-0
-      chord: sus2
+      root: A#0
+      chord: min
       loops: 96
       beat_count: 4
       note_count: 4
@@ -48,13 +47,14 @@ tracks:
     type: chord
     options:
       start_count: 128
-      root: C#1
+      root: A#1
       chord: min
       inversions: [-1.0,0,0]
       octaves: [0]
       duration_count: 112
       segment_count: 1/6
-      text: I do what I ought to do.
+      randomize_phoneme: AA
+      randomize_segments: octaves,velocity
       voice: Alex
       rate: 160
       velocities: [60,70,90]
@@ -66,17 +66,17 @@ tracks:
     type: chord
     options:
       start_count: 192
-      root: E3
-      chord: maj6_9
+      root: F2
+      chord: min
       attack: 0.5
       release: 0.5
       inversions: [-1.0,0,0]
       octaves: [0]
-      duration_count: 96
+      duration_count: 80
       segment_count: 1/6
-      text: do I do what I do.
+      text: lalalalala
       voice: Alex
-      rate: 160
+      rate: 320
       velocities: [60,70,90]
       volume_range: [0, 0.5]
       audio_device: sy-4

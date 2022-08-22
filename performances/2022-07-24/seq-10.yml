@@ -1,10 +1,10 @@
 
 globals:
-  start_bpm: 76
-  duration_bpm: 76
-  segment_bpm: 76
-  beat_bpm: 76
-  note_bpm: 76
+  start_bpm: 72
+  duration_bpm: 72
+  segment_bpm: 72
+  beat_bpm: 72
+  note_bpm: 72
   rate: 160
   exec: true
   stereo: false
