@@ -30,8 +30,8 @@ tracks:
   ooh_chord:
     type: chord
     options:
-      start_count: 288
-      loops: 80
+      start_count: 16
+      duration_count: 88
       root: B1
       chord: min
       text: ooh. ooh. ooh. aah!

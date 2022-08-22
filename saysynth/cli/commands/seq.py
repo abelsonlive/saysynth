@@ -82,8 +82,8 @@ def run(**kwargs):
             controller.stop_child_pids(seq, track)
 
 @click.command()
+@click.argument("command", type=click.Choice(["play", "start", "stop"]), required=True)
 @click.argument("base_config", type=click.File(), required=True)
-@click.argument("command", type=click.Choice(["play", "start", "stop"]), required=False, default="play")
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):

@@ -1,4 +1,4 @@
-name: intro
+name: monks
 globals:
   start_bpm: 80
   duration_bpm: 80
@@ -26,7 +26,7 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_segments: phoneme
-      randomize_phoneme: 'Fred:drone'
+      randomize_phoneme: UH,AH,IH,EH
       volume_range: [0.02, 0.25]
       audio_device: sy-1
 
@@ -42,8 +42,7 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_segments: phoneme,octave
-      randomize_phoneme: Alex:drone
-      voice: Alex
+      randomize_phoneme: UW,AW,EW
       volume_range: [0.02, 0.18]
       audio_device: sy-2
 
@@ -61,7 +60,7 @@ tracks:
       release: 0.4
       randomize_velocity: [40, 100]
       randomize_segments: phoneme,octave,velocity
-      randomize_phoneme: 'Fred:drone'
+      randomize_phoneme: UH,AH,IH,EH
       volume_range: [0.02, 0.33]
       audio_device: sy-2
 
