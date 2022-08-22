@@ -107,10 +107,12 @@ You can see the full list of options via `sy seq --help`.
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
+- [ ] (2) print out track length and starting point at beginning of sequence
 - [ ] (2) Improve soundfont to include all note params
 - [ ] (6) Shut down certain channels in sequences
 - [ ] (3) Figure out tempfile weirdness with prepare_options_for_say
 - [ ] (2) Add stop all command.
+- [ ] (2) Add demo command with release.
 - [x] (4) Figure out why notes drop out (it's because of too many `[[ volm ]]` tags; add an option which removes these )
 - [x]
 - [x] (3) Basic text-to-speech via text_to_phonemes
