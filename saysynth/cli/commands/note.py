@@ -15,7 +15,6 @@ from saysynth.cli.options import (
     duration_opts,
     prepare_options_for_say
 )
-from saysynth.core import Chord
 from saysynth.lib import say
 
 def run(**kwargs):

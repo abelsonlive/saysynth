@@ -21,14 +21,8 @@ def test_note():
         volume_range=[0.1, 0.5],
         segment_count=1 / 32,
     )
-    assert (
-        note.segments[0].to_text()
-        == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0}"
-    )
-    assert (
-        note.segments[-1].to_text()
-        == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0}"
-    )
+    assert note.segments[0].to_text() == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0}"
+    assert note.segments[-1].to_text() == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0}"
 
 
 def test_lyrics():

@@ -1,0 +1,81 @@
+
+name: tk
+globals:
+  start_bpm: 130
+  duration_bpm: 130
+  segment_bpm: 130
+  beat_bpm: 130
+  note_bpm: 130
+  rate: 160
+  exec: true
+  stereo: false
+tracks:
+
+
+  spoken_bass:
+    type: note
+    options:
+      start_count: 0
+      duration_count: 124
+      root: B0
+      text: dooh! doo. doo. dah. doo. doo. dah. dooh.
+      voice: Fred
+      segment_count: 1/32
+      randomize_segments: octaves,velocity
+      volume_range: [0.1, 0.44]
+      audio_device: sy-1
+      attack: 0.05
+      release: 0.2
+
+  ooh_chord:
+    type: chord
+    options:
+      start_count: 288
+      loops: 80
+      root: B1
+      chord: min
+      text: ooh. ooh. ooh. aah!
+      voice: Victoria
+      attack: 0.33
+      release: 0.33
+      chord_notes: [-12,0,3,9,14]
+      segment_count: 1/16
+      randomize_segments: octaves,velocity
+      volume_range: [0.02, 0.19]
+      audio_device: sy-2
+
+  melody:
+    type: arp
+    options:
+      start_count: 566
+      loops: 69
+      root: E3
+      chord: SUS2
+      beat_count: 4
+      note_count: 4
+      styles: [random_shuffle]
+      randomize_phoneme: AH,UW
+      randomize_segment: velocity
+      segment_count: 1/4
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.12]
+      audio_device: sy-4
+
+  melody2:
+    type: arp
+    options:
+      start_count: 566
+      loops: 69
+      root: B3
+      chord: SUS
+      beat_count: 4
+      note_count: 4
+      styles: [random_shuffle]
+      randomize_phoneme: AH,UW
+      randomize_segment: velocity
+      segment_count: 1/4
+      rate: 160
+      velocities: [60,70,90]
+      volume_range: [0.1, 0.12]
+      audio_device: sy-4

@@ -1,8 +1,9 @@
 import os
-from multiprocessing import Pool
+from pathos.multiprocessing import ProcessPool
 import subprocess
 from typing import Optional, List, Dict, Any
 
+from . import controller
 from ..utils import make_tempfile
 from ..constants import (
     SAY_MAX_SAMPLE_RATE,
@@ -171,7 +172,7 @@ def cmd(
         raise ValueError("Must provide `text` or `input_file`")
 
     # override text if input file is provided
-    elif input_file:
+    if input_file:
         text = None
         # verify that input file exists
         if not os.path.exists(input_file):
@@ -234,9 +235,11 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     Execute a command given a list of arguments () outputted by `cmd`
     or by supplying the kwargs that `cmd` accepts
     """
+    parent_pid = kwargs.pop("parent_pid")
+
     # write text as input file
     tempfile = None
-    if kwargs.get("text") and use_tempfile:
+    if kwargs.get("text"):  # and use_tempfile: ALWAYS USE TEMPFILES FOR NOW.
         text = kwargs.pop("text")
         tempfile = make_tempfile()
         with open(tempfile, "w") as f:
@@ -245,10 +248,17 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
 
     if not args:
         args = cmd(**kwargs)
+    process = None
     try:
-        p = subprocess.Popen(args, stdout=subprocess.PIPE)
-        p.wait()
+        process = subprocess.Popen(args, stdout=subprocess.PIPE)
+        # register each process with the parent pid.
+        controller.add_child_pid(process.pid, parent_pid)
+        # # TODO: add "WAIT" option
+        # process.wait()
+    except KeyboardInterrupt as e:
+        pass
     finally:
+        # remove the tempfile
         if tempfile:
             os.remove(tempfile)
 
@@ -264,4 +274,8 @@ def spawn(commands: List[Dict[str, Any]]):
     """
     Spawn multiple say processes in parallel
     """
-    Pool(len(commands)).map(_run_spawn, commands)
+    try:
+        for command in commands:
+            _run_spawn(command)
+    except Exception as e:
+        print ("ERROR:", e)

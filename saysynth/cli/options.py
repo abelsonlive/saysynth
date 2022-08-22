@@ -1,3 +1,4 @@
+import os
 import click
 
 from midi_utils.constants import CHORDS
@@ -32,7 +33,8 @@ def prepare_options_for_say(input_text: str, **kwargs):
     if rp and ":" in rp:
         kwargs["voice"] = rp.split(":")[0].strip().title()
     kwargs["input_text"] = input_text
-    kwargs["use_tempfile"] = True
+    kwargs["exec"] = True
+    kwargs.setdefault("parent_pid", os.getpid())
     return kwargs
 
 
@@ -83,7 +85,7 @@ phoneme_opt = click.option(
     default="m",
     help="The phoneme to use.",
     show_default=True,
-    type= str, #click.Choice(SAY_ALL_PHONEMES),
+    type=str,  # click.Choice(SAY_ALL_PHONEMES),
 )
 randomize_phoneme_opt = click.option(
     "-rp",
@@ -499,8 +501,9 @@ octaves_opt = click.option(
     help="a list of octaves to add to the notes",
 )
 
+
 def _handle_styles_opt(x):
-    if ',' in x:
+    if "," in x:
         return [str(i.strip().lower()) for i in x.split(",")]
     if x:
         return [x]
