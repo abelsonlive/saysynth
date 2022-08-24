@@ -42,14 +42,14 @@ tracks:
       attack: 0.3
       release: 0.7
       volume_range: [0.02, 0.1]
-      audio_device: sy-4
+      audio_device: sy-3
       voice: Victoria
       text: ooh la la la la ooh la
 
   ooh:
     type: note
     options:
-      start_count: 144
+      start_count: 54
       duration_count: 288
       root: D3
       text: ohh
@@ -58,4 +58,4 @@ tracks:
       segment_count: 1/6
       randomize_segments: octaves,velocity
       volume_range: [0.02, 0.1]
-      audio_device: sy-3
+      audio_device: sy-4
