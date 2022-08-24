@@ -16,15 +16,15 @@ tracks:
     options:
       start_count: 0
       duration_count: 200
-      root: E0
+      root: E1
       rate: 160
       chord: min
       stack: 1
-      segment_count: 1.9/64
+      segment_count: 1/6
       attack: 0.2
       release: 0.7
       volume_range: [0.05, 0.125]
       audio_device: sy-2
-      voice: Veronica
+      voice: Fred
       text: |
         Thank you very much.
