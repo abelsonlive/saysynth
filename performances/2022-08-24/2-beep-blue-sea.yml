@@ -13,9 +13,9 @@ tracks:
     type: chord
     options:
       start_count: 0
+      duration_count: 160
       root: B1
       chord: maj6_9
-      duration_count: 160
       velocities: [50,50,50]
       segment_count: 1/2
       attack: 0.2
@@ -23,8 +23,26 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_phoneme: UW,IY
+      voice: Fred
       volume_range: [0.01, 0.16]
       audio_device: sy-1
+
+  drone_d4:
+    type: chord
+    options:
+      start_count: 64
+      duration_count: 128
+      root: B3
+      chord: maj6
+      inversions: [0,0,-1,-1]
+      attack: 0.2
+      decay: 0.3
+      sustain: 0.3
+      release: 0.4
+      segment_count: 1/32
+      randomize_phonemes: EW
+      volume_range: [0.00, 0.09]
+      audio_device: sy-2
 
   drone_d3:
     type: chord
@@ -56,23 +74,6 @@ tracks:
       release: 0.4
       randomize_phoneme: AA
       volume_range: [0.02, 0.11]
-      audio_device: sy-2
-
-  drone_d4:
-    type: chord
-    options:
-      start_count: 64
-      duration_count: 128
-      root: B3
-      chord: maj6
-      inversions: [0,0,-1,-1]
-      attack: 0.2
-      decay: 0.3
-      sustain: 0.3
-      release: 0.4
-      segment_count: 1/32
-      randomize_phonemes: EW
-      volume_range: [0.00, 0.09]
       audio_device: sy-3
 
   beep_arp_1:

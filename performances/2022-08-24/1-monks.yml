@@ -68,7 +68,7 @@ tracks:
     type: chord
     options:
       start_count: 45
-      duration_count: 80
+      duration_count: 200
       root: B1
       chord: min7
       attack: 0.3
@@ -82,7 +82,7 @@ tracks:
     type: chord
     options:
       start_count: 63
-      duration_count: 64
+      duration_count: 200
       root: B2
       chord: min7
       attack: 0.3
@@ -97,12 +97,12 @@ tracks:
     options:
       root: B3
       chord: min7
-      start_count: 93
+      start_count: 72
       duration_count: 48
       attack: 0.3
       release: 0.5
-      segment_count: 1
+      segment_count: 1/2
       randomize_phoneme: wOY,AA,EW
       voice: Fred
-      volume_range: [0.0, 0.18]
+      volume_range: [0.0, 0.1]
       audio_device: sy-4

@@ -1,4 +1,4 @@
-
+name: ascend
 globals:
   start_bpm: 120
   duration_bpm: 120
@@ -15,14 +15,14 @@ tracks:
     type: chord
     options:
       root: A3
-      attack: 0.8
+      attack: 0.7
       release: 0.2
       chord_notes: [-12,0,4,7,9,14]
       start_count: 0
-      duration_count: 106
+      duration_count: 188
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
-      volume_range: [0.0, 0.27]
+      volume_range: [0.0, 0.4]
       audio_device: sy-1
 
   # bass arp
@@ -31,13 +31,13 @@ tracks:
     options:
       start_count: 32
       root: D2
-      attack: 0.8
+      attack: 0.7
       release: 0.2
       chord_notes: [-12,0,4,7,9,14]
       duration_count: 137
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
-      volume_range: [0.0, 0.26]
+      volume_range: [0.0, 0.4]
       audio_device: sy-2
 
   low_arp:
@@ -54,8 +54,7 @@ tracks:
       randomize_phoneme: EY
       segment_count: 1
       rate: 160
-      velocities: [20,30,20]
-      volume_range: [0.05, 0.2]
+      volume_range: [0.4, 0.4]
       audio_device: sy-3
 
   descending_melody:
@@ -72,8 +71,7 @@ tracks:
       randomize_phoneme: EY
       segment_count: 1/4
       rate: 160
-      velocities: [30,70,90]
-      volume_range: [0.05, 0.15]
+      volume_range: [0.4, 0.4]
       audio_device: sy-4
 
   asecnding_melody:
@@ -84,12 +82,11 @@ tracks:
       chord_notes: [7]
       octaves: [0]
       loops: 24
-      beat_count: 8
-      note_count: 8
+      beat_count: 6
+      note_count: 6
       styles: [up]
       randomize_phoneme: EY
       segment_count: 1/8
       rate: 160
-      velocities: [60,70,90]
-      volume_range: [0.05, 0.1]
+      volume_range: [0.4, 0.4]
       audio_device: sy-4

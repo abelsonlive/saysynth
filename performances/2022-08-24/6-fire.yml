@@ -74,10 +74,24 @@ tracks:
     options:
       root: C#3
       text: ohh
-      start_count: 56
+      start_count: 64
       attack: 0.3
       release: 0.7
-      duration_count: 72
+      duration_count: 64
+      segment_count: 1/6
+      randomize_segments: octaves,velocity
+      volume_range: [0.02, 0.1]
+      audio_device: sy-4
+
+  sky3:
+    type: note
+    options:
+      root: G#4
+      text: ohh
+      start_count: 70
+      attack: 0.3
+      release: 0.7
+      duration_count: 60
       segment_count: 1/6
       randomize_segments: octaves,velocity
       volume_range: [0.02, 0.1]
