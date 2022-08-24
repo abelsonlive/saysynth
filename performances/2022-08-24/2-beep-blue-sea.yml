@@ -9,7 +9,7 @@ globals:
 
 tracks:
 
-  drone_d2:
+  drone_bmaj69:
     type: chord
     options:
       start_count: 0
@@ -24,10 +24,10 @@ tracks:
       release: 0.4
       randomize_phoneme: UW,IY
       voice: Fred
-      volume_range: [0.01, 0.16]
+      volume_range: [0.05, 0.16]
       audio_device: sy-1
 
-  drone_d4:
+  drone_bmaj6:
     type: chord
     options:
       start_count: 64
@@ -41,13 +41,13 @@ tracks:
       release: 0.4
       segment_count: 1/32
       randomize_phonemes: EW
-      volume_range: [0.00, 0.09]
+      volume_range: [0.03, 0.09]
       audio_device: sy-2
 
-  drone_d3:
+  drone_bmaj7:
     type: chord
     options:
-      start_count: 32
+      start_count: 48
       duration_count: 96
       root: B2
       chord: maj7
@@ -57,14 +57,14 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_phoneme: AA
-      volume_range: [0.02, 0.11]
+      volume_range: [0.03, 0.11]
       audio_device: sy-2
 
-  drone_d32:
+  drone_bmaj72:
     type: chord
     options:
       start_count: 104
-      duration_count: 72
+      duration_count: 64
       root: B2
       chord: maj7
       segment_count: 1/4
@@ -73,13 +73,13 @@ tracks:
       sustain: 0.6
       release: 0.4
       randomize_phoneme: AA
-      volume_range: [0.02, 0.11]
+      volume_range: [0.03, 0.11]
       audio_device: sy-3
 
   beep_arp_1:
     type: arp
     options:
-      start_count: 64
+      start_count: 40
       duration_count: 128
       root: F#4
       chord_notes: [-12,5,7,8,9,12]
@@ -95,7 +95,7 @@ tracks:
   beep_arp_1_2:
     type: arp
     options:
-      start_count: 64
+      start_count: 48
       duration_count: 128
       root: F#4
       chord_notes: [-12,5,7,8,9,12]
@@ -110,7 +110,7 @@ tracks:
   beep_arp_2:
     type: arp
     options:
-      start_count: 64
+      start_count: 56
       duration_count: 128
       root: F#3
       chord_notes: [-12,5,0]

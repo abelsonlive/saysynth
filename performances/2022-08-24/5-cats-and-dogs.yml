@@ -24,8 +24,8 @@ tracks:
       randomize_segments: octaves,velocity
       volume_range: [0.1, 0.6]
       audio_device: sy-1
-      attack: 0.05
-      release: 0.2
+      attack: 0.08
+      release: 0.23
 
   woof_chord1:
     type: chord
@@ -82,10 +82,10 @@ tracks:
     options:
       root: F#2
       chord_notes: [0,12]
-      start_count: 32
+      start_count: 48
       attack: 0.1
       release: 0.1
-      duration_count: 96
+      duration_count: 144
       segment_count: 1/16
       voice: Fred
       text: |
@@ -101,10 +101,10 @@ tracks:
     options:
       root: A2
       chord: maj
-      start_count: 32
+      start_count: 48
       attack: 0.1
       release: 0.1
-      duration_count: 96
+      duration_count: 144
       rate: 170
       segment_count: 1/16
       voice: Victoria

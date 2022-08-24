@@ -71,7 +71,8 @@ def run(**kwargs):
 
             base_track_config['options'] = track_options
             ad = track_options.get('audio_device', None)
-            track_configs.append((seq, track, ad, base_track_config))
+            if not len(audio_devices) or ad in audio_devices:
+                track_configs.append((seq, track, ad, base_track_config))
 
         #run everything
         ProcessPool(len(track_configs)).map(_run_track_func, track_configs)
@@ -94,7 +95,7 @@ def run(**kwargs):
 @click.argument("command", type=click.Choice(["play", "start", "stop"]), required=True)
 @click.argument("base_config", type=click.File(), required=True)
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
-@click.option("-a", "--audio-devices", type=lambda x: [track for track in x.split(',')])
+@click.option("-ad", "--audio-devices", type=lambda x: [track for track in x.split(',')])
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     run(**kwargs)
