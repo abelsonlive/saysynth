@@ -31,27 +31,27 @@ def ensure_pid_log():
         os.makedirs(SEQUENCE_PID_LOG)
 
 
-def _list_pid_file_paths(seq=None, track=None, pid=None):
+def _list_pid_file_paths(seq=None, track=None, ad=None, pid=None):
     """
     list pid file paths by seq, track, and/or pid
     """
-    return Path(SEQUENCE_PID_LOG).glob(f'{seq or "*"}.{track or "*"}.{pid or "*"}')
+    return Path(SEQUENCE_PID_LOG).glob(f'{seq or "*"}.{track or "*"}.{ad or "*"}.{pid or "*"}')
 
 
 
 
-def add_parent_pid(seq, track, pid):
+def add_parent_pid(seq, track, ad, pid):
     """
     Associate a pid with a track wihin a sequence.
     """
-    Path(f"{SEQUENCE_PID_LOG}/{seq}.{track}.{pid}").touch()
+    Path(f"{SEQUENCE_PID_LOG}/{seq}.{track}.{ad}.{pid}").touch()
 
 
-def rm_parent_pid(seq=None, track=None):
+def rm_parent_pid(seq=None, track=None, ad=None):
     """
     Remove pid log files for a seq and/or track
     """
-    for path in _list_pid_file_paths(seq=seq, track=track):
+    for path in _list_pid_file_paths(seq=seq, track=track, ad=ad):
         path.unlink()
 
 
@@ -74,32 +74,32 @@ def rm_child_pid(child_pid, parent_pid):
         pids.remove(child_pid)
         _write_pid_file(path, pids)
 
-def lookup_parent_pids(seq=None, track=None):
+def lookup_parent_pids(seq=None, track=None, ad=None):
     """
     Lookup all of the parent pids for a seq and/or track
     """
-    return [int(str(path).split(".")[-1]) for path in _list_pid_file_paths(seq, track)]
+    return [int(str(path).split(".")[-1]) for path in _list_pid_file_paths(seq, track, ad)]
 
 
-def lookup_child_pids(seq=None, track=None):
+def lookup_child_pids(seq=None, track=None, ad=None):
     """
     Lookup the child pids for a seq and/or track
     """
     pids = []
-    for path in _list_pid_file_paths(seq, track):
+    for path in _list_pid_file_paths(seq, track, ad):
         pids.extend(_read_pid_file(path))
     return list(set(pids))
 
 
-def lookup_pids(seq=None, track=None):
+def lookup_pids(seq=None, track=None, ad=None):
     """
     Lookup all pids for a sequence / track
     """
-    return lookup_parent_pids(seq, track) + lookup_child_pids(seq, track)
+    return lookup_parent_pids(seq, track, ad) + lookup_child_pids(seq, track, ad)
 
 
-def stop_child_pids(seq=None, track=None):
-    pids = lookup_child_pids(seq, track)
+def stop_child_pids(seq=None, track=None, ad=None):
+    pids = lookup_child_pids(seq, track, ad)
     for pid in pids:
         try:
             os.kill(pid, signal.SIGTERM)
@@ -107,4 +107,4 @@ def stop_child_pids(seq=None, track=None):
             # remove the pid log file
             for path in _list_pid_file_paths(pid=pid):
                 path.unlink()
-    rm_parent_pid(seq, track)
+    rm_parent_pid(seq, track, ad)

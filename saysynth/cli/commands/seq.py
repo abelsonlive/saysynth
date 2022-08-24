@@ -22,15 +22,15 @@ TRACK_FUNCS = {
 }
 
 def _run_track_func(item):
-    seq_name, track, kwargs = item
+    seq_name, track, ad, kwargs = item
     pid = os.getpid()
-    controller.add_parent_pid(seq_name, track, pid)
+    controller.add_parent_pid(seq_name, track, ad, pid)
     type = kwargs.get('type', None)
     options = kwargs.get('options', {})
     options['parent_pid'] = pid # pass parent id to child process.
     if type not in TRACK_FUNCS:
         raise ValueError(f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}')
-    print(f'Starting track {track} with parent pid {pid}')
+    print(f'Starting track {track} on audio device {ad} with parent pid {pid}')
     return TRACK_FUNCS.get(type)(**options)
 
 def run(**kwargs):
@@ -45,6 +45,7 @@ def run(**kwargs):
         raise ArgumentError('You must set a `name` in your sequence config')
 
     tracks = kwargs.get('tracks') or []
+    audio_devices = kwargs.get('audio_devices') or []
 
     # play/start sequences/tracks
     if command in ["play", "start"]:
@@ -69,22 +70,31 @@ def run(**kwargs):
                 track_options["start_count"] = 0
 
             base_track_config['options'] = track_options
-            track_configs.append((seq, track, base_track_config))
+            ad = track_options.get('audio_device', None)
+            track_configs.append((seq, track, ad, base_track_config))
 
         #run everything
         ProcessPool(len(track_configs)).map(_run_track_func, track_configs)
 
     if command == "stop":
-        if not len(tracks):
-            tracks = ["*"]
-        for track in tracks:
-            print(f"Stopping track: {track}")
-            controller.stop_child_pids(seq, track)
+        # stop by audio device
+        if len(audio_devices):
+            for ad in audio_devices:
+                print(f"Stopping {seq} tracks on audio device {ad}")
+                controller.stop_child_pids(seq, track=None, ad=ad)
+
+        else:
+            if not len(tracks):
+                tracks = ["*"]
+            for track in tracks:
+                print(f"Stopping {seq} track: {track}")
+                controller.stop_child_pids(seq, track)
 
 @click.command()
 @click.argument("command", type=click.Choice(["play", "start", "stop"]), required=True)
 @click.argument("base_config", type=click.File(), required=True)
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
+@click.option("-a", "--audio-devices", type=lambda x: [track for track in x.split(',')])
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     run(**kwargs)

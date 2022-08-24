@@ -13,7 +13,7 @@ tracks:
     type: chord
     options:
       start_count: 0
-      duration_count: 160
+      duration_count: 112
       root: B1
       chord: maj6_9
       velocities: [50,50,50]
@@ -31,7 +31,7 @@ tracks:
     type: chord
     options:
       start_count: 64
-      duration_count: 128
+      duration_count: 112
       root: B3
       chord: maj6
       inversions: [0,0,-1,-1]
@@ -48,7 +48,7 @@ tracks:
     type: chord
     options:
       start_count: 32
-      duration_count: 72
+      duration_count: 96
       root: B2
       chord: maj7
       segment_count: 1/4
@@ -79,7 +79,7 @@ tracks:
   beep_arp_1:
     type: arp
     options:
-      start_count: 0
+      start_count: 64
       duration_count: 128
       root: F#4
       chord_notes: [-12,5,7,8,9,12]
@@ -95,7 +95,7 @@ tracks:
   beep_arp_1_2:
     type: arp
     options:
-      start_count: 0
+      start_count: 64
       duration_count: 128
       root: F#4
       chord_notes: [-12,5,7,8,9,12]
@@ -110,7 +110,7 @@ tracks:
   beep_arp_2:
     type: arp
     options:
-      start_count: 0
+      start_count: 64
       duration_count: 128
       root: F#3
       chord_notes: [-12,5,0]
