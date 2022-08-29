@@ -81,7 +81,7 @@ tracks:
       root: D3
       chord_notes: [7]
       octaves: [0]
-      loops: 24
+      loops: 16
       beat_count: 6
       note_count: 6
       styles: [up]

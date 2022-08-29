@@ -5,7 +5,8 @@ from argparse import ArgumentError
 import os
 from pathlib import Path
 import copy
-from pathos.multiprocessing import ProcessPool
+from multiprocessing.pool import ThreadPool as Pool
+# from gevent.pool import Pool
 
 import yaml
 import click
@@ -13,25 +14,6 @@ import click
 from saysynth.lib import controller
 from saysynth.cli.commands import chord, midi, note, arp
 
-
-TRACK_FUNCS = {
-    "chord": chord.run,
-    "midi": midi.run,
-    "note": note.run,
-    "arp": arp.run,
-}
-
-def _run_track_func(item):
-    seq_name, track, ad, kwargs = item
-    pid = os.getpid()
-    controller.add_parent_pid(seq_name, track, ad, pid)
-    type = kwargs.get('type', None)
-    options = kwargs.get('options', {})
-    options['parent_pid'] = pid # pass parent id to child process.
-    if type not in TRACK_FUNCS:
-        raise ValueError(f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}')
-    print(f'Starting track {track} on audio device {ad} with parent pid {pid}')
-    return TRACK_FUNCS.get(type)(**options)
 
 def run(**kwargs):
     controller.ensure_pid_log()
@@ -75,7 +57,8 @@ def run(**kwargs):
                 track_configs.append((seq, track, ad, base_track_config))
 
         #run everything
-        ProcessPool(len(track_configs)).map(_run_track_func, track_configs)
+        for _ in Pool(len(track_configs)).imap(run_track_func, track_configs):
+            continue
 
     if command == "stop":
         # stop by audio device
@@ -91,11 +74,32 @@ def run(**kwargs):
                 print(f"Stopping {seq} track: {track}")
                 controller.stop_child_pids(seq, track)
 
+
+def run_track_func(item):
+    seq_name, track, ad, kwargs = item
+    pid = os.getpid()
+    controller.add_parent_pid(seq_name, track, ad, pid)
+    type = kwargs.get('type', None)
+    options = kwargs.get('options', {})
+    options['parent_pid'] = pid # pass parent id to child process.
+
+    TRACK_FUNCS = {
+        "chord": chord.run,
+        "midi": midi.run,
+        "note": note.run,
+        "arp": arp.run,
+    }
+
+    if type not in TRACK_FUNCS:
+        raise ValueError(f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}')
+    print(f'Starting track {track} on audio device {ad} with parent pid {pid}')
+    return TRACK_FUNCS.get(type)(**options)
+
 @click.command()
 @click.argument("command", type=click.Choice(["play", "start", "stop"]), required=True)
 @click.argument("base_config", type=click.File(), required=True)
-@click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',')])
-@click.option("-ad", "--audio-devices", type=lambda x: [track for track in x.split(',')])
+@click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',') if track])
+@click.option("-ad", "--audio-devices", type=lambda x: [ad for ad in x.split(',') if ad])
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     run(**kwargs)

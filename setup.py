@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 config = {
     "name": "saysynth",
-    "version": "0.0.90",
+    "version": "0.0.91",
     "packages": find_packages(),
     "install_requires": [
         "charset-normalizer",
@@ -10,7 +10,6 @@ config = {
         "mido",
         "midi-utils",
         "pyyaml",
-        "pathos",
         "g2p_en",
         "nltk",
     ],
