@@ -19,7 +19,11 @@ def run(**kwargs):
     controller.ensure_pid_log()
     config_path = kwargs.pop('base_config')
     command = kwargs.pop('command')
-    base_config = yaml.safe_load(config_path)
+    render_directory = kwargs.pop('render_directory')
+    if config_path:
+        base_config = yaml.safe_load(config_path)
+    else:
+        base_config = {'name': '*'}
     config_overrides = kwargs['config_overrides']
     globals = base_config.pop('globals', {})
     seq = base_config.pop('name', None)
@@ -30,7 +34,7 @@ def run(**kwargs):
     audio_devices = kwargs.get('audio_devices') or []
 
     # play/start sequences/tracks
-    if command in ["play", "start"]:
+    if command in ["play", "start", "render"]:
         track_configs = []
         for track, base_track_config in base_config.get('tracks', {}).items():
 
@@ -50,6 +54,10 @@ def run(**kwargs):
             # optionally start tracks immediately
             if command == "start":
                 track_options["start_count"] = 0
+
+            # optionally render tracks
+            if command == "render":
+                track_options["audio_output_file"] = os.path.join(render_directory, f"{seq}-{track}-{base_track_config['type']}.aiff")
 
             base_track_config['options'] = track_options
             ad = track_options.get('audio_device', None)
@@ -96,10 +104,11 @@ def run_track_func(item):
     return TRACK_FUNCS.get(type)(**options)
 
 @click.command()
-@click.argument("command", type=click.Choice(["play", "start", "stop"]), required=True)
-@click.argument("base_config", type=click.File(), required=True)
+@click.argument("command", type=click.Choice(["play", "start", "stop", "render"]), required=True)
+@click.argument("base_config", type=click.File(), required=False)
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',') if track])
 @click.option("-ad", "--audio-devices", type=lambda x: [ad for ad in x.split(',') if ad])
+@click.option("-rd", "--render-directory", type=str, default="./")
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     run(**kwargs)

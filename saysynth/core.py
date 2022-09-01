@@ -429,6 +429,11 @@ class Chord(object):
                 input_text=note.to_say_text(),
                 **self.get_kwargs(note=note.note, type="note"),
             )
+            audio_output_file = cmd_kwargs.get("audio_output_file", None)
+            if audio_output_file:
+                fn = ".".join(audio_output_file.split(".")[:-1])
+                ext = "aiff" if "." not in audio_output_file else audio_output_file.split(".")[-1]
+                cmd_kwargs["audio_output_file"] =f"{fn}-{note.name}.{ext}"
             commands.append(cmd_kwargs)
         say.spawn(commands)
 

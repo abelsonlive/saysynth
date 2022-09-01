@@ -106,13 +106,13 @@ You can see the full list of options via `sy seq --help`.
 - [ ] (4) glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
-- [ ] (3) Add `render` command to `seq` which writes all tracks (including chords) to files in a directory
 - [ ] (2) print out track length and starting point at beginning of sequence
 - [ ] (2) Improve soundfont to include all note params
 - [ ] (6) Shut down certain channels in sequences
 - [ ] (3) Figure out tempfile weirdness with prepare_options_for_say
 - [ ] (2) Add stop all command.
 - [ ] (2) Add demo command with release.
+- [x] (3) Add `render` command to `seq` which writes all tracks (including chords) to files in a directory
 - [x] (3) Figure out how to suppress this error: `ImportError: sys.meta_path is None, Python is likely shutting down`
 - [x] (4) Figure out why notes drop out (it's because of too many `[[ volm ]]` tags; add an option which removes these )
 - [x] (3) Basic text-to-speech via text_to_phonemes
