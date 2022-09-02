@@ -278,4 +278,4 @@ def spawn(commands: List[Dict[str, Any]]):
         for command in commands:
             _run_spawn(command)
     except Exception as e:
-        print ("ERROR:", e)
+        print("ERROR:", e)

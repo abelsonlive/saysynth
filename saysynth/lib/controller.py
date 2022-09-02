@@ -11,6 +11,7 @@ from pathlib import Path
 # ~/.saysynth/pid/{seq}.{track}.{pid}
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 
+
 def _read_pid_file(path):
     with open(path, "r") as f:
         return list([int(l.strip()) for l in f.readlines()])
@@ -35,9 +36,9 @@ def _list_pid_file_paths(seq=None, track=None, ad=None, pid=None):
     """
     list pid file paths by seq, track, and/or pid
     """
-    return Path(SEQUENCE_PID_LOG).glob(f'{seq or "*"}.{track or "*"}.{ad or "*"}.{pid or "*"}')
-
-
+    return Path(SEQUENCE_PID_LOG).glob(
+        f'{seq or "*"}.{track or "*"}.{ad or "*"}.{pid or "*"}'
+    )
 
 
 def add_parent_pid(seq, track, ad, pid):
@@ -74,11 +75,14 @@ def rm_child_pid(child_pid, parent_pid):
         pids.remove(child_pid)
         _write_pid_file(path, pids)
 
+
 def lookup_parent_pids(seq=None, track=None, ad=None):
     """
     Lookup all of the parent pids for a seq and/or track
     """
-    return [int(str(path).split(".")[-1]) for path in _list_pid_file_paths(seq, track, ad)]
+    return [
+        int(str(path).split(".")[-1]) for path in _list_pid_file_paths(seq, track, ad)
+    ]
 
 
 def lookup_child_pids(seq=None, track=None, ad=None):
