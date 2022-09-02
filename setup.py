@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 config = {
     "name": "saysynth",
-    "version": "0.0.93",
+    "version": "0.0.94",
     "packages": find_packages(),
     "package_data": {
         # If any package contains *.txt or *.rst files, include them:
