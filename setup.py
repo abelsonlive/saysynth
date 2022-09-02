@@ -4,6 +4,10 @@ config = {
     "name": "saysynth",
     "version": "0.0.93",
     "packages": find_packages(),
+    "package_data": {
+        # If any package contains *.txt or *.rst files, include them:
+        "": ["*.yml"],
+    },
     "install_requires": [
         "charset-normalizer",
         "click",

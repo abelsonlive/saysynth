@@ -19,12 +19,12 @@ def run(**kwargs):
     controller.ensure_pid_log()
     config_path = kwargs.pop('base_config')
     command = kwargs.pop('command')
-    output_dir = kwargs.pop('output_dir')
+    output_dir = kwargs.pop('output_dir', './')
     if config_path:
         base_config = yaml.safe_load(config_path)
     else:
         base_config = {'name': '*'}
-    config_overrides = kwargs['config_overrides']
+    config_overrides = kwargs.get('config_overrides', {})
     globals = base_config.pop('globals', {})
     seq = base_config.pop('name', None)
     if seq is None:

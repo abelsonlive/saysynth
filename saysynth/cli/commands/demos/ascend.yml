@@ -23,7 +23,6 @@ tracks:
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
       volume_range: [0.0, 0.4]
-      audio_device: sy-1
 
   # bass arp
   fast_chords_2:
@@ -38,7 +37,6 @@ tracks:
       randomize_phoneme: AA
       randomize_segments: octaves,velocity
       volume_range: [0.0, 0.4]
-      audio_device: sy-2
 
   low_arp:
     type: arp
@@ -55,7 +53,6 @@ tracks:
       segment_count: 1
       rate: 160
       volume_range: [0.4, 0.4]
-      audio_device: sy-3
 
   descending_melody:
     type: arp
@@ -72,7 +69,6 @@ tracks:
       segment_count: 1/4
       rate: 160
       volume_range: [0.4, 0.4]
-      audio_device: sy-4
 
   asecnding_melody:
     type: arp
@@ -89,4 +85,3 @@ tracks:
       segment_count: 1/8
       rate: 160
       volume_range: [0.4, 0.4]
-      audio_device: sy-4

@@ -23,7 +23,6 @@ tracks:
       velocities: [60, 70, 90, 25, 20, 0, 33]
       volume_range: [0.0, 0.09]
       loops: 240
-      audio_device: sy-1
 
   # random noises
   noise_arp:
@@ -38,7 +37,6 @@ tracks:
       velocities: [60,70,90]
       volume_range: [0.09, 0.45]
       loops: 50
-      audio_device: sy-2
 
   melody_arp1:
     type: arp
@@ -54,7 +52,6 @@ tracks:
       velocities: [69,70,90]
       volume_range: [0.06, 0.43]
       loops: 50
-      audio_device: sy-3
 
   melody_arp2:
     type: arp
@@ -70,7 +67,6 @@ tracks:
       velocities: [60,70,90]
       volume_range: [0.07, 0.29]
       loops: 30
-      audio_device: sy-3
 
   noise_arp2:
     type: arp
@@ -84,7 +80,6 @@ tracks:
       velocities: [60,70,90]
       volume_range: [0.1, 0.27]
       loops: 50
-      audio_device: sy-2
 
   high_arp:
     type: arp
@@ -101,7 +96,6 @@ tracks:
       rate: 160
       velocities: [60,70,90]
       volume_range: [0.0, 0.2]
-      audio_device: sy-3
 
   high_chord:
     type: chord
@@ -117,7 +111,6 @@ tracks:
       duration_count: 144
       segment_count: 1/6
       volume_range: [0.01, 0.23]
-      audio_device: sy-4
 
 
   high_chord2:
@@ -134,4 +127,3 @@ tracks:
       duration_count: 168
       segment_count: 1/6
       volume_range: [0.01, 0.23]
-      audio_device: sy-4

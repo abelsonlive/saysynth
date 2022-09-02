@@ -42,7 +42,6 @@ tracks:
       segment_count: 1/32
       randomize_phonemes: EW
       volume_range: [0.03, 0.09]
-      audio_device: sy-2
 
   drone_bmaj7:
     type: chord
@@ -58,7 +57,6 @@ tracks:
       release: 0.4
       randomize_phoneme: AA
       volume_range: [0.03, 0.11]
-      audio_device: sy-2
 
   drone_bmaj72:
     type: chord
@@ -74,7 +72,6 @@ tracks:
       release: 0.4
       randomize_phoneme: AA
       volume_range: [0.03, 0.11]
-      audio_device: sy-3
 
   beep_arp_1:
     type: arp
@@ -90,7 +87,6 @@ tracks:
       voice: Fred
       volume_range: [0.00, 0.1]
       loops: 80
-      audio_device: sy-4
 
   beep_arp_1_2:
     type: arp
@@ -105,7 +101,6 @@ tracks:
       phoneme: UW
       voice: Fred
       volume_range: [0.00, 0.1]
-      audio_device: sy-4
 
   beep_arp_2:
     type: arp
@@ -121,4 +116,3 @@ tracks:
       voice: Fred
       volume_range: [0.00, 0.01]
       loops: 180
-      audio_device: sy-4

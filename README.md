@@ -102,16 +102,14 @@ You can see the full list of options via `sy seq --help`.
 
 - [ ] (6) Add text-to-speech in arp and midi commands
 - [ ] (2) Refactor Sequence/controller into a class.
-- [ ] (5) controls for intra-phoneme pitch modulation
-- [ ] (4) glide or portamento?
+- [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
-- [ ] (2) print out track length and starting point at beginning of sequence
-- [ ] (2) Improve soundfont to include all note params
-- [ ] (6) Shut down certain channels in sequences
-- [ ] (3) Figure out tempfile weirdness with prepare_options_for_say
-- [ ] (2) Add stop all command.
-- [ ] (2) Add demo command with release.
+- [x] (2) Add demo command with release.
+- [x] (2) Improve soundfont to include all note params
+- [x] (6) Shut down certain channels in sequences
+- [x] (2) Add stop all command.
+- [x] (3) Figure out tempfile weirdness with prepare_options_for_say
 - [x] (3) Add `render` command to `seq` which writes all tracks (including chords) to files in a directory
 - [x] (3) Figure out how to suppress this error: `ImportError: sys.meta_path is None, Python is likely shutting down`
 - [x] (4) Figure out why notes drop out (it's because of too many `[[ volm ]]` tags; add an option which removes these )
