@@ -79,7 +79,6 @@ def run(**kwargs):
 @click.option(
     "-k", "--key", type=click.Choice(ROOT_TO_MIDI.keys()), default="C", show_default=True, help="Root note of scale"
 )
-@group_options(voice_opt, rate_opt)
 @click.option(
     "-o",
     "--output-dir",
