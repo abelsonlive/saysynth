@@ -2,16 +2,10 @@ from typing import List, Tuple
 
 import nltk
 
-# try:
-#     nltk.data.find("tokenizers/punkt")
-# except LookupError:
-#     nltk.download("cmudict")
-# try:
-#     nltk.data.find("tokenizers/punkt")
-# except LookupError:
-#     nltk.download("punkt")
 from nltk.tokenize import word_tokenize
 from nltk.corpus import cmudict
+
+cmudict.ensure_loaded()
 from g2p_en import G2p
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES

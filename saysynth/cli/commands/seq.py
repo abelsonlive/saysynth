@@ -19,7 +19,7 @@ def run(**kwargs):
     controller.ensure_pid_log()
     config_path = kwargs.pop('base_config')
     command = kwargs.pop('command')
-    render_directory = kwargs.pop('render_directory')
+    output_dir = kwargs.pop('output_dir')
     if config_path:
         base_config = yaml.safe_load(config_path)
     else:
@@ -57,7 +57,8 @@ def run(**kwargs):
 
             # optionally render tracks
             if command == "render":
-                track_options["audio_output_file"] = os.path.join(render_directory, f"{seq}-{track}-{base_track_config['type']}.aiff")
+                os.makedirs(output_dir)
+                track_options["audio_output_file"] = os.path.join(output_dir, f"{seq}-{track}-{base_track_config['type']}.aiff")
 
             base_track_config['options'] = track_options
             ad = track_options.get('audio_device', None)
@@ -108,7 +109,7 @@ def run_track_func(item):
 @click.argument("base_config", type=click.File(), required=False)
 @click.option("-t", "--tracks", type=lambda x: [track for track in x.split(',') if track])
 @click.option("-ad", "--audio-devices", type=lambda x: [ad for ad in x.split(',') if ad])
-@click.option("-rd", "--render-directory", type=str, default="./")
+@click.option("-o", "--output-dir", type=str, default="./")
 @click.option("-c", "--config-overrides", type=lambda x: yaml.safe_load(x), default='{}', help="Override global and track configurations at runtime")
 def cli(**kwargs):
     run(**kwargs)

@@ -9,7 +9,7 @@ from saysynth import utils, Note
 from saysynth.constants import (
     SAY_TUNE_TAG,
 )
-from saysynth.cli.options import group_options, velocity_opts, phoneme_opts, segment_opts, voice_opt, rate_opt, duration_opts
+from saysynth.cli.options import group_options, velocity_opts, phoneme_opts, segment_opts, say_opts, duration_opts, show_volume_opts, adsr_opts
 from saysynth.lib import say
 
 def run(**kwargs):
@@ -48,6 +48,7 @@ def run(**kwargs):
             voice=kwargs["voice"],
             rate=kwargs["rate"],
             audio_output_file=audio_output_file,
+            **kwargs
         )
         say.run(cmd)
         if not os.path.exists(audio_output_file):
@@ -57,18 +58,18 @@ def run(**kwargs):
 
 @click.command()
 @click.option(
-    "-s", "--start-at", type=str, default="C3", help="Note name/number to start at"
+    "-ks", "--scale-start-at", type=str, default="C3", help="Note name/number to start at"
 )
 @click.option(
-    "-e",
-    "--end-at",
+    "-ke",
+    "--scale-end-at",
     type=str,
     default="G5",
     show_default=True,
     help="Note name/number to end at",
 )
 @click.option(
-    "-c",
+    "-k",
     "--scale",
     type=click.Choice([s.lower() for s in SCALES]),
     default="minor",
@@ -96,9 +97,11 @@ def run(**kwargs):
     help="Format of each note's file.",
 )
 @duration_opts
-@velocity_opts
 @phoneme_opts
+@velocity_opts
+@show_volume_opts
+@adsr_opts
 @segment_opts
-@group_options(voice_opt, rate_opt)
+@say_opts
 def cli(**kwargs):
     return run(**kwargs)

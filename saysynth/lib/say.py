@@ -178,14 +178,6 @@ def cmd(
         if not os.path.exists(input_file):
             raise ValueError("`input_file`: {input_file} does not exist!")
 
-    # verify file_format:
-    if audio_output_file:
-        if not (
-            audio_output_file.lower().endswith(".wav")
-            or audio_output_file.lower().endswith(".aiff")
-        ):
-            raise ValueError("`output_file` must be of type .wav or .aiff")
-
     # verify quality
     if quality < 0 or quality > 127:
         raise ValueError("`quality` must be between 0 and 127")
@@ -201,12 +193,18 @@ def cmd(
     if rate:
         cmd.extend(["-r", rate])
 
-    # output_file specific params
     if audio_output_file:
+        # verify file_format:
+        is_wave = audio_output_file.lower().endswith(".wav")
+        is_aiff = audio_output_file.lower().endswith(".aiff")
+        if not (is_wave or is_aiff):
+            raise ValueError("`audio_output_file` must be of type .wav or .aiff")
+        cmd.extend(["--file-format", f'{"WAVE" if is_wave else "AIFF"}'])
         cmd.extend(["-o", audio_output_file])
-        # # always specify data format
+        # # # always specify data format with output file
+        # data_format = _gen_data_format_arg(endianness, data_type, sample_size, sample_rate)
         # cmd.append(
-        #     f"--data-format={_gen_data_format_arg(endianness, data_type, sample_size, sample_rate)}"
+        #     f"--data-format={data_format}"
         # )
         if stereo:
             cmd.append(f"--channels=2")
@@ -239,8 +237,8 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
 
     # write text as input file
     tempfile = None
-    if kwargs.get("text"):  # and use_tempfile: ALWAYS USE TEMPFILES FOR NOW.
-        text = kwargs.pop("text")
+    if kwargs.get("input_text"):  # and use_tempfile: ALWAYS USE TEMPFILES FOR NOW.
+        text = kwargs.pop("input_text")
         tempfile = make_tempfile()
         with open(tempfile, "w") as f:
             f.write(text)
@@ -248,6 +246,7 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
 
     if not args:
         args = cmd(**kwargs)
+
     process = None
     try:
         process = subprocess.Popen(args, stdout=subprocess.PIPE)
@@ -257,10 +256,6 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
         # process.wait()
     except KeyboardInterrupt as e:
         pass
-    finally:
-        # remove the tempfile
-        if tempfile:
-            os.remove(tempfile)
 
 
 def _run_spawn(kwargs: Dict[str, Any]):
