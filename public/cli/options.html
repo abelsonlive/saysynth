@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+<meta name="generator" content="pdoc 0.10.0" />
+<title>saysynth.cli.options API documentation</title>
+<meta name="description" content="" />
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/sanitize.min.css" integrity="sha256-PK9q560IAAa6WVRRh76LtCaI8pjTJ2z11v0miyNNjrs=" crossorigin>
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/typography.min.css" integrity="sha256-7l/o7C8jubJiy74VsKTidCy1yBkRtiUGbVkYBylBqUg=" crossorigin>
+<link rel="stylesheet preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/styles/github.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:30px;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:1em 0 .50em 0}h3{font-size:1.4em;margin:25px 0 10px 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .3s ease-in-out}a:hover{color:#e82}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900}pre code{background:#f8f8f8;font-size:.8em;line-height:1.4em}code{background:#f2f2f1;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{background:#f8f8f8;border:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0;padding:1ex}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-weight:bold;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em .5em;margin-bottom:1em}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.item .name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul{padding-left:1.5em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/highlight.min.js" integrity="sha256-Uv3H6lx7dJmRfRvH8TH6kJD1TSK1aFcwgx+mdg3epi8=" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => hljs.initHighlighting())</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>saysynth.cli.options</code></h1>
+</header>
+<section id="section-intro">
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">import os
+import click
+
+from midi_utils.constants import CHORDS
+from midi_utils.arp import STYLES
+from saysynth.constants import (
+    SAY_COLORS,
+    SAY_EMPHASIS,
+    SAY_ALL_PHONEMES,
+    SAY_TUNED_VOICES,
+    SAY_PHONEME_CLASSES,
+    SAY_SEGMENT_MAX_DURATION,
+    SAY_VOLUME_RANGE,
+    SAY_SHOW_VOLUME_PER_NOTE,
+    SAY_SHOW_VOLUME_PER_SEGMENT,
+)
+
+
+def group_options(*options):
+    def wrapper(function):
+        for option in reversed(options):
+            function = option(function)
+        return function
+
+    return wrapper
+
+
+def prepare_options_for_say(input_text: str, **kwargs):
+    # handle some param edge cases
+    rp = kwargs.get(&#34;randomize_phoneme&#34;)
+    # for convenience, set the voice option to the one specified
+    # in randomize phoneme.
+    if rp and &#34;:&#34; in rp:
+        kwargs[&#34;voice&#34;] = rp.split(&#34;:&#34;)[0].strip().title()
+    kwargs[&#34;input_text&#34;] = input_text
+    kwargs[&#34;exec&#34;] = True
+    kwargs.setdefault(&#34;parent_pid&#34;, os.getpid())
+    return kwargs
+
+
+# Duration Options
+
+duration_opt = click.option(
+    &#34;-d&#34;,
+    &#34;--duration&#34;,
+    default=None,
+    type=int,
+    help=&#34;The duration of the note in milliseconds.&#34;,
+)
+
+bpm_opt = click.option(
+    &#34;-db&#34;,
+    &#34;--duration-bpm&#34;,
+    &#34;duration_bpm&#34;,
+    default=120,
+    type=float,
+    help=&#34;The bpm to use when calculating note duration.&#34;,
+)
+count_opt = click.option(
+    &#34;-dc&#34;,
+    &#34;--duration-count&#34;,
+    &#34;duration_count&#34;,
+    default=4,
+    type=str,
+    show_default=True,
+    help=&#34;The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)&#34;,
+)
+time_sig_opt = click.option(
+    &#34;-dts&#34;,
+    &#34;--duration-time-sig&#34;,
+    &#34;duration_time_sig&#34;,
+    default=&#34;4/4&#34;,
+    type=str,
+    show_default=True,
+    help=&#34;The time signature to use when calculating note duration&#34;,
+)
+
+duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
+
+# Phoneme Options
+
+phoneme_opt = click.option(
+    &#34;-p&#34;,
+    &#34;--phoneme&#34;,
+    default=&#34;m&#34;,
+    help=&#34;The phoneme to use.&#34;,
+    show_default=True,
+    type= lambda x: [p.strip() for p in x.split(&#39;,&#39;)]
+)
+randomize_phoneme_opt = click.option(
+    &#34;-rp&#34;,
+    &#34;--randomize-phoneme&#34;,
+    show_default=True,
+    help=(
+        &#34;Randomize the phoneme for every note. &#34;
+        &#34;If `all` is passed, all phonemes will be used. &#34;
+        &#34;Alternatively pass a list of phonemes (eg &#39;m,l,n&#39;) or a voice and style, eg: Fred:drone. &#34;
+        f&#34;Valid voices include: {&#39;, &#39;.join(SAY_TUNED_VOICES)}. &#34;
+        f&#34;Valid styles include: {&#39;, &#39;.join(SAY_PHONEME_CLASSES)}.&#34;
+    ),
+)
+
+phoneme_opts = group_options(
+    phoneme_opt,
+    randomize_phoneme_opt,
+)
+
+# Start Options
+
+
+randomize_start_opt = click.option(
+    &#34;-rt&#34;,
+    &#34;--randomize-start&#34;,
+    type=int,
+    nargs=2,
+    help=&#34;Randomize the number of milliseconds to silence to add before the say text. The first number passed in is the minimum of the range, the second is the max.&#34;,
+)
+start_opt = click.option(
+    &#34;-t&#34;,
+    &#34;--start&#34;,
+    default=None,
+    show_default=True,
+    type=float,
+    help=&#34;The number of milliseconds of silence to add before the say text.&#34;,
+)
+start_bpm_opt = click.option(
+    &#34;-tb&#34;,
+    &#34;--start-bpm&#34;,
+    default=120,
+    type=float,
+    help=&#34;The bpm to use when calculating start time&#34;,
+)
+start_count_opt = click.option(
+    &#34;-tc&#34;,
+    &#34;--start-count&#34;,
+    default=0,
+    type=str,
+    show_default=True,
+    help=&#34;The note length to use when calculating start time (eg: 1/8 or 0.123 or 3)&#34;,
+)
+start_time_sig_opt = click.option(
+    &#34;-tts&#34;,
+    &#34;--start-time-sig&#34;,
+    default=&#34;4/4&#34;,
+    type=str,
+    show_default=True,
+    help=&#34;The time signature to use when calculating start time&#34;,
+)
+
+start_opts = group_options(
+    randomize_start_opt,
+    start_opt,
+    start_bpm_opt,
+    start_count_opt,
+    start_time_sig_opt,
+)
+
+
+# Segment Options
+
+randomize_segments_opt = click.option(
+    &#34;-rs&#34;,
+    &#34;--randomize-segments&#34;,
+    type=lambda x: [str(s) for s in x.split(&#34;,&#34;)] if len(x) else [],
+    required=False,
+    default=[],
+    help=&#34;Randomize every segment&#39;s &#39;phoneme&#39;, &#39;note&#39;, and/or &#39;velocity&#39;. Use commas to separate multiple randomization strategies&#34;,
+)
+
+segment_duration_opt = click.option(
+    &#34;-sd&#34;,
+    &#34;--segment-duration&#34;,
+    default=SAY_SEGMENT_MAX_DURATION,
+    show_default=True,
+    type=lambda x: float(x) if x else None,
+    help=&#34;The duration an individual phoneme&#34;,
+)
+segment_bpm_opt = click.option(
+    &#34;-sb&#34;,
+    &#34;--segment-bpm&#34;,
+    default=120.0,
+    type=float,
+    help=&#34;The bpm to use when calculating phoneme duration&#34;,
+)
+segment_count_opt = click.option(
+    &#34;-sc&#34;,
+    &#34;--segment-count&#34;,
+    default=1 / 16,
+    type=str,
+    show_default=True,
+    help=&#34;The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)&#34;,
+)
+segment_time_sig_opt = click.option(
+    &#34;-sts&#34;,
+    &#34;--segment-time-sig&#34;,
+    default=&#34;4/4&#34;,
+    type=str,
+    show_default=True,
+    help=&#34;The time signature to use when calculating phoneme duration&#34;,
+)
+
+segment_opts = group_options(
+    randomize_segments_opt,
+    segment_duration_opt,
+    segment_bpm_opt,
+    segment_count_opt,
+    segment_time_sig_opt,
+)
+
+# Velocity Options
+
+velocity_opt = click.option(
+    &#34;-vl&#34;,
+    &#34;--velocity&#34;,
+    type=int,
+    show_default=True,
+    default=110,
+    help=&#34;The midi velocity value to use for each note.&#34;,
+)
+velocity_emphasis_opt = click.option(
+    &#34;-ve&#34;,
+    &#34;--velocity-emphasis&#34;,
+    &#34;emphasis&#34;,
+    type=int,
+    nargs=2,
+    show_default=True,
+    default=SAY_EMPHASIS,
+    help=&#34;Two midi velocity values (between 0 and 127) at which to add emphasis to a note/segment&#34;,
+)
+volume_range_opt = click.option(
+    &#34;-vr&#34;,
+    &#34;--volume-range&#34;,
+    type=float,
+    nargs=2,
+    show_default=True,
+    default=SAY_VOLUME_RANGE,
+    help=&#34;The min and max volumes (range: 0.0-1.0) to use when mapping from midi velocities&#34;,
+)
+randomize_velocity_opt = click.option(
+    &#34;-rv&#34;,
+    &#34;--randomize-velocity&#34;,
+    type=int,
+    nargs=2,
+    help=&#34;Randomize a note&#39;s velocity by supplying a min and max midi velocity (eg: -rv 40 120)&#34;,
+)
+
+velocity_opts = group_options(
+    velocity_opt,
+    velocity_emphasis_opt,
+    volume_range_opt,
+    randomize_velocity_opt,
+)
+
+# Show Volume Opts
+
+
+show_volume_per_segment_opt = click.option(
+    &#34;-vps&#34;,
+    &#34;--show-volume-per-segment&#34;,
+    default=SAY_SHOW_VOLUME_PER_SEGMENT,
+    type=int,
+    show_default=True,
+    help=&#34;The number of segments per note to show volume tags. showing too many can cause random drop-outs&#34;,
+)
+
+show_volume_per_note_opt = click.option(
+    &#34;-vpn&#34;,
+    &#34;--show-volume-per-note&#34;,
+    default=SAY_SHOW_VOLUME_PER_NOTE,
+    type=int,
+    show_default=True,
+    help=&#34;The number of notes per sequence to show volume tags. showing too many can cause random drop-outs&#34;,
+)
+
+
+show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
+
+
+# ADSR Options
+
+attack_opt = click.option(
+    &#34;-at&#34;,
+    &#34;--attack&#34;,
+    default=0.0,
+    show_default=True,
+    type=float,
+    help=&#34;The percentage of the duration it takes to reach the max volume of the note&#34;,
+)
+decay_opt = click.option(
+    &#34;-de&#34;,
+    &#34;--decay&#34;,
+    default=0.0,
+    type=float,
+    help=&#34;The percentage of the duration it takes to reach the sustain volume of the note&#34;,
+)
+sustain_opt = click.option(
+    &#34;-su&#34;,
+    &#34;--sustain&#34;,
+    default=1.0,
+    type=float,
+    show_default=True,
+    help=&#34;The the sustain volume of the note&#34;,
+)
+release_opt = click.option(
+    &#34;-re&#34;,
+    &#34;--release&#34;,
+    default=0.0,
+    type=float,
+    show_default=True,
+    help=&#34;The percentage of the duration it takes to reach the min volume of the note&#34;,
+)
+
+adsr_opts = group_options(
+    attack_opt,
+    decay_opt,
+    sustain_opt,
+    release_opt,
+)
+
+# Say Options
+exec_opt = click.option(
+    &#34;-x&#34;,
+    &#34;--exec&#34;,
+    is_flag=True,
+    default=False,
+    help=&#34;Run the generated text through the say command.&#34;,
+)
+
+rate_opt = click.option(
+    &#34;-r&#34;, &#34;--rate&#34;, type=int, default=70, show_default=True, help=&#34;Rate to speak at&#34;
+)
+voice_opt = click.option(
+    &#34;-v&#34;,
+    &#34;--voice&#34;,
+    type=click.Choice(SAY_TUNED_VOICES),
+    default=&#34;Fred&#34;,
+    show_default=True,
+    help=&#34;Voice to use&#34;,
+)
+# input_file_opt = click.option(
+#     &#39;-i&#39;,
+#     &#34;--input-file&#34;,
+#     type=click.File(mode = &#34;w&#34;),
+#     help=&#34;File to read text input from&#34;
+# )
+output_file_opt = click.option(
+    &#34;-ao&#34;,
+    &#34;--audio-output-file&#34;,
+    type=str,
+    help=&#34;File to write audio output to&#34;,
+)
+audio_device_opt = click.option(
+    &#34;-ad&#34;,
+    &#34;--audio-device&#34;,
+    type=str,
+    help=&#34;Name of the audio device to send the signal to&#34;,
+)
+networks_send_opt = click.option(
+    &#34;-ns&#34;, &#34;--network-send&#34;, type=str, help=&#34;Network address to send the signal to&#34;
+)
+stereo_opt = click.option(
+    &#34;-st&#34;,
+    &#34;--stereo&#34;,
+    is_flag=True,
+    default=False,
+    help=&#34;Whether or not to generate a stereo signal&#34;,
+)
+sample_size_opt = click.option(
+    &#34;-ss&#34;,
+    &#34;--sample-size&#34;,
+    type=int,
+    default=32,
+    help=&#34;Sample size of the signal (1:32)&#34;,
+)
+sample_rate_opt = click.option(
+    &#34;-sr&#34;,
+    &#34;--sample-rate&#34;,
+    type=int,
+    default=22050,
+    help=&#34;Sample rate of the signal (0:22050)&#34;,
+)
+quality_opt = click.option(
+    &#34;-qu&#34;, &#34;--quality&#34;, type=int, default=127, help=&#34;Quality of the signal (1:127)&#34;
+)
+progress_bar_opt = click.option(
+    &#34;-pg&#34;,
+    &#34;--progress&#34;,
+    is_flag=True,
+    default=False,
+    help=&#34;Whether or not to display an interactive progress bar&#34;,
+)
+interactive_opt = click.option(
+    &#34;-in&#34;,
+    &#34;--interactive&#34;,
+    is_flag=True,
+    default=False,
+    help=&#34;Whether or not to display highlighted text&#34;,
+)
+text_color_opt = click.option(
+    &#34;-cf&#34;,
+    &#34;--text-color&#34;,
+    type=click.Choice(SAY_COLORS),
+    default=&#34;white&#34;,
+    help=&#34;The text color to use when displaying highlighted text&#34;,
+)
+bg_color_opt = click.option(
+    &#34;-cb&#34;,
+    &#34;--bg-color&#34;,
+    type=click.Choice(SAY_COLORS),
+    default=&#34;black&#34;,
+    help=&#34;The background color to use when displaying highlighted text&#34;,
+)
+
+
+say_opts = group_options(
+    exec_opt,
+    rate_opt,
+    voice_opt,
+    output_file_opt,
+    audio_device_opt,
+    networks_send_opt,
+    stereo_opt,
+    sample_size_opt,
+    sample_rate_opt,
+    quality_opt,
+    progress_bar_opt,
+    interactive_opt,
+    text_color_opt,
+    bg_color_opt,
+)
+
+# Chord Options
+
+chord_opt = click.option(
+    &#34;-c&#34;,
+    &#34;--chord&#34;,
+    required=False,
+    default=&#34;min6_9&#34;,
+    type=click.Choice([c.lower() for c in CHORDS.keys()]),
+    help=&#34;An optional name of a chord to build using the note as root.&#34;,
+)
+chord_notes_opt = click.option(
+    &#34;-cn&#34;,
+    &#34;--chord-notes&#34;,
+    required=False,
+    default=[],
+    type=lambda x: [int(i.strip()) for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;An optional list of midi numbers to build a chord from the root.&#34;,
+)
+chord_velocities_opt = click.option(
+    &#34;-cv&#34;,
+    &#34;--chord-velocities&#34;,
+    required=False,
+    type=lambda x: [int(i.strip()) for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;A list of integers (eg: &#39;50,100,127&#39;) specifying the midi velocity each note i the chord. The length of this list much match the number of notes in the chord. --volume-range anyd --velocity-steps also modify this parameter&#34;,
+)
+chord_inversions_opt = click.option(
+    &#34;-ci&#34;,
+    &#34;--chord-inversions&#34;,
+    &#34;inversions&#34;,
+    default=[],
+    required=False,
+    type=lambda x: [int(i.strip()) for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;A list of integers (eg: &#39;0,1,-1&#39;) specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord (post-stack).&#34;,
+)
+chord_stack_opt = click.option(
+    &#34;-cs&#34;,
+    &#34;--chord-stack&#34;,
+    &#34;stack&#34;,
+    default=0,
+    required=False,
+    type=int,
+    help=&#34;Stack a chord up (eg: &#39;1&#39; or &#39;2&#39;) or down (eg: &#39;-1&#39; or &#39;-2&#39;).&#34;,
+)
+
+chord_opts = group_options(
+    chord_opt,
+    chord_notes_opt,
+    chord_inversions_opt,
+    chord_stack_opt,
+)
+
+# Arp Options
+
+#
+notes_opt = click.option(
+    &#34;-ns&#34;,
+    &#34;--notes&#34;,
+    required=False,
+    default=[],
+    type=lambda x: [i.strip() for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;a list of note names / midi note numbers to argpeggiate&#34;,
+)
+
+octaves_opt = click.option(
+    &#34;-oc&#34;,
+    &#34;--octaves&#34;,
+    required=False,
+    default=[],
+    type=lambda x: [int(i.strip()) for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;a list of octaves to add to the notes&#34;,
+)
+
+
+def _handle_styles_opt(x):
+    if &#34;,&#34; in x:
+        return [str(i.strip().lower()) for i in x.split(&#34;,&#34;)]
+    if x:
+        return [x]
+    return []
+
+
+styles_opt = click.option(
+    &#34;-sl&#34;,
+    &#34;--styles&#34;,
+    required=False,
+    default=&#34;down&#34;,
+    type=_handle_styles_opt,
+    help=f&#34;A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {&#39;, &#39;.join([str(k) for k in STYLES.keys()])}&#34;,
+)
+
+velocities_opt = click.option(
+    &#34;-vl&#34;,
+    &#34;--velocities&#34;,
+    required=False,
+    default=&#34;100&#34;,
+    show_default=True,
+    type=lambda x: [int(i.strip()) for i in x.split(&#34;,&#34;)] if x else [],
+    help=&#34;a list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo operator is performed.&#34;,
+)
+
+loops_opt = click.option(
+    &#34;-l&#34;,
+    &#34;--loops&#34;,
+    default=4,
+    show_default=True,
+    type=int,
+    help=&#34;The number of times to loop the notes&#34;,
+)
+
+## beat duration
+
+beat_duration_opt = click.option(
+    &#34;-bd&#34;,
+    &#34;--beat-duration&#34;,
+    default=None,
+    required=False,
+    type=int,
+    help=&#34;The duration of the note in milliseconds.&#34;,
+)
+beat_bpm_opt = click.option(
+    &#34;-bb&#34;,
+    &#34;--beat-bpm&#34;,
+    default=120,
+    type=float,
+    show_default=True,
+    help=&#34;The bpm to use when calculating note duration. --duration&#34;,
+)
+beat_count_opt = click.option(
+    &#34;-bc&#34;,
+    &#34;--beat-count&#34;,
+    default=4,
+    type=str,
+    show_default=True,
+    help=&#34;The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)&#34;,
+)
+beat_time_sig_opt = click.option(
+    &#34;-bts&#34;,
+    &#34;--beat-time-sig&#34;,
+    default=&#34;4/4&#34;,
+    type=str,
+    show_default=True,
+    help=&#34;The time signature to use when calculating note duration&#34;,
+)
+
+## note duration
+
+note_duration_opt = click.option(
+    &#34;-od&#34;,
+    &#34;--note-duration&#34;,
+    default=None,
+    required=False,
+    type=int,
+    help=&#34;The duration of a single note in the arp. Defaults to the beat duration&#34;,
+)
+note_bpm_opt = click.option(
+    &#34;-nb&#34;,
+    &#34;--note-bpm&#34;,
+    &#34;note_bpm&#34;,
+    default=120,
+    type=float,
+    show_default=True,
+    help=&#34;The bpm to use when calculating note duration. --duration&#34;,
+)
+note_count_opt = click.option(
+    &#34;-nc&#34;,
+    &#34;--note-count&#34;,
+    &#34;note_count&#34;,
+    default=4,
+    type=str,
+    show_default=True,
+    help=&#34;The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)&#34;,
+)
+note_time_sig_opt = click.option(
+    &#34;-nts&#34;,
+    &#34;--note-time-sig&#34;,
+    default=&#34;4/4&#34;,
+    type=str,
+    show_default=True,
+    help=&#34;The time signature to use when calculating note duration&#34;,
+)
+
+
+arp_opts = group_options(
+    notes_opt,
+    octaves_opt,
+    styles_opt,
+    velocities_opt,
+    loops_opt,
+    beat_duration_opt,
+    beat_bpm_opt,
+    beat_count_opt,
+    beat_time_sig_opt,
+    note_duration_opt,
+    note_bpm_opt,
+    note_count_opt,
+    note_time_sig_opt,
+)</code></pre>
+</details>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="saysynth.cli.options.adsr_opts"><code class="name flex">
+<span>def <span class="ident">adsr_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.arp_opts"><code class="name flex">
+<span>def <span class="ident">arp_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.chord_opts"><code class="name flex">
+<span>def <span class="ident">chord_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.duration_opts"><code class="name flex">
+<span>def <span class="ident">duration_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.group_options"><code class="name flex">
+<span>def <span class="ident">group_options</span></span>(<span>*options)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def group_options(*options):
+    def wrapper(function):
+        for option in reversed(options):
+            function = option(function)
+        return function
+
+    return wrapper</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.phoneme_opts"><code class="name flex">
+<span>def <span class="ident">phoneme_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.prepare_options_for_say"><code class="name flex">
+<span>def <span class="ident">prepare_options_for_say</span></span>(<span>input_text: str, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def prepare_options_for_say(input_text: str, **kwargs):
+    # handle some param edge cases
+    rp = kwargs.get(&#34;randomize_phoneme&#34;)
+    # for convenience, set the voice option to the one specified
+    # in randomize phoneme.
+    if rp and &#34;:&#34; in rp:
+        kwargs[&#34;voice&#34;] = rp.split(&#34;:&#34;)[0].strip().title()
+    kwargs[&#34;input_text&#34;] = input_text
+    kwargs[&#34;exec&#34;] = True
+    kwargs.setdefault(&#34;parent_pid&#34;, os.getpid())
+    return kwargs</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.say_opts"><code class="name flex">
+<span>def <span class="ident">say_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.segment_opts"><code class="name flex">
+<span>def <span class="ident">segment_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.show_volume_opts"><code class="name flex">
+<span>def <span class="ident">show_volume_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.start_opts"><code class="name flex">
+<span>def <span class="ident">start_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.options.velocity_opts"><code class="name flex">
+<span>def <span class="ident">velocity_opts</span></span>(<span>function)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def wrapper(function):
+    for option in reversed(options):
+        function = option(function)
+    return function</code></pre>
+</details>
+</dd>
+</dl>
+</section>
+<section>
+</section>
+</article>
+<nav id="sidebar">
+<h1>Index</h1>
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="saysynth.cli" href="index.html">saysynth.cli</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="saysynth.cli.options.adsr_opts" href="#saysynth.cli.options.adsr_opts">adsr_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.arp_opts" href="#saysynth.cli.options.arp_opts">arp_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.chord_opts" href="#saysynth.cli.options.chord_opts">chord_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.duration_opts" href="#saysynth.cli.options.duration_opts">duration_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.group_options" href="#saysynth.cli.options.group_options">group_options</a></code></li>
+<li><code><a title="saysynth.cli.options.phoneme_opts" href="#saysynth.cli.options.phoneme_opts">phoneme_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.prepare_options_for_say" href="#saysynth.cli.options.prepare_options_for_say">prepare_options_for_say</a></code></li>
+<li><code><a title="saysynth.cli.options.say_opts" href="#saysynth.cli.options.say_opts">say_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.segment_opts" href="#saysynth.cli.options.segment_opts">segment_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.show_volume_opts" href="#saysynth.cli.options.show_volume_opts">show_volume_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.start_opts" href="#saysynth.cli.options.start_opts">start_opts</a></code></li>
+<li><code><a title="saysynth.cli.options.velocity_opts" href="#saysynth.cli.options.velocity_opts">velocity_opts</a></code></li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.10.0</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+<meta name="generator" content="pdoc 0.10.0" />
+<title>saysynth.core API documentation</title>
+<meta name="description" content="" />
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/sanitize.min.css" integrity="sha256-PK9q560IAAa6WVRRh76LtCaI8pjTJ2z11v0miyNNjrs=" crossorigin>
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/typography.min.css" integrity="sha256-7l/o7C8jubJiy74VsKTidCy1yBkRtiUGbVkYBylBqUg=" crossorigin>
+<link rel="stylesheet preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/styles/github.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:30px;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:1em 0 .50em 0}h3{font-size:1.4em;margin:25px 0 10px 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .3s ease-in-out}a:hover{color:#e82}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900}pre code{background:#f8f8f8;font-size:.8em;line-height:1.4em}code{background:#f2f2f1;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{background:#f8f8f8;border:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0;padding:1ex}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-weight:bold;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em .5em;margin-bottom:1em}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.item .name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul{padding-left:1.5em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/highlight.min.js" integrity="sha256-Uv3H6lx7dJmRfRvH8TH6kJD1TSK1aFcwgx+mdg3epi8=" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => hljs.initHighlighting())</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>saysynth.core</code></h1>
+</header>
+<section id="section-intro">
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">import random
+import copy
+import math
+from typing import Optional, List, Union, Tuple, Dict, Any
+
+from midi_utils import (
+    midi_arp,
+    midi_to_freq,
+    note_to_midi,
+    midi_chord,
+    midi_to_note,
+    ADSR,
+)
+
+from .lib import midi, say, nlp
+from .cli.options import prepare_options_for_say
+from .utils import bpm_to_time, frange, rescale
+from .constants import (
+    SAY_PHONEME_SILENCE,
+    SAY_SEGMENT_MAX_DURATION,
+    SAY_SEGMENT_SILENCE_DURATION,
+    SAY_EMPHASIS,
+    SAY_PHONEME_CLASSES,
+    SAY_ALL_PHONEMES,
+    SAY_TUNE_TAG,
+    SAY_TUNED_VOICES,
+    SAY_PHONEME_VOICE_CLASSES,
+    SAY_VOLUME_RANGE,
+)
+
+
+class Word(object):
+    def __init__(self, *args):
+        self.text = args[2]
+        self.syllables = args[0]
+        self.phonemes = args[1]
+        self.n_phonemes = len(self.phonemes)
+        self.max_phonemes_per_syllable = math.floor(self.n_phonemes / self.syllables)
+
+
+class Lyrics(object):
+    # A lyric object is initialized from a text and containes info about the words in a song
+    def __init__(self, text):
+        self.text = text
+        self.words = [Word(*word) for word in nlp.process_text_for_say(text)]
+
+        self.n_words = len(self.words)
+        self.n_syllables = sum([word.syllables for word in self.words])
+        self.phonemes = [p for word in self.words for p in word.phonemes]
+        self.n_phonemes = len(self.phonemes)
+
+    def get_phoneme_for_index(self, index):
+        seg_index = index % self.n_phonemes
+        phon = self.phonemes[seg_index]
+        return phon
+
+    def get_phonemes(self, start_at:int=0, end_at:int=-1):
+        return self.phonemes[start_at:end_at]
+
+
+class Segment(object):
+    # a segment represents an individaul part-of-speech (phoneme) in say
+    # a segment can have a duration, a rate, and a sequences of pitches
+    # its final state is a string for input to say
+    # TODO: move randomization out of here and into the note class
+    #
+    def __init__(
+        self,
+        note: Union[int, str],
+        velocity: int = 127,
+        phoneme: str = &#34;m&#34;,
+        duration: Union[float, int] = SAY_SEGMENT_MAX_DURATION,
+        type: str = &#34;note&#34;,
+        emphasis: Tuple[int, int] = SAY_EMPHASIS,
+        volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
+        show_volume: bool = True,
+        duration_sig_digits: int = 4,
+        **kwargs,
+    ):
+        self._phoneme = phoneme
+        self._duration = duration
+        self._emphasis = emphasis
+        self.velocity = velocity
+        self.note = note
+        self.is_silence = type == &#34;silence&#34;
+        self.volume_range = volume_range
+        self.show_volume = show_volume
+        self.duration_sig_digits = duration_sig_digits
+
+    @property
+    def phoneme(self):
+        return self._phoneme
+
+    @property
+    def phoneme_has_emphasis(self):
+        if (
+            self._phoneme.startswith(&#34;0&#34;)
+            or self._phoneme.startswith(&#34;1&#34;)
+            or self._phoneme.startswith(&#34;2&#34;)
+        ):
+            return True
+        return False
+
+    @property
+    def frequency_envelope(self):
+        # lookup frequency
+        freq = midi_to_freq(note_to_midi(self.note))
+        return f&#34;P {freq}:0&#34;
+
+    @property
+    def duration(self):
+        &#34;&#34;&#34;
+        calculate phoneme duration or pass it through
+        &#34;&#34;&#34;
+        return round(
+            min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
+        )
+
+    @property
+    def volume(self) -&gt; str:
+        &#34;&#34;&#34;
+        Translate a midi velocity value (0-127) into a pair of say volume tags, eg: &#34;[[ volm +0.1 ]]&#34;
+        &#34;&#34;&#34;
+        if self.show_volume:
+            volm = rescale(self.velocity, [0, 127], self.volume_range)
+            return f&#34;[[ volm {volm} ]]&#34;
+        return &#34;&#34;
+
+    @property
+    def emphasis(self) -&gt; str:
+        &#34;&#34;&#34;
+        Translate a midi velocity value (0-127) into a phoneme emphasis value (&#34;&#34;, &#34;1&#34;, or &#34;2&#34;)
+        when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+        Don&#39;t perform this action when the phoneme already has an emphasis included.
+        &#34;&#34;&#34;
+        if not self.phoneme_has_emphasis:
+            if not self.velocity:
+                return &#34;&#34;
+            if self.velocity &gt; self._emphasis[1]:
+                return &#34;2&#34;
+            if self.velocity &gt; self._emphasis[0]:
+                return &#34;1&#34;
+        return &#34;&#34;
+
+    def to_text(self):
+        &#34;&#34;&#34; &#34;
+        Format phoneme text.
+        TODO: Handle intra-note modulation?
+        &#34;&#34;&#34;
+        if self.is_silence:
+            return f&#34;{SAY_PHONEME_SILENCE} {{D {self.duration}}}&#34;
+        return f&#34;{self.volume} {self.emphasis}{self.phoneme} {{D {self.duration}; {self.frequency_envelope}}}&#34;
+
+    def __eq__(self, other):
+        return str(self) == str(other)
+
+
+class Note(object):
+    def __init__(
+        self,
+        note: Union[int, str] = &#34;A3&#34;,
+        phoneme: List[str] = [&#34;m&#34;],
+        text: Optional[str] = None,
+        # start position
+        start: Optional[int] = 0,
+        start_bpm: Optional[Union[float, int]] = 120,
+        start_count: Union[str, float, int] = 0,
+        start_time_sig: str = &#34;4/4&#34;,
+        # envelope
+        velocity: int = 127,
+        show_volume_per_segment: int = 3,
+        show_volume: bool = True,
+        attack: Union[float, int] = 0,
+        decay: Union[float, int] = 0,
+        sustain: Union[float, int] = 1,
+        release: Union[float, int] = 0,
+        # length
+        duration: Optional[Union[float, int]] = None,
+        duration_bpm: Optional[Union[float, int]] = 120,
+        duration_count: Union[str, float, int] = 1,
+        duration_time_sig: str = &#34;4/4&#34;,
+        # segmentation
+        segment_duration: Optional[int] = None,
+        segment_bpm: Optional[float] = 120,
+        segment_count: Optional[Union[str, float, int]] = 1.0 / 8.0,
+        segment_time_sig: Optional[str] = &#34;4/4&#34;,
+        # randomization
+        randomize_phoneme: Optional[str] = None,
+        randomize_velocity: Optional[Tuple[int, int]] = None,
+        randomize_octave: Optional[List[int]] = [],
+        randomize_segments: Optional[List[str]] = [],
+        randomize_start: Optional[Tuple[int, int]] = None,
+        **segment_options,
+    ):
+        &#34;&#34;&#34;
+        Generate say text for a collection of phonemes with adsr + pitch modulation
+        &#34;&#34;&#34;
+
+        self.segment_options = segment_options
+        root = segment_options.pop(&#34;root&#34;, None)
+
+        if root or note:
+            self.note = note_to_midi(root or note)  # root == note
+            self.name = midi_to_note(self.note)
+        else:
+            self.note = 0
+            self.name = &#34;silence&#34;
+
+        # phoneme
+        self.phoneme = phoneme
+        if isinstance(self.phoneme, str):
+            self.phoneme = [ phoneme ]
+
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+        # start position
+        self.start = start
+        if not self.start:
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
+        if randomize_start:
+            self.start = random.choice(
+                range(self.randomize_start[0], self.randomize_start[1] + 1)
+            )
+
+        # duration
+        self.duration = duration
+        if not self.duration:
+            self.duration = bpm_to_time(duration_bpm, duration_count, duration_time_sig)
+
+        # velocity
+        self.velocity = velocity
+        self.show_volume_per_segment = show_volume_per_segment
+        self.show_volume = show_volume
+
+        # segmentation
+        self.segment_duration = segment_duration
+        if not self.segment_duration:
+            self.segment_duration = bpm_to_time(
+                segment_bpm, segment_count, segment_time_sig
+            )
+        self.segment_duration = min(SAY_SEGMENT_MAX_DURATION, self.segment_duration)
+        self.segment_count = int(self.duration / self.segment_duration) + 1
+        self._segments = []
+
+        # adsr
+        self.adsr = ADSR(attack, decay, sustain, release, samples=self.segment_count)
+
+        # randomization
+        self.randomize_phoneme = randomize_phoneme
+        self.randomize_velocity = randomize_velocity
+        self.randomize_octave = randomize_octave
+        self.randomize_segments = randomize_segments
+        self.randomize_start = randomize_start
+
+    def _get_phoneme(self, index):
+        # handle phoneme randomization
+        if self.randomize_phoneme:
+            if self.randomize_phoneme == &#34;all&#34;:
+                return random.choice(SAY_ALL_PHONEMES)
+            elif &#34;:&#34; in self.randomize_phoneme:
+                voice, style = self.randomize_phoneme.split(&#34;:&#34;)
+                voice = voice.title()  # allow for lowercase
+                try:
+                    return random.choice(SAY_PHONEME_VOICE_CLASSES[voice][style])
+                except KeyError:
+                    raise ValueError(
+                        f&#34;Invalid `voice` &#39;{voice}&#39; or `style` &#39;{style}&#39;. &#34;
+                        f&#34;`voice` must be one of: {&#39;, &#39;.join(SAY_TUNED_VOICES)}. &#34;
+                        f&#34;`style` must be one of: {&#39;, &#39;.join(SAY_PHONEME_CLASSES)}&#34;
+                    )
+            else:
+                return random.choice(
+                    [c.strip() for c in self.randomize_phoneme.split(&#34;,&#34;)]
+                )
+
+        if self.lyrics:
+            return self.lyrics.get_phoneme_for_index(index)
+
+        return self.phoneme[index % len(self.phoneme)]
+
+    def _get_note(self):
+        if self.randomize_octave:
+            return (random.choice(self.randomize_octave) * 12) + note_to_midi(self.note)
+        return self.note
+
+    def _get_velocity(self):
+        if self.randomize_velocity:
+            return random.choice(
+                range(self.randomize_velocity[0], self.randomize_velocity[1] + 1)
+            )
+        return self.velocity
+
+    def _get_segment_kwargs(self, **kwargs):
+        opts = copy.copy(self.segment_options)
+        opts.update(kwargs)
+        return opts
+
+    def _get_segment(
+        self,
+        index=0,
+        note=None,
+        velocity=0,
+        duration=None,
+        **kwargs,
+    ):
+        # optionally randomize every segment.
+        if &#34;note&#34; in self.randomize_segments and self.randomize_velocity:
+            note = self._get_note()
+        if &#34;velocity&#34; in self.randomize_segments and self.randomize_velocity:
+            velocity = self._get_velocity()
+
+        return Segment(
+            note=note,
+            velocity=velocity * self.adsr.get_value(index),
+            phoneme=self._get_phoneme(index),
+            duration=duration or self.segment_duration,
+            show_volume=self.show_volume and index % self.show_volume_per_segment == 0,
+            **self._get_segment_kwargs(**kwargs),
+        )
+
+    @property
+    def segments(self):
+
+        # cache segments
+        if len(self._segments) &gt; 0:
+            return self._segments
+
+        # get initial value of note + velocity + phoneme
+        note = self._get_note()
+        velocity = self._get_velocity()
+
+        if self.start and self.start &gt; 0:
+            # create multiple silent phonemes which add up to the desired start position
+            start_breaks = list(
+                frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
+            )
+            for index, total_start_time in enumerate(start_breaks[1:]):
+                segment = self._get_segment(index, type=&#34;silence&#34;, velocity=0)
+                self._segments.append(segment)
+
+            if total_start_time &lt; self.start:
+                # add final step of silence
+                self._segments.append(
+                    self._get_segment(index + 1, type=&#34;silence&#34;, velocity=0)
+                )
+
+        # create multiple phonemes which add up to the phoneme_duration
+        segment_breaks = list(frange(0.0, self.duration, self.segment_duration, 10))
+        total_time = 0
+        index = 0
+        for index, total_time in enumerate(segment_breaks[1:]):
+            segment = self._get_segment(
+                index,
+                note,
+                velocity,
+                type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+            )
+            self._segments.append(segment)
+
+        if total_time &lt; self.duration and len(self._segments) &lt; self.segment_count:
+
+            # add final step
+            self._segments.append(
+                self._get_segment(
+                    index + 1,
+                    note,
+                    velocity,
+                    duration=self.duration - total_time,
+                    type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+                )
+            )
+        return self._segments
+
+    @property
+    def n_segments(self):
+        return len(self.segments)
+
+    def to_text(self):
+        return &#34;\n&#34;.join([s.to_text() for s in self.segments])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __eq__(self, other):
+        return self.to_text() == other.to_text()
+
+
+class Chord(object):
+    _notes = []
+
+    def __init__(self, **kwargs):
+        og_note = kwargs.pop(&#34;note&#34;, &#34;A1&#34;)
+        self.root = kwargs.pop(&#34;root&#34;, og_note)  # root == note
+        self.root_midi = note_to_midi(self.root)
+        self.note_options = kwargs
+        # check for arbitrary notes
+        notes = kwargs.pop(&#34;chord_notes&#34;, [])
+        if len(notes):
+            self.midi_notes = [self.root_midi + n for n in notes]
+
+        # otherwise use chord
+        else:
+            self.midi_notes = midi_chord(root=self.root, **self.note_options)
+
+    def get_kwargs(self, **kwargs):
+        &#34;&#34;&#34;
+        get kwargs + update with new ones
+        used for mapping similar kwards over different notes
+        &#34;&#34;&#34;
+        d = dict(self.note_options.items())
+        d.update(kwargs)
+        return d
+
+    @property
+    def notes(self):
+        if not len(self._notes):
+            for n in self.midi_notes:
+                self._notes.append(Note(**self.get_kwargs(note=n)))
+        return self._notes
+
+    def write(self, output_file):
+        for note in self.notes:
+            fn = &#34;.&#34;.join(output_file.split(&#34;.&#34;)[:-1])
+            ext = &#34;txt&#34; if &#34;.&#34; not in output_file else output_file.split(&#34;.&#34;)[-1]
+            note_output_file = f&#34;{fn}-{note.note}.{ext}&#34;
+            with open(note_output_file, &#34;w&#34;) as f:
+                f.write(str(note))
+
+    def play(self):
+        # generate a command for each note in the chord
+        commands = []
+        for note in self.notes:
+            cmd_kwargs = prepare_options_for_say(
+                input_text=note.to_say_text(),
+                **self.get_kwargs(note=note.note, type=&#34;note&#34;),
+            )
+            audio_output_file = cmd_kwargs.get(&#34;audio_output_file&#34;, None)
+            if audio_output_file:
+                fn = &#34;.&#34;.join(audio_output_file.split(&#34;.&#34;)[:-1])
+                ext = (
+                    &#34;aiff&#34;
+                    if &#34;.&#34; not in audio_output_file
+                    else audio_output_file.split(&#34;.&#34;)[-1]
+                )
+                cmd_kwargs[&#34;audio_output_file&#34;] = f&#34;{fn}-{note.name}.{ext}&#34;
+            commands.append(cmd_kwargs)
+        say.spawn(commands)
+
+
+class Arp(object):
+    _notes = []
+
+    def __init__(
+        self,
+        text: Optional[str] = None,  # text to &#39;sing&#39;
+        notes: List[int] = [],  # arbitrary list of notes to arpeggiate
+        root: str = &#34;A3&#34;,  # root note of chord
+        chord: str = &#34;min6_9&#34;,  # chord name,
+        inversions: List[int] = [],  # inversions list
+        stack: int = 0,  # stack a chord up or down
+        styles: List[str] = [&#34;down&#34;],
+        octaves: List[int] = [0],  # a list of octaves to add to the notes (eg: [-1, 2])
+        velocities: List[int] = [100],
+        # a list of velocities to apply across notes,
+        # velocities are retrieved using a modulo so
+        # this can be any duration and will be applied
+        # in order
+        show_volume_per_note: int = 3,
+        beat_bpm: float = 131.0,  # bpm to use when determining beat length
+        beat_count: Union[float, int, str] = &#34;1/16&#34;,  # count of one beat of the arp
+        beat_time_sig: str = &#34;4/4&#34;,  # time signature of arp
+        beat_duration: Optional[float] = None,  # the time of the note in ms
+        note_bpm: float = 131.0,  # bpm to use when determining note duration
+        note_count: Union[
+            float, int, str
+        ] = &#34;3/64&#34;,  # count of note legth (should be less than or equat to beat count)
+        note_time_sig: str = &#34;4/4&#34;,  # time signature of arp
+        note_duration: Optional[float] = None,  # arbitrary duration of note in ms
+        randomize_start: Optional[List[int]] = None,
+        start_bpm: float = 131.0,  # bpm to use when determining the start of the arp and adds silence at the beginning
+        start_count: Union[float, int, str] = 0,  # the start beat count
+        start_time_sig: str = &#34;4/4&#34;,  # time signature to use when determining start
+        start_duration: Optional[
+            float
+        ] = None,  # the amount of silence to add at the beginning in ms
+        duration_bpm: float = 131.0,  # bpm to use when determining note duration
+        duration_count: Union[float, int, str] = &#34;16&#34;,  # the duration beat count
+        duration_time_sig: str = &#34;4/4&#34;,  # time signature to use when determining duration
+        duration: Optional[float] = None,  # the total duration of the pattern in ms
+        loops: Optional[int] = None,
+        **note_options,
+    ):
+        self.styles = styles
+
+        if randomize_start:
+            start_duration = random.choice(
+                range(randomize_start[0], randomize_start[1] + 1)
+            )
+
+        self.sequence = midi_arp(
+            notes=notes,
+            root=root,
+            chord=chord,
+            inversions=inversions,
+            stack=stack,
+            octaves=octaves,
+            styles=styles,
+            velocities=velocities,
+            beat_bpm=beat_bpm,
+            beat_count=beat_count,
+            beat_time_sig=beat_time_sig,
+            beat_duration=beat_duration,
+            note_bpm=note_bpm,
+            note_count=note_count,
+            note_time_sig=note_time_sig,
+            note_duration=note_duration,
+            start_bpm=start_bpm,
+            start_count=start_count,
+            start_time_sig=start_time_sig,
+            start_duration=start_duration,
+            duration_bpm=duration_bpm,
+            duration_count=duration_count,
+            duration_time_sig=duration_time_sig,
+            duration=duration,
+            loops=loops,
+        )
+        self.show_volume_per_note = show_volume_per_note
+        self.note_options = note_options
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+    def get_kwargs(self, index, **kwargs):
+        &#34;&#34;&#34;
+        get kwargs + update with new ones
+        used for mapping similar kwards over different notes
+        &#34;&#34;&#34;
+        d = dict(self.note_options.items())
+        d.update(kwargs)
+        d[&#34;show_volume&#34;] = index % self.show_volume_per_note == 0
+        return d
+
+    @property
+    def notes(self):
+        if not len(self._notes):
+            start_at_phoneme = 0
+            for i, note in enumerate(self.sequence):
+                note_kwargs = self.get_kwargs(i, **note)
+                if self.lyrics:
+                    # handle text / phoneme:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs[&#39;phoneme&#39;] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
+        return self._notes
+
+    def to_text(self):
+        return &#34;\n&#34;.join([n.to_text() for n in self.notes])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __repr__(self):
+        return f&#34;&lt;Arp {&#39;,&#39;.join(self.styles)}&#34;
+
+
+class MidiTrack(object):
+    def __init__(
+        self,
+        midi_file: str,
+        loops: int = 1,
+        # start position
+        start: Optional[int] = None,
+        start_bpm: Optional[Union[float, int]] = 120,
+        start_count: Union[str, float, int] = 0,
+        start_time_sig: str = &#34;4/4&#34;,
+        text: Optional[str] = None,
+        **kwargs,
+    ):
+        &#34;&#34;&#34;
+        TODO: multichannel midi
+        &#34;&#34;&#34;
+        self.midi_file = midi_file
+        self.loops = loops
+
+        self.start = start
+        if not self.start:
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
+        self.start_segment_count = int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
+        self.kwargs = kwargs
+        self._notes = []
+        self._start_segments = []
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+    @property
+    def notes(self):
+        if len(self._notes):
+            return self._notes
+        start_at_phoneme = 0
+        last_note_length = 0
+        for _ in range(0, self.loops):
+            for note in midi.process(self.midi_file):
+                note_kwargs = {**self.kwargs, **note}
+                # handle text / phoneme:
+                if self.lyrics:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs[&#39;phoneme&#39;] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
+        return self._notes
+
+    def _get_start_text(self):
+        if not self.start:
+            return &#34;&#34;
+
+        # create multiple silent segments which add up to the start position
+        if not len(self._start_segments):
+            for _, total_time in enumerate(
+                list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[1:]
+            ):
+                self._start_segments.append(
+                    Segment(
+                        type=&#34;silence&#34;,
+                        velocity=0,
+                        duration=SAY_SEGMENT_SILENCE_DURATION,
+                    )
+                )
+
+            if (
+                total_time &lt; self.start
+                and len(self._start_segments) &lt; self.start_segment_count
+            ):
+                # add final silent step
+                self._start_segments.append(
+                    Segment(
+                        type=&#34;silence&#34;, velocity=0, duration=self.start - total_time
+                    )
+                )
+        return &#34;\n&#34;.join(self._start_segments)
+
+    def to_text(self):
+        return self._get_start_text() + &#34;\n&#34; + &#34;\n&#34;.join([n.to_text() for n in self.notes])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __repr__(self):
+        return f&#34;&lt;MidiTrack {self.midi_file}&gt;&#34;</code></pre>
+</details>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="saysynth.core.Arp"><code class="flex name class">
+<span>class <span class="ident">Arp</span></span>
+<span>(</span><span>text: Optional[str] = None, notes: List[int] = [], root: str = 'A3', chord: str = 'min6_9', inversions: List[int] = [], stack: int = 0, styles: List[str] = ['down'], octaves: List[int] = [0], velocities: List[int] = [100], show_volume_per_note: int = 3, beat_bpm: float = 131.0, beat_count: Union[float, int, str] = '1/16', beat_time_sig: str = '4/4', beat_duration: Optional[float] = None, note_bpm: float = 131.0, note_count: Union[float, int, str] = '3/64', note_time_sig: str = '4/4', note_duration: Optional[float] = None, randomize_start: Optional[List[int]] = None, start_bpm: float = 131.0, start_count: Union[float, int, str] = 0, start_time_sig: str = '4/4', start_duration: Optional[float] = None, duration_bpm: float = 131.0, duration_count: Union[float, int, str] = '16', duration_time_sig: str = '4/4', duration: Optional[float] = None, loops: Optional[int] = None, **note_options)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Arp(object):
+    _notes = []
+
+    def __init__(
+        self,
+        text: Optional[str] = None,  # text to &#39;sing&#39;
+        notes: List[int] = [],  # arbitrary list of notes to arpeggiate
+        root: str = &#34;A3&#34;,  # root note of chord
+        chord: str = &#34;min6_9&#34;,  # chord name,
+        inversions: List[int] = [],  # inversions list
+        stack: int = 0,  # stack a chord up or down
+        styles: List[str] = [&#34;down&#34;],
+        octaves: List[int] = [0],  # a list of octaves to add to the notes (eg: [-1, 2])
+        velocities: List[int] = [100],
+        # a list of velocities to apply across notes,
+        # velocities are retrieved using a modulo so
+        # this can be any duration and will be applied
+        # in order
+        show_volume_per_note: int = 3,
+        beat_bpm: float = 131.0,  # bpm to use when determining beat length
+        beat_count: Union[float, int, str] = &#34;1/16&#34;,  # count of one beat of the arp
+        beat_time_sig: str = &#34;4/4&#34;,  # time signature of arp
+        beat_duration: Optional[float] = None,  # the time of the note in ms
+        note_bpm: float = 131.0,  # bpm to use when determining note duration
+        note_count: Union[
+            float, int, str
+        ] = &#34;3/64&#34;,  # count of note legth (should be less than or equat to beat count)
+        note_time_sig: str = &#34;4/4&#34;,  # time signature of arp
+        note_duration: Optional[float] = None,  # arbitrary duration of note in ms
+        randomize_start: Optional[List[int]] = None,
+        start_bpm: float = 131.0,  # bpm to use when determining the start of the arp and adds silence at the beginning
+        start_count: Union[float, int, str] = 0,  # the start beat count
+        start_time_sig: str = &#34;4/4&#34;,  # time signature to use when determining start
+        start_duration: Optional[
+            float
+        ] = None,  # the amount of silence to add at the beginning in ms
+        duration_bpm: float = 131.0,  # bpm to use when determining note duration
+        duration_count: Union[float, int, str] = &#34;16&#34;,  # the duration beat count
+        duration_time_sig: str = &#34;4/4&#34;,  # time signature to use when determining duration
+        duration: Optional[float] = None,  # the total duration of the pattern in ms
+        loops: Optional[int] = None,
+        **note_options,
+    ):
+        self.styles = styles
+
+        if randomize_start:
+            start_duration = random.choice(
+                range(randomize_start[0], randomize_start[1] + 1)
+            )
+
+        self.sequence = midi_arp(
+            notes=notes,
+            root=root,
+            chord=chord,
+            inversions=inversions,
+            stack=stack,
+            octaves=octaves,
+            styles=styles,
+            velocities=velocities,
+            beat_bpm=beat_bpm,
+            beat_count=beat_count,
+            beat_time_sig=beat_time_sig,
+            beat_duration=beat_duration,
+            note_bpm=note_bpm,
+            note_count=note_count,
+            note_time_sig=note_time_sig,
+            note_duration=note_duration,
+            start_bpm=start_bpm,
+            start_count=start_count,
+            start_time_sig=start_time_sig,
+            start_duration=start_duration,
+            duration_bpm=duration_bpm,
+            duration_count=duration_count,
+            duration_time_sig=duration_time_sig,
+            duration=duration,
+            loops=loops,
+        )
+        self.show_volume_per_note = show_volume_per_note
+        self.note_options = note_options
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+    def get_kwargs(self, index, **kwargs):
+        &#34;&#34;&#34;
+        get kwargs + update with new ones
+        used for mapping similar kwards over different notes
+        &#34;&#34;&#34;
+        d = dict(self.note_options.items())
+        d.update(kwargs)
+        d[&#34;show_volume&#34;] = index % self.show_volume_per_note == 0
+        return d
+
+    @property
+    def notes(self):
+        if not len(self._notes):
+            start_at_phoneme = 0
+            for i, note in enumerate(self.sequence):
+                note_kwargs = self.get_kwargs(i, **note)
+                if self.lyrics:
+                    # handle text / phoneme:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs[&#39;phoneme&#39;] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
+        return self._notes
+
+    def to_text(self):
+        return &#34;\n&#34;.join([n.to_text() for n in self.notes])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __repr__(self):
+        return f&#34;&lt;Arp {&#39;,&#39;.join(self.styles)}&#34;</code></pre>
+</details>
+<h3>Instance variables</h3>
+<dl>
+<dt id="saysynth.core.Arp.notes"><code class="name">var <span class="ident">notes</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def notes(self):
+    if not len(self._notes):
+        start_at_phoneme = 0
+        for i, note in enumerate(self.sequence):
+            note_kwargs = self.get_kwargs(i, **note)
+            if self.lyrics:
+                # handle text / phoneme:
+                phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                if len(phonemes) == 0:
+                    start_at_phoneme = 0
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                note_kwargs[&#39;phoneme&#39;] = phonemes
+            note = Note(**note_kwargs)
+            last_note_length = note.n_segments
+            start_at_phoneme += last_note_length
+            self._notes.append(note)
+    return self._notes</code></pre>
+</details>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.Arp.get_kwargs"><code class="name flex">
+<span>def <span class="ident">get_kwargs</span></span>(<span>self, index, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>get kwargs + update with new ones
+used for mapping similar kwards over different notes</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_kwargs(self, index, **kwargs):
+    &#34;&#34;&#34;
+    get kwargs + update with new ones
+    used for mapping similar kwards over different notes
+    &#34;&#34;&#34;
+    d = dict(self.note_options.items())
+    d.update(kwargs)
+    d[&#34;show_volume&#34;] = index % self.show_volume_per_note == 0
+    return d</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Arp.to_say_text"><code class="name flex">
+<span>def <span class="ident">to_say_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_say_text(self):
+    return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Arp.to_text"><code class="name flex">
+<span>def <span class="ident">to_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_text(self):
+    return &#34;\n&#34;.join([n.to_text() for n in self.notes])</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.Chord"><code class="flex name class">
+<span>class <span class="ident">Chord</span></span>
+<span>(</span><span>**kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Chord(object):
+    _notes = []
+
+    def __init__(self, **kwargs):
+        og_note = kwargs.pop(&#34;note&#34;, &#34;A1&#34;)
+        self.root = kwargs.pop(&#34;root&#34;, og_note)  # root == note
+        self.root_midi = note_to_midi(self.root)
+        self.note_options = kwargs
+        # check for arbitrary notes
+        notes = kwargs.pop(&#34;chord_notes&#34;, [])
+        if len(notes):
+            self.midi_notes = [self.root_midi + n for n in notes]
+
+        # otherwise use chord
+        else:
+            self.midi_notes = midi_chord(root=self.root, **self.note_options)
+
+    def get_kwargs(self, **kwargs):
+        &#34;&#34;&#34;
+        get kwargs + update with new ones
+        used for mapping similar kwards over different notes
+        &#34;&#34;&#34;
+        d = dict(self.note_options.items())
+        d.update(kwargs)
+        return d
+
+    @property
+    def notes(self):
+        if not len(self._notes):
+            for n in self.midi_notes:
+                self._notes.append(Note(**self.get_kwargs(note=n)))
+        return self._notes
+
+    def write(self, output_file):
+        for note in self.notes:
+            fn = &#34;.&#34;.join(output_file.split(&#34;.&#34;)[:-1])
+            ext = &#34;txt&#34; if &#34;.&#34; not in output_file else output_file.split(&#34;.&#34;)[-1]
+            note_output_file = f&#34;{fn}-{note.note}.{ext}&#34;
+            with open(note_output_file, &#34;w&#34;) as f:
+                f.write(str(note))
+
+    def play(self):
+        # generate a command for each note in the chord
+        commands = []
+        for note in self.notes:
+            cmd_kwargs = prepare_options_for_say(
+                input_text=note.to_say_text(),
+                **self.get_kwargs(note=note.note, type=&#34;note&#34;),
+            )
+            audio_output_file = cmd_kwargs.get(&#34;audio_output_file&#34;, None)
+            if audio_output_file:
+                fn = &#34;.&#34;.join(audio_output_file.split(&#34;.&#34;)[:-1])
+                ext = (
+                    &#34;aiff&#34;
+                    if &#34;.&#34; not in audio_output_file
+                    else audio_output_file.split(&#34;.&#34;)[-1]
+                )
+                cmd_kwargs[&#34;audio_output_file&#34;] = f&#34;{fn}-{note.name}.{ext}&#34;
+            commands.append(cmd_kwargs)
+        say.spawn(commands)</code></pre>
+</details>
+<h3>Instance variables</h3>
+<dl>
+<dt id="saysynth.core.Chord.notes"><code class="name">var <span class="ident">notes</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def notes(self):
+    if not len(self._notes):
+        for n in self.midi_notes:
+            self._notes.append(Note(**self.get_kwargs(note=n)))
+    return self._notes</code></pre>
+</details>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.Chord.get_kwargs"><code class="name flex">
+<span>def <span class="ident">get_kwargs</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>get kwargs + update with new ones
+used for mapping similar kwards over different notes</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_kwargs(self, **kwargs):
+    &#34;&#34;&#34;
+    get kwargs + update with new ones
+    used for mapping similar kwards over different notes
+    &#34;&#34;&#34;
+    d = dict(self.note_options.items())
+    d.update(kwargs)
+    return d</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Chord.play"><code class="name flex">
+<span>def <span class="ident">play</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def play(self):
+    # generate a command for each note in the chord
+    commands = []
+    for note in self.notes:
+        cmd_kwargs = prepare_options_for_say(
+            input_text=note.to_say_text(),
+            **self.get_kwargs(note=note.note, type=&#34;note&#34;),
+        )
+        audio_output_file = cmd_kwargs.get(&#34;audio_output_file&#34;, None)
+        if audio_output_file:
+            fn = &#34;.&#34;.join(audio_output_file.split(&#34;.&#34;)[:-1])
+            ext = (
+                &#34;aiff&#34;
+                if &#34;.&#34; not in audio_output_file
+                else audio_output_file.split(&#34;.&#34;)[-1]
+            )
+            cmd_kwargs[&#34;audio_output_file&#34;] = f&#34;{fn}-{note.name}.{ext}&#34;
+        commands.append(cmd_kwargs)
+    say.spawn(commands)</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Chord.write"><code class="name flex">
+<span>def <span class="ident">write</span></span>(<span>self, output_file)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def write(self, output_file):
+    for note in self.notes:
+        fn = &#34;.&#34;.join(output_file.split(&#34;.&#34;)[:-1])
+        ext = &#34;txt&#34; if &#34;.&#34; not in output_file else output_file.split(&#34;.&#34;)[-1]
+        note_output_file = f&#34;{fn}-{note.note}.{ext}&#34;
+        with open(note_output_file, &#34;w&#34;) as f:
+            f.write(str(note))</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.Lyrics"><code class="flex name class">
+<span>class <span class="ident">Lyrics</span></span>
+<span>(</span><span>text)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Lyrics(object):
+    # A lyric object is initialized from a text and containes info about the words in a song
+    def __init__(self, text):
+        self.text = text
+        self.words = [Word(*word) for word in nlp.process_text_for_say(text)]
+
+        self.n_words = len(self.words)
+        self.n_syllables = sum([word.syllables for word in self.words])
+        self.phonemes = [p for word in self.words for p in word.phonemes]
+        self.n_phonemes = len(self.phonemes)
+
+    def get_phoneme_for_index(self, index):
+        seg_index = index % self.n_phonemes
+        phon = self.phonemes[seg_index]
+        return phon
+
+    def get_phonemes(self, start_at:int=0, end_at:int=-1):
+        return self.phonemes[start_at:end_at]</code></pre>
+</details>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.Lyrics.get_phoneme_for_index"><code class="name flex">
+<span>def <span class="ident">get_phoneme_for_index</span></span>(<span>self, index)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_phoneme_for_index(self, index):
+    seg_index = index % self.n_phonemes
+    phon = self.phonemes[seg_index]
+    return phon</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Lyrics.get_phonemes"><code class="name flex">
+<span>def <span class="ident">get_phonemes</span></span>(<span>self, start_at: int = 0, end_at: int = -1)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_phonemes(self, start_at:int=0, end_at:int=-1):
+    return self.phonemes[start_at:end_at]</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.MidiTrack"><code class="flex name class">
+<span>class <span class="ident">MidiTrack</span></span>
+<span>(</span><span>midi_file: str, loops: int = 1, start: Optional[int] = None, start_bpm: Union[float, int, ForwardRef(None)] = 120, start_count: Union[float, int, str] = 0, start_time_sig: str = '4/4', text: Optional[str] = None, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>TODO: multichannel midi</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class MidiTrack(object):
+    def __init__(
+        self,
+        midi_file: str,
+        loops: int = 1,
+        # start position
+        start: Optional[int] = None,
+        start_bpm: Optional[Union[float, int]] = 120,
+        start_count: Union[str, float, int] = 0,
+        start_time_sig: str = &#34;4/4&#34;,
+        text: Optional[str] = None,
+        **kwargs,
+    ):
+        &#34;&#34;&#34;
+        TODO: multichannel midi
+        &#34;&#34;&#34;
+        self.midi_file = midi_file
+        self.loops = loops
+
+        self.start = start
+        if not self.start:
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
+        self.start_segment_count = int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
+        self.kwargs = kwargs
+        self._notes = []
+        self._start_segments = []
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+    @property
+    def notes(self):
+        if len(self._notes):
+            return self._notes
+        start_at_phoneme = 0
+        last_note_length = 0
+        for _ in range(0, self.loops):
+            for note in midi.process(self.midi_file):
+                note_kwargs = {**self.kwargs, **note}
+                # handle text / phoneme:
+                if self.lyrics:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs[&#39;phoneme&#39;] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
+        return self._notes
+
+    def _get_start_text(self):
+        if not self.start:
+            return &#34;&#34;
+
+        # create multiple silent segments which add up to the start position
+        if not len(self._start_segments):
+            for _, total_time in enumerate(
+                list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[1:]
+            ):
+                self._start_segments.append(
+                    Segment(
+                        type=&#34;silence&#34;,
+                        velocity=0,
+                        duration=SAY_SEGMENT_SILENCE_DURATION,
+                    )
+                )
+
+            if (
+                total_time &lt; self.start
+                and len(self._start_segments) &lt; self.start_segment_count
+            ):
+                # add final silent step
+                self._start_segments.append(
+                    Segment(
+                        type=&#34;silence&#34;, velocity=0, duration=self.start - total_time
+                    )
+                )
+        return &#34;\n&#34;.join(self._start_segments)
+
+    def to_text(self):
+        return self._get_start_text() + &#34;\n&#34; + &#34;\n&#34;.join([n.to_text() for n in self.notes])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __repr__(self):
+        return f&#34;&lt;MidiTrack {self.midi_file}&gt;&#34;</code></pre>
+</details>
+<h3>Instance variables</h3>
+<dl>
+<dt id="saysynth.core.MidiTrack.notes"><code class="name">var <span class="ident">notes</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def notes(self):
+    if len(self._notes):
+        return self._notes
+    start_at_phoneme = 0
+    last_note_length = 0
+    for _ in range(0, self.loops):
+        for note in midi.process(self.midi_file):
+            note_kwargs = {**self.kwargs, **note}
+            # handle text / phoneme:
+            if self.lyrics:
+                phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                if len(phonemes) == 0:
+                    start_at_phoneme = 0
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                note_kwargs[&#39;phoneme&#39;] = phonemes
+            note = Note(**note_kwargs)
+            last_note_length = note.n_segments
+            start_at_phoneme += last_note_length
+            self._notes.append(note)
+    return self._notes</code></pre>
+</details>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.MidiTrack.to_say_text"><code class="name flex">
+<span>def <span class="ident">to_say_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_say_text(self):
+    return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.MidiTrack.to_text"><code class="name flex">
+<span>def <span class="ident">to_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_text(self):
+    return self._get_start_text() + &#34;\n&#34; + &#34;\n&#34;.join([n.to_text() for n in self.notes])</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.Note"><code class="flex name class">
+<span>class <span class="ident">Note</span></span>
+<span>(</span><span>note: Union[int, str] = 'A3', phoneme: List[str] = ['m'], text: Optional[str] = None, start: Optional[int] = 0, start_bpm: Union[float, int, ForwardRef(None)] = 120, start_count: Union[float, int, str] = 0, start_time_sig: str = '4/4', velocity: int = 127, show_volume_per_segment: int = 3, show_volume: bool = True, attack: Union[float, int] = 0, decay: Union[float, int] = 0, sustain: Union[float, int] = 1, release: Union[float, int] = 0, duration: Union[float, int, ForwardRef(None)] = None, duration_bpm: Union[float, int, ForwardRef(None)] = 120, duration_count: Union[float, int, str] = 1, duration_time_sig: str = '4/4', segment_duration: Optional[int] = None, segment_bpm: Optional[float] = 120, segment_count: Union[str, float, int, ForwardRef(None)] = 0.125, segment_time_sig: Optional[str] = '4/4', randomize_phoneme: Optional[str] = None, randomize_velocity: Optional[Tuple[int, int]] = None, randomize_octave: Optional[List[int]] = [], randomize_segments: Optional[List[str]] = [], randomize_start: Optional[Tuple[int, int]] = None, **segment_options)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Generate say text for a collection of phonemes with adsr + pitch modulation</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Note(object):
+    def __init__(
+        self,
+        note: Union[int, str] = &#34;A3&#34;,
+        phoneme: List[str] = [&#34;m&#34;],
+        text: Optional[str] = None,
+        # start position
+        start: Optional[int] = 0,
+        start_bpm: Optional[Union[float, int]] = 120,
+        start_count: Union[str, float, int] = 0,
+        start_time_sig: str = &#34;4/4&#34;,
+        # envelope
+        velocity: int = 127,
+        show_volume_per_segment: int = 3,
+        show_volume: bool = True,
+        attack: Union[float, int] = 0,
+        decay: Union[float, int] = 0,
+        sustain: Union[float, int] = 1,
+        release: Union[float, int] = 0,
+        # length
+        duration: Optional[Union[float, int]] = None,
+        duration_bpm: Optional[Union[float, int]] = 120,
+        duration_count: Union[str, float, int] = 1,
+        duration_time_sig: str = &#34;4/4&#34;,
+        # segmentation
+        segment_duration: Optional[int] = None,
+        segment_bpm: Optional[float] = 120,
+        segment_count: Optional[Union[str, float, int]] = 1.0 / 8.0,
+        segment_time_sig: Optional[str] = &#34;4/4&#34;,
+        # randomization
+        randomize_phoneme: Optional[str] = None,
+        randomize_velocity: Optional[Tuple[int, int]] = None,
+        randomize_octave: Optional[List[int]] = [],
+        randomize_segments: Optional[List[str]] = [],
+        randomize_start: Optional[Tuple[int, int]] = None,
+        **segment_options,
+    ):
+        &#34;&#34;&#34;
+        Generate say text for a collection of phonemes with adsr + pitch modulation
+        &#34;&#34;&#34;
+
+        self.segment_options = segment_options
+        root = segment_options.pop(&#34;root&#34;, None)
+
+        if root or note:
+            self.note = note_to_midi(root or note)  # root == note
+            self.name = midi_to_note(self.note)
+        else:
+            self.note = 0
+            self.name = &#34;silence&#34;
+
+        # phoneme
+        self.phoneme = phoneme
+        if isinstance(self.phoneme, str):
+            self.phoneme = [ phoneme ]
+
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
+
+        # start position
+        self.start = start
+        if not self.start:
+            self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
+        if randomize_start:
+            self.start = random.choice(
+                range(self.randomize_start[0], self.randomize_start[1] + 1)
+            )
+
+        # duration
+        self.duration = duration
+        if not self.duration:
+            self.duration = bpm_to_time(duration_bpm, duration_count, duration_time_sig)
+
+        # velocity
+        self.velocity = velocity
+        self.show_volume_per_segment = show_volume_per_segment
+        self.show_volume = show_volume
+
+        # segmentation
+        self.segment_duration = segment_duration
+        if not self.segment_duration:
+            self.segment_duration = bpm_to_time(
+                segment_bpm, segment_count, segment_time_sig
+            )
+        self.segment_duration = min(SAY_SEGMENT_MAX_DURATION, self.segment_duration)
+        self.segment_count = int(self.duration / self.segment_duration) + 1
+        self._segments = []
+
+        # adsr
+        self.adsr = ADSR(attack, decay, sustain, release, samples=self.segment_count)
+
+        # randomization
+        self.randomize_phoneme = randomize_phoneme
+        self.randomize_velocity = randomize_velocity
+        self.randomize_octave = randomize_octave
+        self.randomize_segments = randomize_segments
+        self.randomize_start = randomize_start
+
+    def _get_phoneme(self, index):
+        # handle phoneme randomization
+        if self.randomize_phoneme:
+            if self.randomize_phoneme == &#34;all&#34;:
+                return random.choice(SAY_ALL_PHONEMES)
+            elif &#34;:&#34; in self.randomize_phoneme:
+                voice, style = self.randomize_phoneme.split(&#34;:&#34;)
+                voice = voice.title()  # allow for lowercase
+                try:
+                    return random.choice(SAY_PHONEME_VOICE_CLASSES[voice][style])
+                except KeyError:
+                    raise ValueError(
+                        f&#34;Invalid `voice` &#39;{voice}&#39; or `style` &#39;{style}&#39;. &#34;
+                        f&#34;`voice` must be one of: {&#39;, &#39;.join(SAY_TUNED_VOICES)}. &#34;
+                        f&#34;`style` must be one of: {&#39;, &#39;.join(SAY_PHONEME_CLASSES)}&#34;
+                    )
+            else:
+                return random.choice(
+                    [c.strip() for c in self.randomize_phoneme.split(&#34;,&#34;)]
+                )
+
+        if self.lyrics:
+            return self.lyrics.get_phoneme_for_index(index)
+
+        return self.phoneme[index % len(self.phoneme)]
+
+    def _get_note(self):
+        if self.randomize_octave:
+            return (random.choice(self.randomize_octave) * 12) + note_to_midi(self.note)
+        return self.note
+
+    def _get_velocity(self):
+        if self.randomize_velocity:
+            return random.choice(
+                range(self.randomize_velocity[0], self.randomize_velocity[1] + 1)
+            )
+        return self.velocity
+
+    def _get_segment_kwargs(self, **kwargs):
+        opts = copy.copy(self.segment_options)
+        opts.update(kwargs)
+        return opts
+
+    def _get_segment(
+        self,
+        index=0,
+        note=None,
+        velocity=0,
+        duration=None,
+        **kwargs,
+    ):
+        # optionally randomize every segment.
+        if &#34;note&#34; in self.randomize_segments and self.randomize_velocity:
+            note = self._get_note()
+        if &#34;velocity&#34; in self.randomize_segments and self.randomize_velocity:
+            velocity = self._get_velocity()
+
+        return Segment(
+            note=note,
+            velocity=velocity * self.adsr.get_value(index),
+            phoneme=self._get_phoneme(index),
+            duration=duration or self.segment_duration,
+            show_volume=self.show_volume and index % self.show_volume_per_segment == 0,
+            **self._get_segment_kwargs(**kwargs),
+        )
+
+    @property
+    def segments(self):
+
+        # cache segments
+        if len(self._segments) &gt; 0:
+            return self._segments
+
+        # get initial value of note + velocity + phoneme
+        note = self._get_note()
+        velocity = self._get_velocity()
+
+        if self.start and self.start &gt; 0:
+            # create multiple silent phonemes which add up to the desired start position
+            start_breaks = list(
+                frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
+            )
+            for index, total_start_time in enumerate(start_breaks[1:]):
+                segment = self._get_segment(index, type=&#34;silence&#34;, velocity=0)
+                self._segments.append(segment)
+
+            if total_start_time &lt; self.start:
+                # add final step of silence
+                self._segments.append(
+                    self._get_segment(index + 1, type=&#34;silence&#34;, velocity=0)
+                )
+
+        # create multiple phonemes which add up to the phoneme_duration
+        segment_breaks = list(frange(0.0, self.duration, self.segment_duration, 10))
+        total_time = 0
+        index = 0
+        for index, total_time in enumerate(segment_breaks[1:]):
+            segment = self._get_segment(
+                index,
+                note,
+                velocity,
+                type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+            )
+            self._segments.append(segment)
+
+        if total_time &lt; self.duration and len(self._segments) &lt; self.segment_count:
+
+            # add final step
+            self._segments.append(
+                self._get_segment(
+                    index + 1,
+                    note,
+                    velocity,
+                    duration=self.duration - total_time,
+                    type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+                )
+            )
+        return self._segments
+
+    @property
+    def n_segments(self):
+        return len(self.segments)
+
+    def to_text(self):
+        return &#34;\n&#34;.join([s.to_text() for s in self.segments])
+
+    def to_say_text(self):
+        return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()
+
+    def __eq__(self, other):
+        return self.to_text() == other.to_text()</code></pre>
+</details>
+<h3>Instance variables</h3>
+<dl>
+<dt id="saysynth.core.Note.n_segments"><code class="name">var <span class="ident">n_segments</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def n_segments(self):
+    return len(self.segments)</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Note.segments"><code class="name">var <span class="ident">segments</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def segments(self):
+
+    # cache segments
+    if len(self._segments) &gt; 0:
+        return self._segments
+
+    # get initial value of note + velocity + phoneme
+    note = self._get_note()
+    velocity = self._get_velocity()
+
+    if self.start and self.start &gt; 0:
+        # create multiple silent phonemes which add up to the desired start position
+        start_breaks = list(
+            frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
+        )
+        for index, total_start_time in enumerate(start_breaks[1:]):
+            segment = self._get_segment(index, type=&#34;silence&#34;, velocity=0)
+            self._segments.append(segment)
+
+        if total_start_time &lt; self.start:
+            # add final step of silence
+            self._segments.append(
+                self._get_segment(index + 1, type=&#34;silence&#34;, velocity=0)
+            )
+
+    # create multiple phonemes which add up to the phoneme_duration
+    segment_breaks = list(frange(0.0, self.duration, self.segment_duration, 10))
+    total_time = 0
+    index = 0
+    for index, total_time in enumerate(segment_breaks[1:]):
+        segment = self._get_segment(
+            index,
+            note,
+            velocity,
+            type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+        )
+        self._segments.append(segment)
+
+    if total_time &lt; self.duration and len(self._segments) &lt; self.segment_count:
+
+        # add final step
+        self._segments.append(
+            self._get_segment(
+                index + 1,
+                note,
+                velocity,
+                duration=self.duration - total_time,
+                type=self.segment_options.get(&#34;type&#34;, &#34;note&#34;),
+            )
+        )
+    return self._segments</code></pre>
+</details>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.Note.to_say_text"><code class="name flex">
+<span>def <span class="ident">to_say_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_say_text(self):
+    return SAY_TUNE_TAG + &#34;\n&#34; + self.to_text()</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Note.to_text"><code class="name flex">
+<span>def <span class="ident">to_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_text(self):
+    return &#34;\n&#34;.join([s.to_text() for s in self.segments])</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.Segment"><code class="flex name class">
+<span>class <span class="ident">Segment</span></span>
+<span>(</span><span>note: Union[int, str], velocity: int = 127, phoneme: str = 'm', duration: Union[float, int] = 1200, type: str = 'note', emphasis: Tuple[int, int] = [75, 100], volume_range: Tuple[float, float] = [0.0, 1.0], show_volume: bool = True, duration_sig_digits: int = 4, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Segment(object):
+    # a segment represents an individaul part-of-speech (phoneme) in say
+    # a segment can have a duration, a rate, and a sequences of pitches
+    # its final state is a string for input to say
+    # TODO: move randomization out of here and into the note class
+    #
+    def __init__(
+        self,
+        note: Union[int, str],
+        velocity: int = 127,
+        phoneme: str = &#34;m&#34;,
+        duration: Union[float, int] = SAY_SEGMENT_MAX_DURATION,
+        type: str = &#34;note&#34;,
+        emphasis: Tuple[int, int] = SAY_EMPHASIS,
+        volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
+        show_volume: bool = True,
+        duration_sig_digits: int = 4,
+        **kwargs,
+    ):
+        self._phoneme = phoneme
+        self._duration = duration
+        self._emphasis = emphasis
+        self.velocity = velocity
+        self.note = note
+        self.is_silence = type == &#34;silence&#34;
+        self.volume_range = volume_range
+        self.show_volume = show_volume
+        self.duration_sig_digits = duration_sig_digits
+
+    @property
+    def phoneme(self):
+        return self._phoneme
+
+    @property
+    def phoneme_has_emphasis(self):
+        if (
+            self._phoneme.startswith(&#34;0&#34;)
+            or self._phoneme.startswith(&#34;1&#34;)
+            or self._phoneme.startswith(&#34;2&#34;)
+        ):
+            return True
+        return False
+
+    @property
+    def frequency_envelope(self):
+        # lookup frequency
+        freq = midi_to_freq(note_to_midi(self.note))
+        return f&#34;P {freq}:0&#34;
+
+    @property
+    def duration(self):
+        &#34;&#34;&#34;
+        calculate phoneme duration or pass it through
+        &#34;&#34;&#34;
+        return round(
+            min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
+        )
+
+    @property
+    def volume(self) -&gt; str:
+        &#34;&#34;&#34;
+        Translate a midi velocity value (0-127) into a pair of say volume tags, eg: &#34;[[ volm +0.1 ]]&#34;
+        &#34;&#34;&#34;
+        if self.show_volume:
+            volm = rescale(self.velocity, [0, 127], self.volume_range)
+            return f&#34;[[ volm {volm} ]]&#34;
+        return &#34;&#34;
+
+    @property
+    def emphasis(self) -&gt; str:
+        &#34;&#34;&#34;
+        Translate a midi velocity value (0-127) into a phoneme emphasis value (&#34;&#34;, &#34;1&#34;, or &#34;2&#34;)
+        when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+        Don&#39;t perform this action when the phoneme already has an emphasis included.
+        &#34;&#34;&#34;
+        if not self.phoneme_has_emphasis:
+            if not self.velocity:
+                return &#34;&#34;
+            if self.velocity &gt; self._emphasis[1]:
+                return &#34;2&#34;
+            if self.velocity &gt; self._emphasis[0]:
+                return &#34;1&#34;
+        return &#34;&#34;
+
+    def to_text(self):
+        &#34;&#34;&#34; &#34;
+        Format phoneme text.
+        TODO: Handle intra-note modulation?
+        &#34;&#34;&#34;
+        if self.is_silence:
+            return f&#34;{SAY_PHONEME_SILENCE} {{D {self.duration}}}&#34;
+        return f&#34;{self.volume} {self.emphasis}{self.phoneme} {{D {self.duration}; {self.frequency_envelope}}}&#34;
+
+    def __eq__(self, other):
+        return str(self) == str(other)</code></pre>
+</details>
+<h3>Instance variables</h3>
+<dl>
+<dt id="saysynth.core.Segment.duration"><code class="name">var <span class="ident">duration</span></code></dt>
+<dd>
+<div class="desc"><p>calculate phoneme duration or pass it through</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def duration(self):
+    &#34;&#34;&#34;
+    calculate phoneme duration or pass it through
+    &#34;&#34;&#34;
+    return round(
+        min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
+    )</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Segment.emphasis"><code class="name">var <span class="ident">emphasis</span> : str</code></dt>
+<dd>
+<div class="desc"><p>Translate a midi velocity value (0-127) into a phoneme emphasis value ("", "1", or "2")
+when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+Don't perform this action when the phoneme already has an emphasis included.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def emphasis(self) -&gt; str:
+    &#34;&#34;&#34;
+    Translate a midi velocity value (0-127) into a phoneme emphasis value (&#34;&#34;, &#34;1&#34;, or &#34;2&#34;)
+    when provided with a tuple of steps (step_1, step_2) eg: (75, 100)
+    Don&#39;t perform this action when the phoneme already has an emphasis included.
+    &#34;&#34;&#34;
+    if not self.phoneme_has_emphasis:
+        if not self.velocity:
+            return &#34;&#34;
+        if self.velocity &gt; self._emphasis[1]:
+            return &#34;2&#34;
+        if self.velocity &gt; self._emphasis[0]:
+            return &#34;1&#34;
+    return &#34;&#34;</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Segment.frequency_envelope"><code class="name">var <span class="ident">frequency_envelope</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def frequency_envelope(self):
+    # lookup frequency
+    freq = midi_to_freq(note_to_midi(self.note))
+    return f&#34;P {freq}:0&#34;</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Segment.phoneme"><code class="name">var <span class="ident">phoneme</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def phoneme(self):
+    return self._phoneme</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Segment.phoneme_has_emphasis"><code class="name">var <span class="ident">phoneme_has_emphasis</span></code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def phoneme_has_emphasis(self):
+    if (
+        self._phoneme.startswith(&#34;0&#34;)
+        or self._phoneme.startswith(&#34;1&#34;)
+        or self._phoneme.startswith(&#34;2&#34;)
+    ):
+        return True
+    return False</code></pre>
+</details>
+</dd>
+<dt id="saysynth.core.Segment.volume"><code class="name">var <span class="ident">volume</span> : str</code></dt>
+<dd>
+<div class="desc"><p>Translate a midi velocity value (0-127) into a pair of say volume tags, eg: "[[ volm +0.1 ]]"</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def volume(self) -&gt; str:
+    &#34;&#34;&#34;
+    Translate a midi velocity value (0-127) into a pair of say volume tags, eg: &#34;[[ volm +0.1 ]]&#34;
+    &#34;&#34;&#34;
+    if self.show_volume:
+        volm = rescale(self.velocity, [0, 127], self.volume_range)
+        return f&#34;[[ volm {volm} ]]&#34;
+    return &#34;&#34;</code></pre>
+</details>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.core.Segment.to_text"><code class="name flex">
+<span>def <span class="ident">to_text</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>"
+Format phoneme text.
+TODO: Handle intra-note modulation?</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def to_text(self):
+    &#34;&#34;&#34; &#34;
+    Format phoneme text.
+    TODO: Handle intra-note modulation?
+    &#34;&#34;&#34;
+    if self.is_silence:
+        return f&#34;{SAY_PHONEME_SILENCE} {{D {self.duration}}}&#34;
+    return f&#34;{self.volume} {self.emphasis}{self.phoneme} {{D {self.duration}; {self.frequency_envelope}}}&#34;</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+<dt id="saysynth.core.Word"><code class="flex name class">
+<span>class <span class="ident">Word</span></span>
+<span>(</span><span>*args)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Word(object):
+    def __init__(self, *args):
+        self.text = args[2]
+        self.syllables = args[0]
+        self.phonemes = args[1]
+        self.n_phonemes = len(self.phonemes)
+        self.max_phonemes_per_syllable = math.floor(self.n_phonemes / self.syllables)</code></pre>
+</details>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<h1>Index</h1>
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="saysynth" href="index.html">saysynth</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="saysynth.core.Arp" href="#saysynth.core.Arp">Arp</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.Arp.get_kwargs" href="#saysynth.core.Arp.get_kwargs">get_kwargs</a></code></li>
+<li><code><a title="saysynth.core.Arp.notes" href="#saysynth.core.Arp.notes">notes</a></code></li>
+<li><code><a title="saysynth.core.Arp.to_say_text" href="#saysynth.core.Arp.to_say_text">to_say_text</a></code></li>
+<li><code><a title="saysynth.core.Arp.to_text" href="#saysynth.core.Arp.to_text">to_text</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.Chord" href="#saysynth.core.Chord">Chord</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.Chord.get_kwargs" href="#saysynth.core.Chord.get_kwargs">get_kwargs</a></code></li>
+<li><code><a title="saysynth.core.Chord.notes" href="#saysynth.core.Chord.notes">notes</a></code></li>
+<li><code><a title="saysynth.core.Chord.play" href="#saysynth.core.Chord.play">play</a></code></li>
+<li><code><a title="saysynth.core.Chord.write" href="#saysynth.core.Chord.write">write</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.Lyrics" href="#saysynth.core.Lyrics">Lyrics</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.Lyrics.get_phoneme_for_index" href="#saysynth.core.Lyrics.get_phoneme_for_index">get_phoneme_for_index</a></code></li>
+<li><code><a title="saysynth.core.Lyrics.get_phonemes" href="#saysynth.core.Lyrics.get_phonemes">get_phonemes</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.MidiTrack" href="#saysynth.core.MidiTrack">MidiTrack</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.MidiTrack.notes" href="#saysynth.core.MidiTrack.notes">notes</a></code></li>
+<li><code><a title="saysynth.core.MidiTrack.to_say_text" href="#saysynth.core.MidiTrack.to_say_text">to_say_text</a></code></li>
+<li><code><a title="saysynth.core.MidiTrack.to_text" href="#saysynth.core.MidiTrack.to_text">to_text</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.Note" href="#saysynth.core.Note">Note</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.Note.n_segments" href="#saysynth.core.Note.n_segments">n_segments</a></code></li>
+<li><code><a title="saysynth.core.Note.segments" href="#saysynth.core.Note.segments">segments</a></code></li>
+<li><code><a title="saysynth.core.Note.to_say_text" href="#saysynth.core.Note.to_say_text">to_say_text</a></code></li>
+<li><code><a title="saysynth.core.Note.to_text" href="#saysynth.core.Note.to_text">to_text</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.Segment" href="#saysynth.core.Segment">Segment</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.core.Segment.duration" href="#saysynth.core.Segment.duration">duration</a></code></li>
+<li><code><a title="saysynth.core.Segment.emphasis" href="#saysynth.core.Segment.emphasis">emphasis</a></code></li>
+<li><code><a title="saysynth.core.Segment.frequency_envelope" href="#saysynth.core.Segment.frequency_envelope">frequency_envelope</a></code></li>
+<li><code><a title="saysynth.core.Segment.phoneme" href="#saysynth.core.Segment.phoneme">phoneme</a></code></li>
+<li><code><a title="saysynth.core.Segment.phoneme_has_emphasis" href="#saysynth.core.Segment.phoneme_has_emphasis">phoneme_has_emphasis</a></code></li>
+<li><code><a title="saysynth.core.Segment.to_text" href="#saysynth.core.Segment.to_text">to_text</a></code></li>
+<li><code><a title="saysynth.core.Segment.volume" href="#saysynth.core.Segment.volume">volume</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="saysynth.core.Word" href="#saysynth.core.Word">Word</a></code></h4>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.10.0</a>.</p>
+</footer>
+</body>
+</html>

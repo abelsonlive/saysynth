@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+<meta name="generator" content="pdoc 0.10.0" />
+<title>saysynth.cli API documentation</title>
+<meta name="description" content="" />
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/sanitize.min.css" integrity="sha256-PK9q560IAAa6WVRRh76LtCaI8pjTJ2z11v0miyNNjrs=" crossorigin>
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/11.0.1/typography.min.css" integrity="sha256-7l/o7C8jubJiy74VsKTidCy1yBkRtiUGbVkYBylBqUg=" crossorigin>
+<link rel="stylesheet preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/styles/github.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:30px;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:1em 0 .50em 0}h3{font-size:1.4em;margin:25px 0 10px 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .3s ease-in-out}a:hover{color:#e82}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900}pre code{background:#f8f8f8;font-size:.8em;line-height:1.4em}code{background:#f2f2f1;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{background:#f8f8f8;border:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0;padding:1ex}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-weight:bold;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em .5em;margin-bottom:1em}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.item .name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul{padding-left:1.5em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.1/highlight.min.js" integrity="sha256-Uv3H6lx7dJmRfRvH8TH6kJD1TSK1aFcwgx+mdg3epi8=" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => hljs.initHighlighting())</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>saysynth.cli</code></h1>
+</header>
+<section id="section-intro">
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">import click
+import os
+
+COMMAND_METHOD = &#34;cli&#34;
+COMMANDS_FOLDER = os.path.join(os.path.dirname(__file__), &#34;commands&#34;)
+COMMAND_NAMES = [
+    filename[:-3]
+    for filename in os.listdir(COMMANDS_FOLDER)
+    if filename.endswith(&#34;.py&#34;) and not filename.startswith(&#34;__&#34;)
+]
+
+
+class SaySynthCLI(click.MultiCommand):
+    commands = COMMAND_NAMES
+
+    def list_commands(self, ctx):
+        return self.commands
+
+    def get_command(self, ctx, name):
+        if name not in self.commands:
+            raise ValueError(f&#34;Invalid command name: {name}&#34;)
+        ns = {}
+        fn = os.path.join(COMMANDS_FOLDER, name + &#34;.py&#34;)
+        with open(fn) as f:
+            code = compile(f.read(), fn, &#34;exec&#34;)
+            eval(code, ns, ns)
+        return ns[COMMAND_METHOD]
+
+
+main = SaySynthCLI(help=&#34;Turn the `say` command into a synthesizer&#34;)
+
+if __name__ == &#34;__main__&#34;:
+    main()</code></pre>
+</details>
+</section>
+<section>
+<h2 class="section-title" id="header-submodules">Sub-modules</h2>
+<dl>
+<dt><code class="name"><a title="saysynth.cli.commands" href="commands/index.html">saysynth.cli.commands</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt><code class="name"><a title="saysynth.cli.options" href="options.html">saysynth.cli.options</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="saysynth.cli.SaySynthCLI"><code class="flex name class">
+<span>class <span class="ident">SaySynthCLI</span></span>
+<span>(</span><span>name: Optional[str] = None, invoke_without_command: bool = False, no_args_is_help: Optional[bool] = None, subcommand_metavar: Optional[str] = None, chain: bool = False, result_callback: Optional[Callable[..., Any]] = None, **attrs: Any)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>A multi command is the basic implementation of a command that
+dispatches to subcommands.
+The most common version is the
+:class:<code>Group</code>.</p>
+<p>:param invoke_without_command: this controls how the multi command itself
+is invoked.
+By default it's only invoked
+if a subcommand is provided.
+:param no_args_is_help: this controls what happens if no arguments are
+provided.
+This option is enabled by default if
+<code>invoke_without_command</code> is disabled or disabled
+if it's enabled.
+If enabled this will add
+<code>--help</code> as argument if no arguments are
+passed.
+:param subcommand_metavar: the string that is used in the documentation
+to indicate the subcommand place.
+:param chain: if this is set to <code>True</code> chaining of multiple subcommands
+is enabled.
+This restricts the form of commands in that
+they cannot have optional arguments but it allows
+multiple commands to be chained together.
+:param result_callback: The result callback to attach to this multi
+command. This can be set or changed later with the
+:meth:<code>result_callback</code> decorator.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class SaySynthCLI(click.MultiCommand):
+    commands = COMMAND_NAMES
+
+    def list_commands(self, ctx):
+        return self.commands
+
+    def get_command(self, ctx, name):
+        if name not in self.commands:
+            raise ValueError(f&#34;Invalid command name: {name}&#34;)
+        ns = {}
+        fn = os.path.join(COMMANDS_FOLDER, name + &#34;.py&#34;)
+        with open(fn) as f:
+            code = compile(f.read(), fn, &#34;exec&#34;)
+            eval(code, ns, ns)
+        return ns[COMMAND_METHOD]</code></pre>
+</details>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>click.core.MultiCommand</li>
+<li>click.core.Command</li>
+<li>click.core.BaseCommand</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="saysynth.cli.SaySynthCLI.commands"><code class="name">var <span class="ident">commands</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="saysynth.cli.SaySynthCLI.context_class"><code class="name">var <span class="ident">context_class</span> : Type[click.core.Context]</code></dt>
+<dd>
+<div class="desc"><p>The context is a special internal object that holds state relevant
+for the script execution at every single level.
+It's normally invisible
+to commands unless they opt-in to getting access to it.</p>
+<p>The context is useful as it can pass internal objects around and can
+control special execution features such as reading data from
+environment variables.</p>
+<p>A context can be used as context manager in which case it will call
+:meth:<code>close</code> on teardown.</p>
+<p>:param command: the command class for this context.
+:param parent: the parent context.
+:param info_name: the info name for this invocation.
+Generally this
+is the most descriptive name for the script or
+command.
+For the toplevel script it is usually
+the name of the script, for commands below it it's
+the name of the script.
+:param obj: an arbitrary object of user data.
+:param auto_envvar_prefix: the prefix to use for automatic environment
+variables.
+If this is <code>None</code> then reading
+from environment variables is disabled.
+This
+does not affect manually set environment
+variables which are always read.
+:param default_map: a dictionary (like object) with default values
+for parameters.
+:param terminal_width: the width of the terminal.
+The default is
+inherit from parent context.
+If no context
+defines the terminal width then auto
+detection will be applied.
+:param max_content_width: the maximum width for content rendered by
+Click (this currently only affects help
+pages).
+This defaults to 80 characters if
+not overridden.
+In other words: even if the
+terminal is larger than that, Click will not
+format things wider than 80 characters by
+default.
+In addition to that, formatters might
+add some safety mapping on the right.
+:param resilient_parsing: if this flag is enabled then Click will
+parse without any interactivity or callback
+invocation.
+Default values will also be
+ignored.
+This is useful for implementing
+things such as completion support.
+:param allow_extra_args: if this is set to <code>True</code> then extra arguments
+at the end will not raise an error and will be
+kept on the context.
+The default is to inherit
+from the command.
+:param allow_interspersed_args: if this is set to <code>False</code> then options
+and arguments cannot be mixed.
+The
+default is to inherit from the command.
+:param ignore_unknown_options: instructs click to ignore options it does
+not know and keeps them for later
+processing.
+:param help_option_names: optionally a list of strings that define how
+the default help parameter is named.
+The
+default is <code>['--help']</code>.
+:param token_normalize_func: an optional function that is used to
+normalize tokens (options, choices,
+etc.).
+This for instance can be used to
+implement case insensitive behavior.
+:param color: controls if the terminal supports ANSI colors or not.
+The
+default is autodetection.
+This is only needed if ANSI
+codes are used in texts that Click prints which is by
+default not the case.
+This for instance would affect
+help output.
+:param show_default: Show the default value for commands. If this
+value is not set, it defaults to the value from the parent
+context. <code>Command.show_default</code> overrides this default for the
+specific command.</p>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;8.1</p>
+<p>The <code>show_default</code> parameter is overridden by
+<code>Command.show_default</code>, instead of the other way around.</p>
+</div>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;8.0</p>
+<p>The <code>show_default</code> parameter defaults to the value from the
+parent context.</p>
+</div>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;7.1</p>
+<p>Added the <code>show_default</code> parameter.</p>
+</div>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;4.0</p>
+<p>Added the <code>color</code>, <code>ignore_unknown_options</code>, and
+<code>max_content_width</code> parameters.</p>
+</div>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;3.0</p>
+<p>Added the <code>allow_extra_args</code> and <code>allow_interspersed_args</code>
+parameters.</p>
+</div>
+<div class="admonition versionchanged">
+<p class="admonition-title">Changed in version:&ensp;2.0</p>
+<p>Added the <code>resilient_parsing</code>, <code>help_option_names</code>, and
+<code>token_normalize_func</code> parameters.</p>
+</div></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="saysynth.cli.SaySynthCLI.get_command"><code class="name flex">
+<span>def <span class="ident">get_command</span></span>(<span>self, ctx, name)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Given a context and a command name, this returns a
+:class:<code>Command</code> object if it exists or returns <code>None</code>.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_command(self, ctx, name):
+    if name not in self.commands:
+        raise ValueError(f&#34;Invalid command name: {name}&#34;)
+    ns = {}
+    fn = os.path.join(COMMANDS_FOLDER, name + &#34;.py&#34;)
+    with open(fn) as f:
+        code = compile(f.read(), fn, &#34;exec&#34;)
+        eval(code, ns, ns)
+    return ns[COMMAND_METHOD]</code></pre>
+</details>
+</dd>
+<dt id="saysynth.cli.SaySynthCLI.list_commands"><code class="name flex">
+<span>def <span class="ident">list_commands</span></span>(<span>self, ctx)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Returns a list of subcommand names in the order they should
+appear.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def list_commands(self, ctx):
+    return self.commands</code></pre>
+</details>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<h1>Index</h1>
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="saysynth" href="../index.html">saysynth</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-submodules">Sub-modules</a></h3>
+<ul>
+<li><code><a title="saysynth.cli.commands" href="commands/index.html">saysynth.cli.commands</a></code></li>
+<li><code><a title="saysynth.cli.options" href="options.html">saysynth.cli.options</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="saysynth.cli.SaySynthCLI" href="#saysynth.cli.SaySynthCLI">SaySynthCLI</a></code></h4>
+<ul class="">
+<li><code><a title="saysynth.cli.SaySynthCLI.commands" href="#saysynth.cli.SaySynthCLI.commands">commands</a></code></li>
+<li><code><a title="saysynth.cli.SaySynthCLI.context_class" href="#saysynth.cli.SaySynthCLI.context_class">context_class</a></code></li>
+<li><code><a title="saysynth.cli.SaySynthCLI.get_command" href="#saysynth.cli.SaySynthCLI.get_command">get_command</a></code></li>
+<li><code><a title="saysynth.cli.SaySynthCLI.list_commands" href="#saysynth.cli.SaySynthCLI.list_commands">list_commands</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.10.0</a>.</p>
+</footer>
+</body>
+</html>

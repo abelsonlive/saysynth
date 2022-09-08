@@ -8,6 +8,12 @@ test:
 lint:
 	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
 
+doc:
+	rm -rf public/
+	pdoc --html . --force -o public/
+	mv public/saysynth/* public/
+	rm -rf html/saysynth
+
 build:
 	pip install -e .
 
