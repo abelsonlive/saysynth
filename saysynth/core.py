@@ -49,10 +49,13 @@ class Lyrics(object):
         self.phonemes = [p for word in self.words for p in word.phonemes]
         self.n_phonemes = len(self.phonemes)
 
-    def get_phoneme_for_segment(self, index):
+    def get_phoneme_for_index(self, index):
         seg_index = index % self.n_phonemes
         phon = self.phonemes[seg_index]
         return phon
+
+    def get_phonemes(self, start_at:int=0, end_at:int=-1):
+        return self.phonemes[start_at:end_at]
 
 
 class Segment(object):
@@ -156,7 +159,7 @@ class Note(object):
     def __init__(
         self,
         note: Union[int, str] = "A3",
-        phoneme: str = "m",
+        phoneme: List[str] = ["m"],
         text: Optional[str] = None,
         # start position
         start: Optional[int] = 0,
@@ -205,6 +208,8 @@ class Note(object):
 
         # phoneme
         self.phoneme = phoneme
+        if isinstance(self.phoneme, str):
+            self.phoneme = [ phoneme ]
 
         # text / lyrics
         self.lyrics = None
@@ -271,11 +276,10 @@ class Note(object):
                     [c.strip() for c in self.randomize_phoneme.split(",")]
                 )
 
-        # handle lyrics
         if self.lyrics:
-            return self.lyrics.get_phoneme_for_segment(index)
+            return self.lyrics.get_phoneme_for_index(index)
 
-        return self.phoneme
+        return self.phoneme[index % len(self.phoneme)]
 
     def _get_note(self):
         if self.randomize_octave:
@@ -369,6 +373,10 @@ class Note(object):
                 )
             )
         return self._segments
+
+    @property
+    def n_segments(self):
+        return len(self.segments)
 
     def to_text(self):
         return "\n".join([s.to_text() for s in self.segments])
@@ -521,6 +529,9 @@ class Arp(object):
         )
         self.show_volume_per_note = show_volume_per_note
         self.note_options = note_options
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
 
     def get_kwargs(self, index, **kwargs):
         """
@@ -535,9 +546,20 @@ class Arp(object):
     @property
     def notes(self):
         if not len(self._notes):
+            start_at_phoneme = 0
             for i, note in enumerate(self.sequence):
-                kwargs = self.get_kwargs(i, **note)
-                self._notes.append(Note(**kwargs))
+                note_kwargs = self.get_kwargs(i, **note)
+                if self.lyrics:
+                    # handle text / phoneme:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs['phoneme'] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
         return self._notes
 
     def to_text(self):
@@ -560,6 +582,7 @@ class MidiTrack(object):
         start_bpm: Optional[Union[float, int]] = 120,
         start_count: Union[str, float, int] = 0,
         start_time_sig: str = "4/4",
+        text: Optional[str] = None,
         **kwargs,
     ):
         """
@@ -575,15 +598,31 @@ class MidiTrack(object):
         self.kwargs = kwargs
         self._notes = []
         self._start_segments = []
+        # text / lyrics
+        self.lyrics = None
+        if text:
+            self.lyrics = Lyrics(text)
 
     @property
     def notes(self):
         if len(self._notes):
             return self._notes
+        start_at_phoneme = 0
+        last_note_length = 0
         for _ in range(0, self.loops):
             for note in midi.process(self.midi_file):
-                self.kwargs.update(note)
-                self._notes.append(Note(**self.kwargs))
+                note_kwargs = {**self.kwargs, **note}
+                # handle text / phoneme:
+                if self.lyrics:
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    if len(phonemes) == 0:
+                        start_at_phoneme = 0
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    note_kwargs['phoneme'] = phonemes
+                note = Note(**note_kwargs)
+                last_note_length = note.n_segments
+                start_at_phoneme += last_note_length
+                self._notes.append(note)
         return self._notes
 
     def _get_start_text(self):
@@ -616,7 +655,7 @@ class MidiTrack(object):
         return "\n".join(self._start_segments)
 
     def to_text(self):
-        return self._get_start_text() + "\n" + "\n".join(map(str, self.notes))
+        return self._get_start_text() + "\n" + "\n".join([n.to_text() for n in self.notes])
 
     def to_say_text(self):
         return SAY_TUNE_TAG + "\n" + self.to_text()

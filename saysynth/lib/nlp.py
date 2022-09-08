@@ -1,6 +1,5 @@
 from typing import List, Tuple
-
-import nltk
+from functools import lru_cache
 
 from nltk.tokenize import word_tokenize
 from nltk.corpus import cmudict
@@ -15,6 +14,7 @@ G2P = None
 CMU = None
 
 
+@lru_cache(maxsize=1024)
 def word_to_g2p_phonemes(text: str) -> List[str]:
     global G2P
     if not G2P:
@@ -26,6 +26,7 @@ def word_to_say_phonemes(text: str) -> List[str]:
     return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
 
 
+@lru_cache(maxsize=1024)
 def word_to_syllable_count(word: str) -> int:
     global CMU
     if not CMU:
@@ -54,6 +55,7 @@ def word_to_syllable_count(word: str) -> int:
         return count
 
 
+@lru_cache(maxsize=1024)
 def process_text_for_say(text) -> List[Tuple[int, List[str], str]]:
     """
     Get a list of phonemes + syllable counts for each word in a text

@@ -63,7 +63,7 @@ You can see the full list of options via `sy chord --help`.
 
 ### `sy seq`
 
-`sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed.
+`sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed. Each commond
 
 The `yaml` file might look something like this:
 
@@ -98,13 +98,18 @@ You can see the full list of options via `sy seq --help`.
 - [Docs on advanced say usage](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW3)
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
 
-## todo
+## todo for V1
 
 - [ ] (6) Add text-to-speech in arp and midi commands
 - [ ] (2) Refactor Sequence/controller into a class.
-- [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 - [ ] (3) more unit tests
 - [ ] (2) what to log?
+
+out of scope:
+- [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
+
+done!
+
 - [x] (2) Add demo command with release.
 - [x] (2) Improve soundfont to include all note params
 - [x] (6) Shut down certain channels in sequences

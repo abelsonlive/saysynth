@@ -53,6 +53,7 @@ def run(**kwargs):
 @start_opts
 @duration_opts
 @phoneme_opts
+@click.option("-tx", "--text", type=str, default=None, help="Text to 'sing', e.g. to use when selecting phonemes.")
 @segment_opts
 @adsr_opts
 @click.option(

@@ -85,7 +85,7 @@ phoneme_opt = click.option(
     default="m",
     help="The phoneme to use.",
     show_default=True,
-    type=str,  # click.Choice(SAY_ALL_PHONEMES),
+    type= lambda x: [p.strip() for p in x.split(',')]
 )
 randomize_phoneme_opt = click.option(
     "-rp",
