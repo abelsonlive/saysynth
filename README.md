@@ -100,9 +100,12 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo for V1
 
-- [ ] (6) Add text-to-speech in arp and midi commands
+- [ ] (6) Documentation Site
+- [ ] (6) More unit tests
+
+stretch:
+- [ ] (3) Fix off-by-one error in midi/arp
 - [ ] (2) Refactor Sequence/controller into a class.
-- [ ] (3) more unit tests
 - [ ] (2) what to log?
 
 out of scope:
@@ -110,6 +113,7 @@ out of scope:
 
 done!
 
+- [x] (6) Add text-to-speech in arp and midi commands
 - [x] (2) Add demo command with release.
 - [x] (2) Improve soundfont to include all note params
 - [x] (6) Shut down certain channels in sequences
