@@ -1,5 +1,9 @@
+"""
+Utilities for loading and processing Midi files.
+"""
+
 import os
-from typing import Generator, Dict, List, Any
+from typing import Any, Dict, Generator, List
 
 import mido
 from midi_utils import midi_to_note

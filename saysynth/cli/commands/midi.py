@@ -1,26 +1,31 @@
+"""
+Generate a melody from a monophonic midi file.
+"""
+
 import sys
 
 import click
 
 from saysynth import MidiTrack
 from saysynth.cli.options import (
-    phoneme_opts,
-    segment_opts,
-    start_opts,
     adsr_opts,
+    group_options,
+    phoneme_opts,
+    prepare_options_for_say,
+    randomize_velocity_opt,
     say_opts,
+    segment_opts,
+    show_volume_opts,
+    start_opts,
     velocity_emphasis_opt,
     volume_range_opt,
-    show_volume_opts,
-    randomize_velocity_opt,
-    prepare_options_for_say,
-    group_options
 )
 from saysynth.lib import say
 
 # # # ##
 # Midi #
 # # # ##
+
 
 def run(**kwargs):
     """
@@ -36,9 +41,8 @@ def run(**kwargs):
         with open(output_file, "w") as f:
             f.write(text)
 
-
     # if we're not executing say, write text to stdout
-    elif not kwargs.get('exec'):
+    elif not kwargs.get("exec"):
         sys.stdout.write(text)
 
     else:
@@ -58,7 +62,13 @@ def run(**kwargs):
 )
 @start_opts
 @phoneme_opts
-@click.option("-tx", "--text", type=str, default=None, help="Text to 'sing', e.g. to use when selecting phonemes.")
+@click.option(
+    "-tx",
+    "--text",
+    type=str,
+    default=None,
+    help="Text to 'sing', e.g. to use when selecting phonemes.",
+)
 @group_options(velocity_emphasis_opt, volume_range_opt, randomize_velocity_opt)
 @show_volume_opts
 @adsr_opts
@@ -71,4 +81,7 @@ def run(**kwargs):
 )
 @say_opts
 def cli(**kwargs):
+    """
+    Generate a melody from a monophonic midi file.
+    """
     return run(**kwargs)

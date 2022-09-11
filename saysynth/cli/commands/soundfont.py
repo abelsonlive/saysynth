@@ -1,20 +1,27 @@
-
 import os
 
 import click
-from midi_utils import midi_to_note, note_to_midi, midi_scale
-from midi_utils import ROOT_TO_MIDI, SCALES
+from midi_utils import ROOT_TO_MIDI, SCALES, midi_scale, midi_to_note, note_to_midi
 
-from saysynth import utils, Note
-from saysynth.constants import (
-    SAY_TUNE_TAG,
+from saysynth import Note, utils
+from saysynth.cli.options import (
+    adsr_opts,
+    duration_opts,
+    group_options,
+    phoneme_opts,
+    say_opts,
+    segment_opts,
+    show_volume_opts,
+    velocity_opts,
 )
-from saysynth.cli.options import group_options, velocity_opts, phoneme_opts, segment_opts, say_opts, duration_opts, show_volume_opts, adsr_opts
+from saysynth.constants import SAY_TUNE_TAG
 from saysynth.lib import say
+
 
 def run(**kwargs):
     """
-    Given a scale and other parameters, generate a soundfont of each note as an .aiff or .wav file.
+    Given a scale and other parameters, generate a soundfont
+    of each note as an .aiff or .wav file.
     """
     # add note type to simplify function call
     kwargs["type"] = "note"
@@ -35,9 +42,12 @@ def run(**kwargs):
         kwargs["note"] = midi_to_note(midi)
 
         # generate audio output file name
+        filepath = (
+            f"{kwargs['voice'].lower()}-{kwargs['rate']}-{midi:02d}.{kwargs['format']}"
+        )
         audio_output_file = os.path.join(
             kwargs["output_dir"],
-            f"{kwargs['voice'].lower()}-{kwargs['rate']}-{midi:02d}.{kwargs['format']}",
+            filepath,
         )
         # generate input file of text
         input_file_name = utils.make_tempfile()
@@ -48,7 +58,7 @@ def run(**kwargs):
             voice=kwargs["voice"],
             rate=kwargs["rate"],
             audio_output_file=audio_output_file,
-            **kwargs
+            **kwargs,
         )
         say.run(cmd)
         if not os.path.exists(audio_output_file):
@@ -56,9 +66,14 @@ def run(**kwargs):
         # cleanup tempfile
         os.remove(input_file_name)
 
+
 @click.command()
 @click.option(
-    "-ks", "--scale-start-at", type=str, default="C3", help="Note name/number to start at"
+    "-ks",
+    "--scale-start-at",
+    type=str,
+    default="C3",
+    help="Note name/number to start at",
 )
 @click.option(
     "-ke",
@@ -77,7 +92,12 @@ def run(**kwargs):
     help="Scale name to use",
 )
 @click.option(
-    "-k", "--key", type=click.Choice(ROOT_TO_MIDI.keys()), default="C", show_default=True, help="Root note of scale"
+    "-k",
+    "--key",
+    type=click.Choice(ROOT_TO_MIDI.keys()),
+    default="C",
+    show_default=True,
+    help="Root note of scale",
 )
 @click.option(
     "-o",
@@ -103,4 +123,7 @@ def run(**kwargs):
 @segment_opts
 @say_opts
 def cli(**kwargs):
+    """
+    Generate a "soundfont" (one file per note) for use in a DAW / sampler.
+    """
     return run(**kwargs)

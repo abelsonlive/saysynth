@@ -1,9 +1,8 @@
 """
-utilities for registering processes so they can be dynamically stopped.
+Utilities for registering processes so they can be dynamically stopped.
 """
 import os
 import signal
-
 from pathlib import Path
 
 # where to log pids of of sequences

@@ -1,10 +1,14 @@
-from typing import List, Tuple
+"""
+Utilities for extracing phonemes and syllables from english text.
+"""
+
 from functools import lru_cache
+from typing import List, Tuple
 
 import nltk
-from nltk.tokenize import word_tokenize
-from nltk.corpus import cmudict
 from g2p_en import G2p
+from nltk.corpus import cmudict
+from nltk.tokenize import word_tokenize
 
 # ensure NLTK resources are downloaded
 try:
@@ -12,13 +16,12 @@ try:
 except LookupError:
     nltk.download("cmudict")
 try:
-    word_tokenize('test')
+    word_tokenize("test")
 except:
     nltk.download("punkt")
 
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
-
 
 G2P = None
 CMU = None

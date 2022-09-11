@@ -1,18 +1,23 @@
-import os
-import click
+"""
+The `saysynth.cli.options` module inlcudes shared `click.option` instances
+for use throughout all commands.
+"""
 
-from midi_utils.constants import CHORDS
+import os
+
+import click
 from midi_utils.arp import STYLES
+from midi_utils.constants import CHORDS
+
 from saysynth.constants import (
     SAY_COLORS,
     SAY_EMPHASIS,
-    SAY_ALL_PHONEMES,
-    SAY_TUNED_VOICES,
     SAY_PHONEME_CLASSES,
     SAY_SEGMENT_MAX_DURATION,
-    SAY_VOLUME_RANGE,
     SAY_SHOW_VOLUME_PER_NOTE,
     SAY_SHOW_VOLUME_PER_SEGMENT,
+    SAY_TUNED_VOICES,
+    SAY_VOLUME_RANGE,
 )
 
 

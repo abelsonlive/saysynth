@@ -1,5 +1,9 @@
-import os
+"""
+Assorted utilities for use throughout `saysynth`
+"""
+
 import math
+import os
 import tempfile
 from typing import Union
 

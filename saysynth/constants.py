@@ -1,6 +1,6 @@
-# # # # # # # # # #
-# Say Constants
-# # # # # # # # # #
+"""
+Constants for use throughout `saysynth`
+"""
 
 # the path to where the say command exists
 SAY_EXECUTABLE = "/usr/bin/say"

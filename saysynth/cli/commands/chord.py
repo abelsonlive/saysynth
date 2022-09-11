@@ -1,24 +1,27 @@
-import copy
+"""
+Generate a polyphonic chord.
+"""
 
 import click
-
 from midi_utils import note_to_midi
+
 from saysynth import Chord
 from saysynth.cli.options import (
-    say_opts,
-    velocity_opts,
-    show_volume_opts,
-    phoneme_opts,
-    segment_opts,
-    chord_opts,
     adsr_opts,
+    chord_opts,
     duration_opts,
-    start_opts
+    phoneme_opts,
+    say_opts,
+    segment_opts,
+    show_volume_opts,
+    start_opts,
+    velocity_opts,
 )
 
 # # # # #
 # Chord #
 # # # # #
+
 
 def run(**kwargs):
     """
@@ -36,7 +39,13 @@ def run(**kwargs):
 
 @click.command()
 @click.argument("root", type=note_to_midi, default="A2")
-@click.option("-tx", "--text", type=str, default=None, help="Text to 'sing', e.g. to use when selecting phonemes.")
+@click.option(
+    "-tx",
+    "--text",
+    type=str,
+    default=None,
+    help="Text to 'sing', e.g. to use when selecting phonemes.",
+)
 @chord_opts
 @start_opts
 @duration_opts
@@ -53,4 +62,7 @@ def run(**kwargs):
 )
 @say_opts
 def cli(**kwargs):
+    """
+    Generate a polyphonic chord.
+    """
     return run(**kwargs)

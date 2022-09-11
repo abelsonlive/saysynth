@@ -1,5 +1,11 @@
-import click
+"""
+The `saysynth.cli` module contains submodules containing the logic for
+all `saysynth` subcommands, inlcuding any shared `options`.
+"""
+
 import os
+
+import click
 
 COMMAND_METHOD = "cli"
 COMMANDS_FOLDER = os.path.join(os.path.dirname(__file__), "commands")
