@@ -4,12 +4,18 @@ from functools import lru_cache
 import nltk
 from nltk.tokenize import word_tokenize
 from nltk.corpus import cmudict
+from g2p_en import G2p
 
+# ensure NLTK resources are downloaded
 try:
     cmudict.ensure_loaded()
 except:
-    nltk.download('cmudict')
-from g2p_en import G2p
+    nltk.download("cmudict")
+try:
+    nltk.data.find("tokenizers/punkt.zip")
+except:
+    nltk.download("punkt")
+
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
 
