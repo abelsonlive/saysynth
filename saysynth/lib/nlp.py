@@ -1,10 +1,14 @@
 from typing import List, Tuple
 from functools import lru_cache
 
+import nltk
 from nltk.tokenize import word_tokenize
 from nltk.corpus import cmudict
 
-cmudict.ensure_loaded()
+try:
+    cmudict.ensure_loaded()
+except:
+    nltk.download('cmudict')
 from g2p_en import G2p
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
