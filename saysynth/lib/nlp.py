@@ -9,10 +9,10 @@ from g2p_en import G2p
 # ensure NLTK resources are downloaded
 try:
     cmudict.ensure_loaded()
-except:
+except LookupError:
     nltk.download("cmudict")
 try:
-    nltk.data.find("tokenizers/punkt.zip")
+    word_tokenize('test')
 except:
     nltk.download("punkt")
 

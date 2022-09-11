@@ -1,8 +1,9 @@
 from setuptools import setup, find_packages
+from saysynth import VERSION
 
 config = {
     "name": "saysynth",
-    "version": "0.0.98",
+    "version": VERSION,
     "packages": find_packages(),
     "package_data": {
         # If any package contains *.txt or *.rst files, include them:
