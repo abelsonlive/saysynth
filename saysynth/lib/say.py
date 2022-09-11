@@ -1,5 +1,4 @@
 import os
-from pathos.multiprocessing import ProcessPool
 import subprocess
 from typing import Optional, List, Dict, Any
 

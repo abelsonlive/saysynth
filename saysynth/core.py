@@ -54,7 +54,7 @@ class Lyrics(object):
         phon = self.phonemes[seg_index]
         return phon
 
-    def get_phonemes(self, start_at:int=0, end_at:int=-1):
+    def get_phonemes(self, start_at: int = 0, end_at: int = -1):
         return self.phonemes[start_at:end_at]
 
 
@@ -209,7 +209,7 @@ class Note(object):
         # phoneme
         self.phoneme = phoneme
         if isinstance(self.phoneme, str):
-            self.phoneme = [ phoneme ]
+            self.phoneme = [phoneme]
 
         # text / lyrics
         self.lyrics = None
@@ -555,7 +555,7 @@ class Arp(object):
                     if len(phonemes) == 0:
                         start_at_phoneme = 0
                         phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
-                    note_kwargs['phoneme'] = phonemes
+                    note_kwargs["phoneme"] = phonemes
                 note = Note(**note_kwargs)
                 last_note_length = note.n_segments
                 start_at_phoneme += last_note_length
@@ -618,7 +618,7 @@ class MidiTrack(object):
                     if len(phonemes) == 0:
                         start_at_phoneme = 0
                         phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
-                    note_kwargs['phoneme'] = phonemes
+                    note_kwargs["phoneme"] = phonemes
                 note = Note(**note_kwargs)
                 last_note_length = note.n_segments
                 start_at_phoneme += last_note_length
@@ -655,7 +655,9 @@ class MidiTrack(object):
         return "\n".join(self._start_segments)
 
     def to_text(self):
-        return self._get_start_text() + "\n" + "\n".join([n.to_text() for n in self.notes])
+        return (
+            self._get_start_text() + "\n" + "\n".join([n.to_text() for n in self.notes])
+        )
 
     def to_say_text(self):
         return SAY_TUNE_TAG + "\n" + self.to_text()
