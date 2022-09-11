@@ -1,7 +1,17 @@
+image: python:3.9
+
+before_script:
+  - make install
+
+test:
+  stage: test
+  script:
+    - make test
+
 pages:
   stage: deploy
   script:
-    -  echo "deploy!"
+    -  make doc
   artifacts:
     paths:
       - public

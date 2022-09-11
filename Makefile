@@ -9,12 +9,13 @@ lint:
 	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
 
 doc:
-	rm -rf public/
+	rm -rf public/ || true
 	pdoc --html . --force -o public/
 	mv public/saysynth/* public/
 	rm -rf html/saysynth
 
-build:
+install:
+	pip install -r requirements-dev.txt
 	pip install -e .
 
 stop:
