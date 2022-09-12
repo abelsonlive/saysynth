@@ -5,9 +5,7 @@ Assorted utilities for use throughout `saysynth`
 import math
 import os
 import tempfile
-from typing import Union
-
-# midi / note / freq lookup
+from typing import List, Union
 
 
 def frange(start, stop, by, sig_digits=5):
@@ -35,7 +33,7 @@ def make_tempfile(format: str = "txt"):
 
 def bpm_to_time(
     bpm: float = 120.00, count: Union[str, int, float] = 1, timesig: str = "4/4"
-):
+) -> float:
     """
     Take a bpm, note count, and timesig and return a length in seconds
     """
@@ -47,8 +45,15 @@ def bpm_to_time(
     return (60.00 / float(bpm)) * float(time_segs[0]) * float(count) * 1000.0
 
 
-def rescale(x, range_x, range_y, sig_digits=3):
-
+def rescale(
+    x: Union[int, float],
+    range_x: List[Union[int, float]],
+    range_y: List[Union[int, float]],
+    sig_digits: int = 3
+) -> float:
+    """
+    Rescale value `x` to scale `y` give the range of `x` and the range of `y`
+    """
     # Figure out how 'wide' each range is
     x_min = min(range_x)
     y_min = min(range_y)

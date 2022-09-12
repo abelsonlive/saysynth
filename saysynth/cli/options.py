@@ -79,10 +79,11 @@ time_sig_opt = click.option(
     help="The time signature to use when calculating note duration",
 )
 
-duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
 """
 CLI options for controlling note duration.
 """
+duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
+
 
 phoneme_opt = click.option(
     "-p",
@@ -105,13 +106,14 @@ randomize_phoneme_opt = click.option(
     ),
 )
 
+"""
+CLI options for controlling phonemes.
+"""
 phoneme_opts = group_options(
     phoneme_opt,
     randomize_phoneme_opt,
 )
-"""
-CLI options for controlling phonemes.
-"""
+
 
 # Start Options
 
@@ -155,6 +157,9 @@ start_time_sig_opt = click.option(
     help="The time signature to use when calculating start time",
 )
 
+"""
+CLI options for adding silence to the beginning of a musical passage.
+"""
 start_opts = group_options(
     randomize_start_opt,
     start_opt,
@@ -162,9 +167,6 @@ start_opts = group_options(
     start_count_opt,
     start_time_sig_opt,
 )
-"""
-CLI options for adding silence to the beginning of a musical passage.
-"""
 
 
 # Segment Options
@@ -210,6 +212,9 @@ segment_time_sig_opt = click.option(
     help="The time signature to use when calculating phoneme duration",
 )
 
+"""
+CLI options for controlling segment generation.
+"""
 segment_opts = group_options(
     randomize_segments_opt,
     segment_duration_opt,
@@ -217,9 +222,7 @@ segment_opts = group_options(
     segment_count_opt,
     segment_time_sig_opt,
 )
-"""
-CLI options for controlling segment generation.
-"""
+
 
 # Velocity Options
 
@@ -258,15 +261,16 @@ randomize_velocity_opt = click.option(
     help="Randomize a note's velocity by supplying a min and max midi velocity (eg: -rv 40 120)",
 )
 
+"""
+CLI options for controlling velocities
+"""
 velocity_opts = group_options(
     velocity_opt,
     velocity_emphasis_opt,
     volume_range_opt,
     randomize_velocity_opt,
 )
-"""
-CLI options for controlling velocities
-"""
+
 
 show_volume_per_segment_opt = click.option(
     "-vps",
@@ -286,11 +290,11 @@ show_volume_per_note_opt = click.option(
     help="The number of notes per sequence to show volume tags. showing too many can cause random drop-outs",
 )
 
-
-show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
 """
 CLI options for adjusting the granularity of volume envelopes.
 """
+show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
+
 
 attack_opt = click.option(
     "-at",
@@ -324,15 +328,16 @@ release_opt = click.option(
     help="The percentage of the duration it takes to reach the min volume of the note",
 )
 
+"""
+CLI options for ADSR functionality.
+"""
 adsr_opts = group_options(
     attack_opt,
     decay_opt,
     sustain_opt,
     release_opt,
 )
-"""
-CLI options for ADSR functionality.
-"""
+
 
 # Say Options
 exec_opt = click.option(
@@ -440,7 +445,9 @@ output_file_opt = click.option(
     help="A filepath to write the generated text to",
 )
 
-
+"""
+CLI options for `say`
+"""
 say_opts = group_options(
     exec_opt,
     rate_opt,
@@ -457,9 +464,7 @@ say_opts = group_options(
     text_color_opt,
     bg_color_opt,
 )
-"""
-CLI options for `say`
-"""
+
 
 # Chord Options
 
@@ -505,15 +510,16 @@ chord_stack_opt = click.option(
     help="Stack a chord up (eg: '1' or '2') or down (eg: '-1' or '-2').",
 )
 
+"""
+CLI options for handling chords (`sy arp` + `sy chord`)
+"""
 chord_opts = group_options(
     chord_opt,
     chord_notes_opt,
     chord_inversions_opt,
     chord_stack_opt,
 )
-"""
-CLI options for handling chords (`sy arp` + `sy chord`)
-"""
+
 # Arp Options
 
 #
@@ -643,7 +649,9 @@ note_time_sig_opt = click.option(
     help="The time signature to use when calculating note duration",
 )
 
-
+"""
+CLI options specific to `sy arp`.
+"""
 arp_opts = group_options(
     notes_opt,
     octaves_opt,
@@ -659,9 +667,6 @@ arp_opts = group_options(
     note_count_opt,
     note_time_sig_opt,
 )
-"""
-CLI options specific to `sy arp`.
-"""
 
 seq_tracks_opt = click.option(
     "-t",
@@ -701,16 +706,20 @@ seq_command_arg = click.argument(
     type=click.Choice(["play", "start", "stop", "render", "echo"]),
     required=True,
 )
+
+"""
+CLI options specific to `sy seq` and `sy demo`.
+"""
 seq_opts = group_options(
     seq_tracks_opt,
     seq_audio_devices_opt,
     seq_output_dir_opt,
     seq_config_overrides_opt,
 )
-"""
-CLI options specific to `sy seq` and `sy demo`.
-"""
 
+"""
+Text to to use when selecting phonemes; the text to 'sing'
+"""
 text_opt = click.option(
     "-tx",
     "--text",
@@ -718,6 +727,3 @@ text_opt = click.option(
     default=None,
     help="Text to to use when selecting phonemes; the text to 'sing'",
 )
-"""
-Text to to use when selecting phonemes; the text to 'sing'
-"""

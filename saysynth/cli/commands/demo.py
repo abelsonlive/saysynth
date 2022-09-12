@@ -14,11 +14,9 @@ DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
 DEMO_NAMES = [f.split("/")[-1].split(".yml")[0] for f in os.listdir(DEMO_DIR)]
 
 
-def _load_demo(name):
-    return open(os.path.join(DEMO_DIR, f"{name}.yml"), "r")
-
-
 def run(**kwargs):
+    name = kwargs.pop("name")
+    kwargs["base_config"] = open(os.path.join(DEMO_DIR, f"{name}.yml"), "r")
     run_sequence(**kwargs)
 
 
@@ -30,6 +28,4 @@ def cli(**kwargs):
     """
     Play a built-in demo.
     """
-    name = kwargs.pop("name")
-    kwargs["base_config"] = _load_demo(name)
     return run(**kwargs)
