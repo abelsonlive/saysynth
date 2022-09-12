@@ -11,10 +11,9 @@ from ..lib import say
 
 
 class SayObject(object):
-    def klass_name(self):
-        return self.__class__.__name__.title()
 
     def to_text(self):
+        """Render this object as Apple SpeechSynthesis DSL text"""
         raise NotImplementedError
 
     def to_say_text(self):
