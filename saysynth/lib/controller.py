@@ -8,10 +8,11 @@ from typing import List, Optional
 
 import click
 
-# where to log pids of of sequences
-# these will take the form of
-# ~/.saysynth/pid/{seq}.{track}.{pid}
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
+"""
+Where to child pids of parent processes.
+These will take the form of ~/.saysynth/pid/{seq}.{track}.{audio_device}.{parent_pid}
+"""
 
 
 def _read_pid_file(path: str) -> List[int]:
