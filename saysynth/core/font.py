@@ -24,13 +24,13 @@ class Font(object):
         )
         self._note_options = kwargs
 
-    def _get_kwargs(self, midi, **kwargs):
-        _kwargs = dict(self._note_options)
-        _kwargs["type"] = "note"
-        _kwargs["midi"] = midi
-        _kwargs["note"] = midi_to_note(midi)
-        _kwargs.update(kwargs)
-        return _kwargs
+    def _get_kwargs(self, midi, **kwargs) -> dict:
+        kw = dict(self._note_options)
+        kw["type"] = "note"
+        kw["midi"] = midi
+        kw["note"] = midi_to_note(midi)
+        kw.update(kwargs)
+        return kw
 
     def play(self, **kwargs) -> None:
 

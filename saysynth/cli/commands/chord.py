@@ -11,10 +11,6 @@ from saysynth.cli.options import (adsr_opts, chord_opts, duration_opts,
                                   show_volume_opts, start_opts, text_opt,
                                   velocity_opts)
 
-# # # # #
-# Chord #
-# # # # #
-
 
 def run(**kwargs):
     """

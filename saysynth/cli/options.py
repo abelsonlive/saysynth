@@ -705,7 +705,7 @@ seq_config_overrides_opt = click.option(
 )
 seq_command_arg = click.argument(
     "command",
-    type=click.Choice(["play", "start", "stop", "render"]),
+    type=click.Choice(["play", "start", "stop", "render", "echo"]),
     required=True,
 )
 seq_opts = group_options(
@@ -714,6 +714,9 @@ seq_opts = group_options(
     seq_output_dir_opt,
     seq_config_overrides_opt,
 )
+"""
+CLI options specific to `sy seq` and `sy demo`.
+"""
 
 text_opt = click.option(
     "-tx",

@@ -53,6 +53,13 @@ class Chord(object):
             _notes.append(Note(**self._get_kwargs(note=n)))
         return _notes
 
+    @cached_property
+    def n_notes(self) -> int:
+        """
+        The number of Notes in the Chord.
+        """
+        return len(self.notes)
+
     def write(self, output_file: str) -> None:
         """
         Write each Note in the Chord to an output file,
@@ -65,37 +72,47 @@ class Chord(object):
             with open(note_output_file, "w") as f:
                 f.write(note.to_say_text())
 
+    def _get_audio_output_file_for_note(self, basefile, note: Note) -> str:
+        fn = ".".join(basefile.split(".")[:-1])
+        ext = (
+            "aiff"
+            if "." not in basefile
+            else basefile.split(".")[-1]
+        )
+        return f"{fn}-{note.name}.{ext}"
+
+    def _get_cmd_for_note(self, note: Note):
+        cmd = prepare_options_for_say(
+            input_text=note.to_say_text(),
+            **self._get_kwargs(note=note.note, type="note"),
+        )
+        audio_output_file = cmd.get("audio_output_file", None)
+        if audio_output_file:
+            aof = self._get_audio_output_file_for_note(audio_output_file, note)
+            cmd["audio_output_file"] = aof
+        return cmd
+
+    @cached_property
+    def commands(self) -> List[Dict[str, Any]]:
+        """
+        A list of note commands to spawn.
+        """
+        return [self._get_cmd_for_note(note) for note in self.notes]
+
     def play(self) -> None:
         """
         Play each Note in the Chord in parallel.
         """
-        # generate a command for each note in the chord
-        commands = []
-        for note in self.notes:
-            cmd_kwargs = prepare_options_for_say(
-                input_text=note.to_say_text(),
-                **self._get_kwargs(note=note.note, type="note"),
-            )
-            audio_output_file = cmd_kwargs.get("audio_output_file", None)
-            if audio_output_file:
-                fn = ".".join(audio_output_file.split(".")[:-1])
-                ext = (
-                    "aiff"
-                    if "." not in audio_output_file
-                    else audio_output_file.split(".")[-1]
-                )
-                cmd_kwargs["audio_output_file"] = f"{fn}-{note.name}.{ext}"
-            commands.append(cmd_kwargs)
-        say.spawn(commands)
+        say.spawn(self.commands)
 
     def cli(self, **kwargs) -> None:
         """
         Handle the execution of this Chord
         within the context of the CLI.
         """
-        this = self.__init__(**kwargs)
+        chord = self.__init__(**kwargs)
         output_file = kwargs.get("output_file")
         if output_file:
-            this.write(output_file)
+            chord.write(output_file)
         else:
-            this.play(**kwargs)
+            chord.play(**kwargs)
