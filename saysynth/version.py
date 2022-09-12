@@ -4,3 +4,6 @@ returned via `sy version` to that which is
 in `setup.py`.
 """
 VERSION = "0.1.0"
+"""
+The current version of `saysynth`
+"""
