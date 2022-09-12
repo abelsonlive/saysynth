@@ -86,93 +86,103 @@ def cmd(
     """
     A python wrapper around the say command.
 
-    Here is documentation on th built-in options (from `man say`):
+    ## SAY Documentation (output of `man say`)
 
+    This tool uses the Speech Synthesis manager to convert input text to audible speech
+    and either play it through the sound output device chosen in System Preferences or
+    save it to an AIFF file.
+
+    ```bash
+    =======
     OPTIONS
-        string
-            Specify the text to speak on the command line. This can consist of multiple arguments, which are considered to be separated
-            by spaces.
+    =======
+    string
+        Specify the text to speak on the command line. This can consist of multiple arguments, which are considered to be separated
+        by spaces.
 
-        -f file, --input-file=file
-            Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
+    -f file, --input-file=file
+        Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
 
-        -v voice, --voice=voice
-            Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
-            the system, specify '?' as the voice name.
+    -v voice, --voice=voice
+        Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
+        the system, specify '?' as the voice name.
 
-        -r rate, --rate=rate
-            Speech rate to be used, in words per minute.
+    -r rate, --rate=rate
+        Speech rate to be used, in words per minute.
 
-        -o out.aiff, --output-file=file
-            Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
-            voices support many more file formats.
+    -o out.aiff, --output-file=file
+        Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
+        voices support many more file formats.
 
-        -n name, --network-send=name
-        -n name:port, --network-send=name:port
-        -n :port, --network-send=:port
-        -n :, --network-send=:
-            Specify a service name (default "AUNetSend") and/or IP port to be used for redirecting the speech output through AUNetSend.
+    -n name, --network-send=name
+    -n name:port, --network-send=name:port
+    -n :port, --network-send=:port
+    -n :, --network-send=:
+        Specify a service name (default "AUNetSend") and/or IP port to be used for redirecting the speech output through AUNetSend.
 
-        -a ID, --audio-device=ID
-        -a name, --audio-device=name
-            Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
-            specify '?' as the device name.
+    -a ID, --audio-device=ID
+    -a name, --audio-device=name
+        Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
+        specify '?' as the device name.
 
-        --progress
-            Display a progress meter during synthesis.
+    --progress
+        Display a progress meter during synthesis.
 
-        -i, --interactive, --interactive=markup
-            Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of
+    -i, --interactive, --interactive=markup
+        Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of
 
-            o   A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
+        o   A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
 
-            o   A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
+        o   A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
 
-            o   A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
-                is omitted, only the background color is set.
+        o   A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
+            is omitted, only the background color is set.
 
-            If markup is not specified, it defaults to smso, i.e. reverse video.
+        If markup is not specified, it defaults to smso, i.e. reverse video.
 
-        If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
-        of the input.  Otherwise, text is spoken all at once.
+    If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
+    of the input.  Otherwise, text is spoken all at once.
 
+    =============
     AUDIO FORMATS
-        Starting in MacOS X 10.6, file formats other than AIFF may be specified, although not all third party synthesizers may initially support them. In simple cases, the
-        file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
+    =============
 
-        --file-format=format
-            The format of the file to write (AIFF, caff, m4af, WAVE). Generally, it's easier to specify a suitable file extension for the output file. To obtain a list of
-            writable file formats, specify '?' as the format name.
+    Starting in MacOS X 10.6, file formats other than AIFF may be specified, although not all third party synthesizers may initially support them. In simple cases, the
+    file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
 
-        --data-format=format
-            The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
-            specified as a sequence of:
+    --file-format=format
+        The format of the file to write (AIFF, caff, m4af, WAVE). Generally, it's easier to specify a suitable file extension for the output file. To obtain a list of
+        writable file formats, specify '?' as the format name.
 
-            Endianness (optional)
-                One of BE (big endian) or LE (little endian). Default is native endianness.
+    --data-format=format
+        The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
+        specified as a sequence of:
 
-            Data type
-                One of F (float), I (integer), or, rarely, UI (unsigned integer).
+        Endianness (optional)
+            One of BE (big endian) or LE (little endian). Default is native endianness.
 
-            Sample size
-                One of 8, 16, 24, 32, 64.
+        Data type
+            One of F (float), I (integer), or, rarely, UI (unsigned integer).
 
-            Most available file formats only support a subset of these sample formats.
+        Sample size
+            One of 8, 16, 24, 32, 64.
 
-            To obtain a list of audio data formats for a file format specified explicitly or by file name, specify '?' as the format name.
+        Most available file formats only support a subset of these sample formats.
 
-            The format identifier optionally can be followed by @samplerate and /hexflags for the format.
+        To obtain a list of audio data formats for a file format specified explicitly or by file name, specify '?' as the format name.
 
-        --channels=channels
-            The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
+        The format identifier optionally can be followed by @samplerate and /hexflags for the format.
 
-        --bit-rate=rate
-            The bit rate for formats like AAC. To obtain a list of valid bit rates, specify '?' as the rate. In practice, not all of these bit rates will be available for a
-            given format.
+    --channels=channels
+        The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
 
-        --quality=quality
-            The audio converter quality level between 0 (lowest) and 127 (highest).
+    --bit-rate=rate
+        The bit rate for formats like AAC. To obtain a list of valid bit rates, specify '?' as the rate. In practice, not all of these bit rates will be available for a
+        given format.
 
+    --quality=quality
+        The audio converter quality level between 0 (lowest) and 127 (highest).
+    ```
     """  # noqa: E501
     if not input_text and not input_file:
         raise ValueError("Must provide `text` or `input_file`")

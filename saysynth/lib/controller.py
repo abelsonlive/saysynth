@@ -1,9 +1,11 @@
 """
-Utilities for registering processes so they can be dynamically stopped.
+Utilities for registering processes as files under `~/.saysynth/pid`
+so they can be dynamically stopped.
 """
 import os
 import signal
 from pathlib import Path
+from typing import Optional, List
 
 # where to log pids of of sequences
 # these will take the form of
@@ -11,43 +13,50 @@ from pathlib import Path
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 
 
-def _read_pid_file(path):
+def _read_pid_file(path: str) -> List[int]:
     with open(path, "r") as f:
         return list([int(l.strip()) for l in f.readlines()])
 
 
-def _append_pid_file(path, pid):
+def _append_pid_file(path: str, pid: int) -> None:
     with open(path, "a") as f:
         f.write(str(pid) + "\n")
 
 
-def _write_pid_file(path, pids):
+def _write_pid_file(path, pids) -> None:
     with open(path, "w") as f:
         f.write("\n".join([str(p) for p in pids]))
 
 
-def ensure_pid_log():
+def ensure_pid_log() -> None:
     if not os.path.exists(SEQUENCE_PID_LOG):
         os.makedirs(SEQUENCE_PID_LOG)
 
 
-def _list_pid_file_paths(seq=None, track=None, ad=None, pid=None):
+def _list_pid_file_paths(
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
+    pid: Optional[int] = None,
+) -> List[Path]:
     """
-    list pid file paths by seq, track, and/or pid
+    List pid file paths by seq, track, and/or pid
     """
     return Path(SEQUENCE_PID_LOG).glob(
         f'{seq or "*"}.{track or "*"}.{ad or "*"}.{pid or "*"}'
     )
 
 
-def add_parent_pid(seq, track, ad, pid):
+def add_parent_pid(seq: str, track: str, ad: str, pid: int) -> None:
     """
     Associate a pid with a track wihin a sequence.
     """
     Path(f"{SEQUENCE_PID_LOG}/{seq}.{track}.{ad}.{pid}").touch()
 
 
-def rm_parent_pid(seq=None, track=None, ad=None):
+def rm_parent_pid(
+    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
+) -> None:
     """
     Remove pid log files for a seq and/or track
     """
@@ -55,18 +64,18 @@ def rm_parent_pid(seq=None, track=None, ad=None):
         path.unlink()
 
 
-def add_child_pid(child_pid, parent_pid):
+def add_child_pid(child_pid: int, parent_pid: int) -> None:
     """
-    add a child pid to a parent_pid
+    Add a child pid to a parent_pid
     """
     paths = _list_pid_file_paths(pid=parent_pid)
     for path in paths:
         _append_pid_file(path, child_pid)
 
 
-def rm_child_pid(child_pid, parent_pid):
+def rm_child_pid(child_pid:int, parent_pid:int) -> None:
     """
-    remove a child pid from a parent_pid
+    Remove a child pid from a parent_pid
     """
     paths = _list_pid_file_paths(pid=parent_pid)
     for path in paths:
@@ -75,7 +84,9 @@ def rm_child_pid(child_pid, parent_pid):
         _write_pid_file(path, pids)
 
 
-def lookup_parent_pids(seq=None, track=None, ad=None):
+def lookup_parent_pids(
+    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
+) -> List[int]:
     """
     Lookup all of the parent pids for a seq and/or track
     """
@@ -84,7 +95,9 @@ def lookup_parent_pids(seq=None, track=None, ad=None):
     ]
 
 
-def lookup_child_pids(seq=None, track=None, ad=None):
+def lookup_child_pids(
+    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
+) -> List[int]:
     """
     Lookup the child pids for a seq and/or track
     """
@@ -94,14 +107,18 @@ def lookup_child_pids(seq=None, track=None, ad=None):
     return list(set(pids))
 
 
-def lookup_pids(seq=None, track=None, ad=None):
+def lookup_pids(
+    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
+) -> None:
     """
     Lookup all pids for a sequence / track
     """
     return lookup_parent_pids(seq, track, ad) + lookup_child_pids(seq, track, ad)
 
 
-def stop_child_pids(seq=None, track=None, ad=None):
+def stop_child_pids(
+    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
+) -> None:
     pids = lookup_child_pids(seq, track, ad)
     for pid in pids:
         try:

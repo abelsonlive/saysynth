@@ -1,5 +1,5 @@
 """
-Utilities for loading and processing Midi files.
+Utilities for loading and processing midi files.
 """
 
 import os
