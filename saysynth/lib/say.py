@@ -244,7 +244,7 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     Execute a command given a list of arguments () outputted by `cmd`
     or by supplying the kwargs that `cmd` accepts
     """
-    parent_pid = kwargs.pop("parent_pid")
+    parent_pid = kwargs.pop("parent_pid", os.getpid())
 
     # write text as input file
     tempfile = None
