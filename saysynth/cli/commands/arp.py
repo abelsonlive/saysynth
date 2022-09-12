@@ -62,7 +62,7 @@ def run(**kwargs):
     "--text",
     type=str,
     default=None,
-    help="Text to 'sing', e.g. to use when selecting phonemes.",
+    help="Text to 'sing'",
 )
 @segment_opts
 @adsr_opts
@@ -75,6 +75,6 @@ def run(**kwargs):
 @say_opts
 def cli(**kwargs):
     """
-    Generate an arpeggiated melody.
+    Generate an arpeggiated melody
     """
     return run(**kwargs)

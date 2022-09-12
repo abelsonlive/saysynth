@@ -29,7 +29,8 @@ from saysynth.lib import say
 
 def run(**kwargs):
     """
-    Given a midi file, generate a text-file (or stdout stream) of phonemes with pitch information for input to say
+    Given a midi file, generate a text-file (or stdout stream) of
+    phonemes with pitch information for input to say
     """
 
     # generate the text

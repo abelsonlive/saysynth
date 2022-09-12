@@ -24,7 +24,8 @@ from saysynth.lib import say
 
 def run(**kwargs):
     """
-    Given a note name (or midi note number), stream text required to generate a continuous drone for input to say
+    Given a note name (or midi note number), stream text required
+    to generate a continuous drone for input to say
     """
     text = Note(**kwargs).to_say_text()
 

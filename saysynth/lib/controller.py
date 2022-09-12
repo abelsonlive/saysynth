@@ -73,7 +73,7 @@ def add_child_pid(child_pid: int, parent_pid: int) -> None:
         _append_pid_file(path, child_pid)
 
 
-def rm_child_pid(child_pid:int, parent_pid:int) -> None:
+def rm_child_pid(child_pid: int, parent_pid: int) -> None:
     """
     Remove a child pid from a parent_pid
     """
