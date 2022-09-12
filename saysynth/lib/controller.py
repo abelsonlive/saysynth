@@ -141,7 +141,7 @@ def stop_child_pids(
 
 def handle_cli_options(command, **kwargs) -> dict:
     parent_pid = os.getpid()
-    add_parent_pid('__sy__', command, kwargs.get('audio_device') or '', parent_pid)
+    add_parent_pid('__sy__', command, kwargs.get('audio_device'), parent_pid)
     click.echo(f'Starting {command} with pid: {parent_pid}')
     kwargs['parent_pid'] = parent_pid
     return kwargs
