@@ -1,12 +1,12 @@
-from setuptools import setup, find_packages
-from saysynth import VERSION
+from setuptools import find_packages, setup
+
+from saysynth.version import VERSION
 
 config = {
     "name": "saysynth",
     "version": VERSION,
     "packages": find_packages(),
     "package_data": {
-        # If any package contains *.txt or *.rst files, include them:
         "": ["*.yml"],
     },
     "install_requires": [

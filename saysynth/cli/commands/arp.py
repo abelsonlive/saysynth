@@ -6,23 +6,12 @@ import sys
 import click
 from midi_utils import note_to_midi
 
-from saysynth import Arp, say
-from saysynth.cli.options import (
-    adsr_opts,
-    arp_opts,
-    chord_opts,
-    duration_opts,
-    phoneme_opts,
-    prepare_options_for_say,
-    randomize_velocity_opt,
-    say_opts,
-    segment_opts,
-    show_volume_opts,
-    start_opts,
-    velocity_emphasis_opt,
-    volume_range_opt,
-)
-from saysynth.lib import say
+from saysynth import Arp
+from saysynth.cli.options import (adsr_opts, arp_opts, chord_opts,
+                                  duration_opts, phoneme_opts,
+                                  randomize_velocity_opt, say_opts,
+                                  segment_opts, show_volume_opts, start_opts,
+                                  velocity_emphasis_opt, volume_range_opt)
 
 
 def run(**kwargs):
@@ -30,20 +19,17 @@ def run(**kwargs):
     Given a note name (or midi note number), stream text required to generate a continuous drone for input to say
     """
     kwargs["start_duration"] = kwargs.get("start", 0)
-    text = Arp(**kwargs).to_say_text()
+    arp = Arp(**kwargs)
 
-    # handle writing text to file
     output_file = kwargs.get("output_file")
     if output_file:
-        with open(output_file, "w") as f:
-            f.write(text)
+        arp.write(output_file)
 
-    # if we're not executing say, write text to stdout
     elif not kwargs.get("exec", False):
-        sys.stdout.write(text)
+        sys.stdout.write(arp.to_say_text())
 
     else:
-        say.run(**prepare_options_for_say(text, **kwargs))
+        arp.play(**kwargs)
 
 
 @click.command()

@@ -8,7 +8,7 @@ import click
 import pkg_resources
 import yaml
 
-from saysynth.cli.commands.seq import run as run_sequence
+from .seq import run as run_sequence
 
 DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
 DEMO_NAMES = [f.split("/")[-1].split(".yml")[0] for f in os.listdir(DEMO_DIR)]

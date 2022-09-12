@@ -7,19 +7,11 @@ import sys
 import click
 from midi_utils import note_to_midi
 
-from saysynth import Note, say
-from saysynth.cli.options import (
-    adsr_opts,
-    duration_opts,
-    phoneme_opts,
-    prepare_options_for_say,
-    say_opts,
-    segment_opts,
-    show_volume_per_segment_opt,
-    start_opts,
-    velocity_opts,
-)
-from saysynth.lib import say
+from saysynth import Note
+from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
+                                  say_opts, segment_opts,
+                                  show_volume_per_segment_opt, start_opts,
+                                  velocity_opts)
 
 
 def run(**kwargs):
@@ -27,20 +19,19 @@ def run(**kwargs):
     Given a note name (or midi note number), stream text required
     to generate a continuous drone for input to say
     """
-    text = Note(**kwargs).to_say_text()
+    note = Note(**kwargs)
 
     # handle writing text to file
     output_file = kwargs.get("output_file")
     if output_file:
-        with open(output_file, "w") as f:
-            f.write(text)
+        note.write(output_file)
 
     # if we're not executing say, write text to stdout
     elif not kwargs.get("exec", False):
-        sys.stdout.write(text)
+        sys.stdout.write(note.to_say_text())
 
     else:
-        say.run(**prepare_options_for_say(text, **kwargs))
+        note.play(**kwargs)
 
 
 @click.command()

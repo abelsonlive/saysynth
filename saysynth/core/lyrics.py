@@ -52,5 +52,7 @@ class Lyrics(object):
 
     @cached_property
     def phonemes(self) -> List[str]:
-        """ """
+        """
+        The list of phonemes in the text.
+        """
         return [p for word in self.words for p in word.phonemes]

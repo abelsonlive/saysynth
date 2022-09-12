@@ -8,12 +8,10 @@ import click
 from midi_utils import (ROOT_TO_MIDI, SCALES, midi_scale, midi_to_note,
                         note_to_midi)
 
-from saysynth import Note, utils
+from saysynth import Note
 from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
                                   say_opts, segment_opts, show_volume_opts,
                                   velocity_opts)
-from saysynth.constants import SAY_TUNE_TAG
-from saysynth.lib import say
 
 
 def run(**kw):
@@ -43,21 +41,14 @@ def run(**kw):
             filepath,
         )
         # generate input file of text
-        input_file_name = utils.make_tempfile()
-        with open(input_file_name, "w") as f:
-            f.write(f"{SAY_TUNE_TAG}\n{str(Note(**kw))}")
-        cmd = say.cmd(
-            input_file=input_file_name,
+        note = Note(**kw)
+        note.play(
             voice=kw["voice"],
             rate=kw["rate"],
             audio_output_file=audio_output_file,
-            **kw,
         )
-        say.run(cmd)
         if not os.path.exists(audio_output_file):
             raise RuntimeError(f"File {audio_output_file} was not successfully created")
-        # cleanup tempfile
-        os.remove(input_file_name)
 
 
 @click.command()

@@ -1,8 +1,13 @@
+"""
+The MidiTrack class enables the translation notes in
+a midi file into Apple's SpeechSynthesis DSL
+"""
 from functools import cached_property
 from typing import List, Optional, Union
 
+from ..cli.options import prepare_options_for_say
 from ..constants import SAY_SEGMENT_SILENCE_DURATION, SAY_TUNE_TAG
-from ..lib import midi
+from ..lib import midi, say
 from ..utils import bpm_to_time, frange
 from .lyrics import Lyrics
 from .note import Note
@@ -10,6 +15,11 @@ from .segment import Segment
 
 
 class MidiTrack(object):
+    """
+    The MidiTrack class enables the translation notes in
+    a midi file into Apple's SpeechSynthesis DSL
+    """
+
     def __init__(
         self,
         midi_file: str,
@@ -22,10 +32,6 @@ class MidiTrack(object):
         text: Optional[str] = None,
         **kwargs,
     ):
-        """
-        The MidiTrack class enables the translation notes in
-        a midi file into Apple's SpeechSynthesis DSL
-        """
         self.midi_file = midi_file
         self.loops = loops
 
@@ -93,7 +99,9 @@ class MidiTrack(object):
         if not self.start:
             return ""
         _start_segments = []
-        time_breaks = list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[1:]
+        time_breaks = list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[
+            1:
+        ]
         for _, total_time in enumerate(time_breaks):
             _start_segments.append(
                 Segment(
@@ -103,17 +111,10 @@ class MidiTrack(object):
                 )
             )
 
-        if (
-            total_time < self.start
-            and len(_start_segments) < self.start_segment_count
-        ):
+        if total_time < self.start and len(_start_segments) < self.start_segment_count:
             # add final silent step
             dur = self.start - total_time
-            _start_segments.append(
-                Segment(
-                    type="silence", velocity=0, duration=dur
-                )
-            )
+            _start_segments.append(Segment(type="silence", velocity=0, duration=dur))
         return "\n".join(_start_segments)
 
     def to_text(self):
@@ -121,9 +122,7 @@ class MidiTrack(object):
         Render this MidiTrack as Apple SpeechSynthesis DSL text
         """
         note_texts = (n.to_text() for n in self.notes)
-        return (
-            self._start_text + "\n" + "\n".join(note_texts)
-        )
+        return self._start_text + "\n" + "\n".join(note_texts)
 
     def to_say_text(self):
         f"""
@@ -134,3 +133,19 @@ class MidiTrack(object):
 
     def __repr__(self):
         return f"<MidiTrack {self.midi_file}>"
+
+    def write(self, output_file) -> None:
+        """
+        Render this MidiTrack as Apple SpeechSynthesis DSL text,
+        and write it to an output file
+        """
+        with open(output_file, "w") as f:
+            f.write(self.to_say_text())
+
+    def play(self, **say_options) -> None:
+        """
+        Play this MidiTrack and pass in additional options to `say.run`
+        """
+        text = self.to_say_text()
+        options = prepare_options_for_say(text, **say_options)
+        say.run(**options)

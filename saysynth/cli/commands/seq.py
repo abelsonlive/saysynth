@@ -76,14 +76,14 @@ def run(**kwargs):
         # stop by audio device
         if len(audio_devices):
             for ad in audio_devices:
-                print(f"Stopping {seq} tracks on audio device {ad}")
+                click.echo(f"Stopping {seq} tracks on audio device {ad}")
                 controller.stop_child_pids(seq, track=None, ad=ad)
 
         else:
             if not len(tracks):
                 tracks = ["*"]
             for track in tracks:
-                print(f"Stopping {seq} track: {track}")
+                click.echo(f"Stopping {seq} track: {track}")
                 controller.stop_child_pids(seq, track)
 
 
@@ -106,7 +106,7 @@ def run_track_func(item):
         raise ValueError(
             f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
         )
-    print(f"Starting track {track} on audio device {ad} with parent pid {pid}")
+    click.echo(f"Starting track {track} on audio device {ad} with parent pid {pid}")
     return TRACK_FUNCS.get(type)(**options)
 
 

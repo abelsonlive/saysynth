@@ -100,14 +100,14 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo for V1
 
-- [x] (3) Documentation Site with CI
 - [ ] (4) Write Class and CLI Documentation
-- [x] (4) Refactor core.py
 - [ ] (4) More unit tests
+- [ ] (5) Write New ReadMe
+- [ ] (2) Refactor Sequence/controller into a class.
 
 stretch:
 - [ ] (3) Fix off-by-one error in midi/arp
-- [ ] (2) Refactor Sequence/controller into a class.
+
 - [ ] (2) what to log?
 
 out of scope:
@@ -115,6 +115,8 @@ out of scope:
 
 done!
 
+- [x] (3) Documentation Site with CI
+- [x] (4) Refactor core.py
 - [x] (6) Add text-to-speech in arp and midi commands
 - [x] (2) Add demo command with release.
 - [x] (2) Improve soundfont to include all note params

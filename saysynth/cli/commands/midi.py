@@ -7,24 +7,10 @@ import sys
 import click
 
 from saysynth import MidiTrack
-from saysynth.cli.options import (
-    adsr_opts,
-    group_options,
-    phoneme_opts,
-    prepare_options_for_say,
-    randomize_velocity_opt,
-    say_opts,
-    segment_opts,
-    show_volume_opts,
-    start_opts,
-    velocity_emphasis_opt,
-    volume_range_opt,
-)
-from saysynth.lib import say
-
-# # # ##
-# Midi #
-# # # ##
+from saysynth.cli.options import (adsr_opts, group_options, phoneme_opts,
+                                  randomize_velocity_opt, say_opts,
+                                  segment_opts, show_volume_opts, start_opts,
+                                  velocity_emphasis_opt, volume_range_opt)
 
 
 def run(**kwargs):
@@ -34,21 +20,19 @@ def run(**kwargs):
     """
 
     # generate the text
-    text = MidiTrack(**kwargs).to_say_text()
+    midi_track = MidiTrack(**kwargs)
 
     # handle writing text to file
     output_file = kwargs.get("output_file")
     if output_file:
-        with open(output_file, "w") as f:
-            f.write(text)
+        midi_track.write(output_file)
 
     # if we're not executing say, write text to stdout
     elif not kwargs.get("exec"):
-        sys.stdout.write(text)
+        sys.stdout.write(midi_track.to_say_text())
 
     else:
-        # execute say
-        say.run(**prepare_options_for_say(text, **kwargs))
+        midi_track.play(**kwargs)
 
 
 @click.command()

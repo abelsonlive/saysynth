@@ -4,7 +4,9 @@ from typing import List, Optional, Union
 
 from midi_utils import midi_arp
 
+from ..cli.options import prepare_options_for_say
 from ..constants import SAY_TUNE_TAG
+from ..lib import say
 from .lyrics import Lyrics
 from .note import Note
 from .segment import Segment
@@ -165,3 +167,19 @@ class Arp(object):
 
     def __repr__(self):
         return f"<Arp {','.join(self.styles)}"
+
+    def write(self, output_file) -> None:
+        """
+        Render this Arp as Apple SpeechSynthesis DSL text,
+        and write it to an output file
+        """
+        with open(output_file, "w") as f:
+            f.write(self.to_say_text())
+
+    def play(self, **say_options) -> None:
+        """
+        Play this Arp and pass in additional options to `say.run`
+        """
+        text = self.to_say_text()
+        options = prepare_options_for_say(text, **say_options)
+        say.run(**options)
