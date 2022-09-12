@@ -17,7 +17,7 @@ except LookupError:
     nltk.download("cmudict")
 try:
     word_tokenize("test")
-except:
+except Exception:
     nltk.download("punkt")
 
 
@@ -69,13 +69,13 @@ def word_to_syllable_count(word: str) -> int:
 
 
 @lru_cache(maxsize=1024)
-def process_text_for_say(text) -> List[Tuple[int, List[str], str]]:
+def process_text_for_say(text) -> List[Tuple[str, int, List[str]]]:
     """
     Get a list of phonemes + syllable counts for each word in a text
     """
     return [
-        (word_to_syllable_count(word), word_to_say_phonemes(word), word)
+        (word, word_to_syllable_count(word), word_to_say_phonemes(word))
         if word not in [",", ".", "?", "!", "-", ":", ";"]
-        else (1, ["%"], "")  # silence
+        else ("", 1, ["%"])  # silence
         for word in word_tokenize(text)
     ]

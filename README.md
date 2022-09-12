@@ -102,7 +102,7 @@ You can see the full list of options via `sy seq --help`.
 
 - [x] (3) Documentation Site with CI
 - [ ] (4) Write Class and CLI Documentation
-- [ ] (4) Refactor core.py 
+- [x] (4) Refactor core.py
 - [ ] (4) More unit tests
 
 stretch:
