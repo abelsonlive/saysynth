@@ -1,3 +1,11 @@
+"""
+A `Segment` is the base unit text according to
+[Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW1).
+A segment represents an individaul part-of-speech (phoneme) in `say` and can have
+one or more phonemes, a duration, and a sequences of pitches.
+
+Segments are combined together throughout `saysynth` to create musical passages.
+"""
 from functools import cached_property
 from typing import Tuple, Union
 

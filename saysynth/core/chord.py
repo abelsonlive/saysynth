@@ -1,3 +1,7 @@
+"""
+The Chord class creates a list of `Note` which can
+be played in parallel, producing polyphonic sounds.
+"""
 from functools import cached_property
 from typing import Any, Dict, List
 

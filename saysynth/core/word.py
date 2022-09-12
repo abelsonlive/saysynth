@@ -1,3 +1,7 @@
+"""
+The Word class contains info on the text, number of syllables,
+and list of phonemes in a word. It's used in the `Lyric` class.
+"""
 import math
 from typing import List
 
