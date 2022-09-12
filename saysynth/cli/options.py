@@ -340,11 +340,16 @@ exec_opt = click.option(
     "--exec",
     is_flag=True,
     default=False,
-    help="Run the generated text through the say command.",
+    help="Run the generated text through the `say` command.",
 )
 
 rate_opt = click.option(
-    "-r", "--rate", type=int, default=70, show_default=True, help="Rate to speak at"
+    "-r",
+    "--rate",
+    type=int,
+    default=70,
+    show_default=True,
+    help="Rate to speak at (see `man say`)"
 )
 voice_opt = click.option(
     "-v",
@@ -373,7 +378,10 @@ audio_device_opt = click.option(
     help="Name of the audio device to send the signal to",
 )
 networks_send_opt = click.option(
-    "-ns", "--network-send", type=str, help="Network address to send the signal to"
+    "-ns",
+    "--network-send",
+    type=str,
+    help="Network address to send the signal to"
 )
 stereo_opt = click.option(
     "-st",
@@ -397,7 +405,11 @@ sample_rate_opt = click.option(
     help="Sample rate of the signal (0:22050)",
 )
 quality_opt = click.option(
-    "-qu", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
+    "-qu",
+    "--quality",
+    type=int,
+    default=127,
+    help="Quality of the signal (1:127)"
 )
 progress_bar_opt = click.option(
     "-pg",
@@ -511,7 +523,7 @@ notes_opt = click.option(
     required=False,
     default=[],
     type=lambda x: [i.strip() for i in x.split(",")] if x else [],
-    help="a list of note names / midi note numbers to argpeggiate",
+    help="A list of note names / midi note numbers to argpeggiate",
 )
 
 octaves_opt = click.option(
@@ -538,7 +550,10 @@ styles_opt = click.option(
     required=False,
     default="down",
     type=_handle_styles_opt,
-    help=f"A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
+    help=(
+        "A list of styles/sorting algorithms to apply to the notes. "
+        f"This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
+    )
 )
 
 velocities_opt = click.option(
@@ -548,7 +563,10 @@ velocities_opt = click.option(
     default="100",
     show_default=True,
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="a list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo operator is performed.",
+    help=(
+        "A list of velocities to apply to the notes, if this list is shorter "
+        "than the list of notes, a modulo lookup is performed.",
+    )
 )
 
 loops_opt = click.option(
@@ -568,7 +586,7 @@ beat_duration_opt = click.option(
     default=None,
     required=False,
     type=int,
-    help="The duration of the note in milliseconds.",
+    help="The duration of the beat in milliseconds.",
 )
 beat_bpm_opt = click.option(
     "-bb",
@@ -576,7 +594,7 @@ beat_bpm_opt = click.option(
     default=120,
     type=float,
     show_default=True,
-    help="The bpm to use when calculating note duration. --duration",
+    help="The bpm to use when calculating beat duration.",
 )
 beat_count_opt = click.option(
     "-bc",
@@ -584,7 +602,7 @@ beat_count_opt = click.option(
     default=4,
     type=str,
     show_default=True,
-    help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
+    help="The note count to use when calculating beat duration (eg: 1/8 or 0.123 or 3)",
 )
 beat_time_sig_opt = click.option(
     "-bts",
@@ -592,7 +610,7 @@ beat_time_sig_opt = click.option(
     default="4/4",
     type=str,
     show_default=True,
-    help="The time signature to use when calculating note duration",
+    help="The time signature to use when calculating beat duration",
 )
 
 ## note duration
@@ -612,7 +630,7 @@ note_bpm_opt = click.option(
     default=120,
     type=float,
     show_default=True,
-    help="The bpm to use when calculating note duration. --duration",
+    help="The bpm to use when calculating note duration.",
 )
 note_count_opt = click.option(
     "-nc",
