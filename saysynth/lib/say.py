@@ -6,14 +6,8 @@ import os
 import subprocess
 from typing import Any, Dict, List, Optional
 
-from ..constants import (
-    SAY_COLORS,
-    SAY_DATA_TYPES,
-    SAY_ENDIANESS,
-    SAY_EXECUTABLE,
-    SAY_MAX_SAMPLE_RATE,
-    SAY_SAMPLE_SIZES,
-)
+from ..constants import (SAY_COLORS, SAY_DATA_TYPES, SAY_ENDIANESS,
+                         SAY_EXECUTABLE, SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES)
 from ..utils import make_tempfile
 from . import controller
 
@@ -185,7 +179,7 @@ def cmd(
     ```
     """  # noqa: E501
     if not input_text and not input_file:
-        raise ValueError("Must provide `text` or `input_file`")
+        raise ValueError("Must provide `input_text` or `input_file`")
 
     # override text if input file is provided
     if input_file:

@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """
 This script aids in categorizing phonemes as drone-y, noise-y, or note-y for each voice
 """
@@ -6,8 +7,8 @@ from pprint import pprint
 
 import click
 
-from saysynth.lib import say
 from saysynth.constants import SAY_ALL_PHONEMES, SAY_TUNED_VOICES
+from saysynth.lib import say
 
 TEXT_PATTERN = (
     "[[inpt TUNE]] ~"
@@ -27,7 +28,7 @@ def main():
         for phoneme in SAY_ALL_PHONEMES:
             text = TEXT_PATTERN % (phoneme, phoneme, phoneme)
             while 1:
-                say.run(text=text, voice=voice)
+                say.run(input_text=text, voice=voice, parent_pid=None)
                 question = f'Does this phoneme "{phoneme}" for {voice} sound like a drone(d), noise(s), note(e), or discard(r)? Or should I repeat(t) it?'
                 answer = click.prompt(
                     question, type=click.Choice(["d", "s", "e", "r", "t"])

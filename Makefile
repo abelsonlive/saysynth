@@ -4,6 +4,7 @@
 
 test:
 	pytest -vv
+	./scripts/test_cli.sh
 
 lint:
 	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
@@ -28,3 +29,6 @@ pypi:
 	rm -rf dist || true
 	python setup.py sdist
 	twine upload dist/*
+
+classify_phonemes:
+	./scripts/classify_phonemes.py
