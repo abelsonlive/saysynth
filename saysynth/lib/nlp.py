@@ -29,6 +29,12 @@ CMU = None
 
 @lru_cache(maxsize=1024)
 def word_to_g2p_phonemes(text: str) -> List[str]:
+    """
+    Extract g2p phonemes from a text.
+
+    Args:
+        text: A text to extract phonemes from
+    """
     global G2P
     if not G2P:
         G2P = G2p()
@@ -36,11 +42,24 @@ def word_to_g2p_phonemes(text: str) -> List[str]:
 
 
 def word_to_say_phonemes(text: str) -> List[str]:
+    """
+    Extract Apple SpeechSynthesis phonemes from a text.
+
+    Args:
+        text: A text to extract phonemes from
+    """
     return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
 
 
 @lru_cache(maxsize=1024)
 def word_to_syllable_count(word: str) -> int:
+    """
+    Compute the syllable count of a word, using CMU if the word is present in the
+    corpus, otherwise [folow this implementation](https://stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word).
+
+    Args:
+        word: A word to compute syllables for.
+    """
     global CMU
     if not CMU:
         CMU = cmudict.dict()
@@ -69,9 +88,11 @@ def word_to_syllable_count(word: str) -> int:
 
 
 @lru_cache(maxsize=1024)
-def process_text_for_say(text) -> List[Tuple[str, int, List[str]]]:
+def process_text_for_say(text: str) -> List[Tuple[str, int, List[str]]]:
     """
-    Get a list of phonemes + syllable counts for each word in a text
+    Get a list of phonemes + syllable counts for each word in a text.
+    Args:
+        text: A text to process.
     """
     return [
         (word, word_to_syllable_count(word), word_to_say_phonemes(word))

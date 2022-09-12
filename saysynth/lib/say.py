@@ -80,103 +80,39 @@ def cmd(
     """
     A python wrapper around the say command.
 
-    ## SAY Documentation (output of `man say`)
-
-    This tool uses the Speech Synthesis manager to convert input text to audible speech
-    and either play it through the sound output device chosen in System Preferences or
-    save it to an AIFF file.
-
-    ```bash
-    =======
-    OPTIONS
-    =======
-    string
-        Specify the text to speak on the command line. This can consist of multiple arguments, which are considered to be separated
-        by spaces.
-
-    -f file, --input-file=file
-        Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
-
-    -v voice, --voice=voice
-        Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
-        the system, specify "?" as the voice name.
-
-    -r rate, --rate=rate
-        Speech rate to be used, in words per minute.
-
-    -o out.aiff, --output-file=file
-        Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
+    Args:
+        input_text: The text to speak
+        voice: Specify the voice to be used. Default is the voice selected in System Preferences.
+               To obtain a list of voices installed in the system, specify "?" as the voice name.
+        rate:  Speech rate to be used, in words per minute.
+        input_file:  Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
+        audio_output_file: Specify the path for an audio file to be written.
+                           AIFF is the default and should be supported for most voices, but some
         voices support many more file formats.
+        service_name:  Specify a service name (default "AUNetSend")
+        network_send: Specify an IP and port to be used for redirecting the speech output through AUNetSend.
+        audio_device: Specify, by ID or name prefix, an audio device to be used to play the audio.
+                      To obtain a list of audio output devices, specify "?" as the device name.
+        stereo: Whether or not to output a stereo signal
+        endianness: str = "LE",  # LE/BE
+        data_type: str = "F",  # F/I/U
+        sample_size: One of 8, 16, 24, 32, 64.
+        sample_rate: Optional[int] = 22050,
+        quality: The audio converter quality level between 0 (lowest) and 127 (highest).
+        progress: Display a progress meter during synthesis.
+        interactive: Print the text line by line during synthesis, highlighting words as they are spoken.
+                     Markup can be one of
+                     * A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
+                     * A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
+                     * A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
+                       is omitted, only the background color is set.
+                     * If markup is not specified, it defaults to smso, i.e. reverse video.
+                     * If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
+                       of the input.  Otherwise, text is spoken all at once.
+        text_color: A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
+        bg_color: A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
+        executable: The path to the `say` executable (default '/usr/bin/say'
 
-    -n name, --network-send=name
-    -n name:port, --network-send=name:port
-    -n :port, --network-send=:port
-    -n :, --network-send=:
-        Specify a service name (default "AUNetSend") and/or IP port to be used for redirecting the speech output through AUNetSend.
-
-    -a ID, --audio-device=ID
-    -a name, --audio-device=name
-        Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
-        specify "?" as the device name.
-
-    --progress
-        Display a progress meter during synthesis.
-
-    -i, --interactive, --interactive=markup
-        Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of
-
-        o   A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
-
-        o   A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
-
-        o   A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
-            is omitted, only the background color is set.
-
-        If markup is not specified, it defaults to smso, i.e. reverse video.
-
-    If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
-    of the input.  Otherwise, text is spoken all at once.
-
-    =============
-    AUDIO FORMATS
-    =============
-
-    Starting in MacOS X 10.6, file formats other than AIFF may be specified, although not all third party synthesizers may initially support them. In simple cases, the
-    file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
-
-    --file-format=format
-        The format of the file to write (AIFF, caff, m4af, WAVE). Generally, its easier to specify a suitable file extension for the output file. To obtain a list of
-        writable file formats, specify "?" as the format name.
-
-    --data-format=format
-        The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
-        specified as a sequence of:
-
-        Endianness (optional)
-            One of BE (big endian) or LE (little endian). Default is native endianness.
-
-        Data type
-            One of F (float), I (integer), or, rarely, UI (unsigned integer).
-
-        Sample size
-            One of 8, 16, 24, 32, 64.
-
-        Most available file formats only support a subset of these sample formats.
-
-        To obtain a list of audio data formats for a file format specified explicitly or by file name, specify '?' as the format name.
-
-        The format identifier optionally can be followed by @samplerate and /hexflags for the format.
-
-    --channels=channels
-        The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
-
-    --bit-rate=rate
-        The bit rate for formats like AAC. To obtain a list of valid bit rates, specify "?" as the rate. In practice, not all of these bit rates will be available for a
-        given format.
-
-    --quality=quality
-        The audio converter quality level between 0 (lowest) and 127 (highest).
-    ```
     """  # noqa: E501
     if not input_text and not input_file:
         raise ValueError("Must provide `input_text` or `input_file`")
@@ -239,25 +175,25 @@ def cmd(
     return [str(a) for a in cmd]
 
 
-def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
+def run(args: Optional[List] = None, **kwargs):
     """
-    Execute a command given a list of arguments () outputted by `cmd`
+    Execute a command given a list of arguments outputted by `cmd`
     or by supplying the kwargs that `cmd` accepts
+    Args:
+        args: A list of args generated by `cmd`
     """
-    parent_pid = kwargs.pop("parent_pid", os.getpid())
-    # write text as input file
-    tempfile = None
-    if kwargs.get("input_text"):
-        text = kwargs.pop("input_text")
-        # ALWAYS USE TEMPFILES FOR NOW.
-        tempfile = make_tempfile()
-        with open(tempfile, "w") as f:
-            f.write(text)
-        kwargs["input_file"] = tempfile
-
     if not args:
+        parent_pid = kwargs.pop("parent_pid", os.getpid())
+        # write text as input file
+        tempfile = None
+        if kwargs.get("input_text"):
+            text = kwargs.pop("input_text")
+            # ALWAYS USE TEMPFILES FOR NOW.
+            tempfile = make_tempfile()
+            with open(tempfile, "w") as f:
+                f.write(text)
+            kwargs["input_file"] = tempfile
         args = cmd(**kwargs)
-
     process = None
     try:
         process = subprocess.Popen(args, stdout=subprocess.PIPE)
@@ -280,6 +216,9 @@ def spawn(commands: List[Dict[str, Any]]):
     """
     Spawn multiple say processes in parallel by
     passing in a list of commands generated by `cmd`
+
+    Args:
+        commands: A list of command args generated by `cmd`
     """
     for command in commands:
         _run_spawn(command)

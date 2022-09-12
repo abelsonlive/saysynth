@@ -9,9 +9,11 @@ import mido
 from midi_utils import midi_to_note
 
 
-def load(midi_file: str) -> List[mido.Message]:
+def _load(midi_file: str) -> List[mido.Message]:
     """
     Load and validate a midi file, returning a list of messages
+    Args:
+        midi_file: A path to a midifile.
     """
     if not os.path.exists(midi_file):
         raise ValueError(f"{midi_file} does not exist")
@@ -45,9 +47,12 @@ def load(midi_file: str) -> List[mido.Message]:
 
 def process(midi_file: str) -> Generator[Dict[str, Any], None, None]:
     """
-    Load a midi file and yield say-friendly parameters
+    Load a midi file and yield say-friendly parameters.
+
+    Args:
+        midi_file: A path to a midifile.
     """
-    messages = load(midi_file)
+    messages = _load(midi_file)
     total_time = 0
     for i, curr_msg in enumerate(messages):
         total_time += curr_msg.time
