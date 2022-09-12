@@ -8,9 +8,16 @@ import tempfile
 from typing import List, Union
 
 
-def frange(start, stop, by, sig_digits=5):
+def frange(start: float, stop: float, by: float, sig_digits: int = 5):
     """
     Generate a range of float values.
+
+    Args:
+        start: The starting value of the range.
+        stop: The ending value of the range.
+        by: the amount to divid the range by.
+        sig_digits:  The number of significant digits to use when rounding.
+
     """
     div = math.pow(10, sig_digits)
     for value in range(int(start * div), int(stop * div), int(by * div)):
@@ -21,6 +28,9 @@ def here(f, *args):
     """
     Pass `__file__` to get the current directory and `*args` to generate a filepath relative
     to the current directory.
+
+    Args:
+        f: Usually `__file__`
     """
     return os.path.join(os.path.dirname(os.path.abspath(f)), *args)
 
@@ -28,6 +38,8 @@ def here(f, *args):
 def make_tempfile(format: str = "txt"):
     """
     Make a tempfile
+    Args:
+        format: The file's suffix.
     """
     return tempfile.mkstemp(suffix=f".{format}")[-1]
 
@@ -37,6 +49,11 @@ def bpm_to_time(
 ) -> float:
     """
     Take a bpm, note count, and timesig and return a length in seconds
+    Args:
+        bpm: The bpm as a float
+        count: the count as a string, int, or float (eg: '2/1', 2, 2.0 )
+        timesig: Time time signatur as a string (eg: '4/4')
+
     """
     if isinstance(count, str):
         if "/" in count:
@@ -54,6 +71,13 @@ def rescale(
 ) -> float:
     """
     Rescale value `x` to scale `y` give the range of `x` and the range of `y`
+
+    Args:
+        x: An value to rescale
+        range_x: The range ([min, max]) of the origin scale
+        range_y: The range ([min, max]) of the target scale
+        sig_digitis: The number of significant digits to use when rounding.
+
     """
     # Figure out how 'wide' each range is
     x_min = min(range_x)
