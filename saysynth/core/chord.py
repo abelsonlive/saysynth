@@ -18,15 +18,7 @@ class Chord(object):
         og_note = kwargs.pop("note", "A1")
         self.root = kwargs.pop("root", og_note)  # root == note
         self.root_midi = note_to_midi(self.root)
-        notes = kwargs.pop("chord_notes", [])
-
-        # check for arbitrary notes
-        if len(notes):
-            self.midi_notes = [self.root_midi + n for n in notes]
-
-        # otherwise use chord
-        else:
-            self.midi_notes = midi_chord(root=self.root, **self.note_options)
+        self.chord_notes = kwargs.pop("chord_notes", [])
 
         # all other kwargs are note-specific options
         self._note_options = kwargs
@@ -39,6 +31,13 @@ class Chord(object):
         d = dict(self._note_options.items())
         d.update(kwargs)
         return d
+
+    @cached_property
+    def midi_notes(self) -> List[int]:
+        # check for arbitrary notes
+        if len(self.chord_notes):
+            return [self.root_midi + n for n in self.chord_notes]
+        return midi_chord(root=self.root, **self._note_options)
 
     @cached_property
     def notes(self) -> List[Note]:

@@ -103,7 +103,7 @@ class Arp(object):
         get kwargs + update with new ones
         used for mapping similar kwards over different notes
         """
-        d = dict(self.note_options.items())
+        d = dict(self._note_options.items())
         d.update(kwargs)
         d["show_volume"] = index % self.show_volume_per_note == 0
         return d

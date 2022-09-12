@@ -1,4 +1,4 @@
-name: fire-water-wind
+name: fire
 globals:
   start_bpm: 65
   duration_bpm: 65
