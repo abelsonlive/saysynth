@@ -1,6 +1,4 @@
-"""
-The Arp class enables melodic speech synthesis by mapping input text
-or phonemes onto a configurable arpeggiator.
+"""The Arp class enables melodic speech synthesis by mapping input text or phonemes onto a configurable arpeggiator.
 """
 import random
 from functools import cached_property

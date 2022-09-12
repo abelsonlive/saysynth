@@ -550,10 +550,7 @@ styles_opt = click.option(
     required=False,
     default="down",
     type=_handle_styles_opt,
-    help=(
-        "A list of styles/sorting algorithms to apply to the notes. "
-        f"This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
-    ),
+    help=f"A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
 )
 
 velocities_opt = click.option(
@@ -563,10 +560,7 @@ velocities_opt = click.option(
     default="100",
     show_default=True,
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help=(
-        "A list of velocities to apply to the notes, if this list is shorter "
-        "than the list of notes, a modulo lookup is performed.",
-    ),
+    help="A list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo lookup is performed.",
 )
 
 loops_opt = click.option(
@@ -613,7 +607,6 @@ beat_time_sig_opt = click.option(
     help="The time signature to use when calculating beat duration",
 )
 
-## note duration
 
 note_duration_opt = click.option(
     "-od",
@@ -723,7 +716,7 @@ text_opt = click.option(
     "--text",
     type=str,
     default=None,
-    help="Text to to use when selecting phonemes; the text to 'sing'",
+    help="Text to to use when selecting phonemes; the text to 'sing'"
 )
 """
 Text to to use when selecting phonemes; the text to 'sing'

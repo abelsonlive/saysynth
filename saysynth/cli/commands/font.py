@@ -73,4 +73,8 @@ def run(**kwargs):
 @segment_opts
 @say_opts
 def cli(**kwargs):
+    """
+    Given a scale and other parameters, generate a soundfont
+    of each note as an .aiff or .wav file.
+    """
     return run(**kwargs)

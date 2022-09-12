@@ -30,4 +30,7 @@ def run(**kwargs):
 @output_file_opt
 @say_opts
 def cli(**kwargs):
+    """
+    Generate an individual note.
+    """
     return run(**kwargs)

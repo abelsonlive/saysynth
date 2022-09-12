@@ -42,4 +42,7 @@ def run(**kwargs):
 )
 @say_opts
 def cli(**kwargs):
+    """
+    Generate a melody from a monophonic midi file.
+    """
     return run(**kwargs)
