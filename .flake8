@@ -1,0 +1,10 @@
+[flake8]
+exclude = .venv
+# E203: whitespace before ':'
+# E266: too many leading '#' for block comment
+# E501: line too long (82 > 79 characters)
+# W503: line break before binary operator
+# E402: module level import not at top of file
+ignore = E203,E266,E501,W503,E402
+max-line-length = 89
+max-complexity = 18

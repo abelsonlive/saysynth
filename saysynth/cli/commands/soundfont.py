@@ -1,64 +1,57 @@
 import os
 
 import click
-from midi_utils import ROOT_TO_MIDI, SCALES, midi_scale, midi_to_note, note_to_midi
+from midi_utils import (ROOT_TO_MIDI, SCALES, midi_scale, midi_to_note,
+                        note_to_midi)
 
 from saysynth import Note, utils
-from saysynth.cli.options import (
-    adsr_opts,
-    duration_opts,
-    group_options,
-    phoneme_opts,
-    say_opts,
-    segment_opts,
-    show_volume_opts,
-    velocity_opts,
-)
+from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
+                                  say_opts, segment_opts, show_volume_opts,
+                                  velocity_opts)
 from saysynth.constants import SAY_TUNE_TAG
 from saysynth.lib import say
 
 
-def run(**kwargs):
+def run(**kw):
     """
     Given a scale and other parameters, generate a soundfont
     of each note as an .aiff or .wav file.
     """
     # add note type to simplify function call
-    kwargs["type"] = "note"
+    kw["type"] = "note"
 
     # determine set of notes to generate
-    start_at = note_to_midi(kwargs["start_at"])
-    end_at = note_to_midi(kwargs["end_at"])
+    start_at = note_to_midi(kw["start_at"])
+    end_at = note_to_midi(kw["end_at"])
     scale = midi_scale(
-        key=kwargs["key"], scale=kwargs["scale"], min_note=start_at, max_note=end_at
+        key=kw["key"], scale=kw["scale"], min_note=start_at, max_note=end_at
     )
 
     # generate files for each note in the scale
     for midi in scale:
 
-        # add note type/midi not to simplify phoneme_text_from_note function call
-        kwargs["type"] = "note"
-        kwargs["midi"] = midi
-        kwargs["note"] = midi_to_note(midi)
+        kw["type"] = "note"
+        kw["midi"] = midi
+        kw["note"] = midi_to_note(midi)
 
         # generate audio output file name
         filepath = (
-            f"{kwargs['voice'].lower()}-{kwargs['rate']}-{midi:02d}.{kwargs['format']}"
+            f"{kw['voice'].lower()}-{kw['rate']}-{kw['note']}-{midi:02d}.{kw['format']}"
         )
         audio_output_file = os.path.join(
-            kwargs["output_dir"],
+            kw["output_dir"],
             filepath,
         )
         # generate input file of text
         input_file_name = utils.make_tempfile()
         with open(input_file_name, "w") as f:
-            f.write(f"{SAY_TUNE_TAG}\n{str(Note(**kwargs))}")
+            f.write(f"{SAY_TUNE_TAG}\n{str(Note(**kw))}")
         cmd = say.cmd(
             input_file=input_file_name,
-            voice=kwargs["voice"],
-            rate=kwargs["rate"],
+            voice=kw["voice"],
+            rate=kw["rate"],
             audio_output_file=audio_output_file,
-            **kwargs,
+            **kw,
         )
         say.run(cmd)
         if not os.path.exists(audio_output_file):
@@ -122,8 +115,8 @@ def run(**kwargs):
 @adsr_opts
 @segment_opts
 @say_opts
-def cli(**kwargs):
+def cli(**kw):
     """
     Generate a "soundfont" (one file per note) for use in a DAW / sampler.
     """
-    return run(**kwargs)
+    return run(**kw)
