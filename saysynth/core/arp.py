@@ -13,7 +13,6 @@ from .segment import Segment
 
 
 class Arp(SayObject):
-
     def __init__(
         self,
         text: Optional[str] = None,  # text to 'sing'

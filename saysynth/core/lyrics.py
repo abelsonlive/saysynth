@@ -11,7 +11,6 @@ from .word import Word
 
 
 class Lyrics(object):
-
     def __init__(self, text):
         self.text = text
 

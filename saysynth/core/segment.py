@@ -17,7 +17,6 @@ from ..utils import rescale
 
 
 class Segment(object):
-
     def __init__(
         self,
         note: Union[int, str],

@@ -19,7 +19,6 @@ from .segment import Segment
 
 
 class Note(SayObject):
-
     def __init__(
         self,
         note: Union[int, str] = "A3",

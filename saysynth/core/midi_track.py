@@ -15,7 +15,6 @@ from .segment import Segment
 
 
 class MidiTrack(SayObject):
-
     def __init__(
         self,
         midi_file: str,

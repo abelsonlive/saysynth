@@ -1,4 +1,3 @@
-
 """
 The `SayObject` class provides standard runtime
 functionality to monotonic features like `arp`,
@@ -12,7 +11,6 @@ from ..lib import say
 
 
 class SayObject(object):
-
     def klass_name(self):
         return self.__class__.__name__.title()
 

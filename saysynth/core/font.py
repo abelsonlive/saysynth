@@ -1,4 +1,3 @@
-
 """
 The Font class creates a list of `Notes` within a
 scale and writes them to separate files. This
@@ -12,7 +11,6 @@ from .note import Note
 
 
 class Font(object):
-
     def __init__(self, **kwargs):
         # add note type to simplify function call
         kwargs["type"] = "note"

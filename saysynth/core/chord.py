@@ -74,11 +74,7 @@ class Chord(object):
 
     def _get_audio_output_file_for_note(self, basefile, note: Note) -> str:
         fn = ".".join(basefile.split(".")[:-1])
-        ext = (
-            "aiff"
-            if "." not in basefile
-            else basefile.split(".")[-1]
-        )
+        ext = "aiff" if "." not in basefile else basefile.split(".")[-1]
         return f"{fn}-{note.name}.{ext}"
 
     def _get_cmd_for_note(self, note: Note):

@@ -716,7 +716,7 @@ text_opt = click.option(
     "--text",
     type=str,
     default=None,
-    help="Text to to use when selecting phonemes; the text to 'sing'"
+    help="Text to to use when selecting phonemes; the text to 'sing'",
 )
 """
 Text to to use when selecting phonemes; the text to 'sing'

@@ -7,7 +7,6 @@ from typing import List
 
 
 class Word(object):
-
     def __init__(self, text: str, syllables: int, phonemes: List[str]):
         self.text = text
         self.syllables = syllables
