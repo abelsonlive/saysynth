@@ -5,9 +5,6 @@ for use throughout all commands.
 **NOTE**: This documentation for this moduleis not rendered properly
 by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
-
-import os
-
 import click
 import yaml
 from midi_utils.arp import STYLES
@@ -41,7 +38,6 @@ def prepare_options_for_say(input_text: str, **kwargs):
         kwargs["voice"] = rp.split(":")[0].strip().title()
     kwargs["input_text"] = input_text
     kwargs["exec"] = True
-    kwargs.setdefault("parent_pid", os.getpid())
     return kwargs
 
 
@@ -681,7 +677,7 @@ seq_audio_devices_opt = click.option(
     "-ad",
     "--audio-devices",
     type=lambda x: [ad for ad in x.split(",") if ad],
-    help="When using `stop`, a comma-separated list of audio-devices to silence.",
+    help="A comma-separated list of audio-devices  to `play`, `start`, `stop`, or `render`",
 )
 seq_output_dir_opt = click.option(
     "-o",

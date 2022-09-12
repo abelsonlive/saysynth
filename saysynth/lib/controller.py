@@ -6,6 +6,8 @@ import signal
 from pathlib import Path
 from typing import List, Optional
 
+import click
+
 # where to log pids of of sequences
 # these will take the form of
 # ~/.saysynth/pid/{seq}.{track}.{pid}
@@ -135,3 +137,11 @@ def stop_child_pids(
             for path in _list_pid_file_paths(pid=pid):
                 path.unlink()
     rm_parent_pid(seq, track, ad, parent_pid)
+
+
+def handle_cli_options(command, **kwargs) -> dict:
+    parent_pid = os.getpid()
+    add_parent_pid('__sy__', command, kwargs.get('audio_device') or '', parent_pid)
+    click.echo(f'Starting {command} with pid: {parent_pid}')
+    kwargs['parent_pid'] = parent_pid
+    return kwargs

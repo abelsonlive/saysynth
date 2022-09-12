@@ -1,8 +1,6 @@
 """
-Generate an arpeggiated melody.
+Synthesize an arpeggiated melody.
 """
-import os
-
 import click
 from midi_utils import note_to_midi
 
@@ -43,9 +41,5 @@ def cli(**kwargs):
     """
     Generate an arpeggiated melody
     """
-    parent_pid = os.getpid()
-    ad = kwargs.get('audio_device', '')
-    controller.add_parent_pid('__sy__', 'arp', ad, parent_pid)
-    kwargs['parent_pid'] = parent_pid
-    click.echo(f'Starting `arp` with pid: {parent_pid}')
+    kwargs = controller.handle_cli('arp', **kwargs)
     return run(**kwargs)

@@ -1,9 +1,6 @@
 """
-Generate a polyphonic chord.
+Synthesize a polyphonic chord.
 """
-
-import os
-
 import click
 from midi_utils import note_to_midi
 
@@ -45,9 +42,5 @@ def cli(**kwargs):
     """
     Generate a polyphonic chord.
     """
-    parent_pid = os.getpid()
-    ad = kwargs.get('audio_device', '')
-    controller.add_parent_pid('__sy__', 'chord', ad, parent_pid)
-    kwargs['parent_pid'] = parent_pid
-    click.echo(f'Starting `chord` with pid: {parent_pid}')
+    kwargs = controller.handle_cli('chord', **kwargs)
     return run(**kwargs)

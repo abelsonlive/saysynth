@@ -1,9 +1,6 @@
 """
-Generate an individual note.
+Synthesize an individual note.
 """
-
-import os
-
 import click
 from midi_utils import note_to_midi
 
@@ -35,9 +32,5 @@ def cli(**kwargs):
     """
     Generate an individual note.
     """
-    parent_pid = os.getpid()
-    ad = kwargs.get('audio_device', '')
-    controller.add_parent_pid('__sy__', 'note', ad, parent_pid)
-    kwargs['parent_pid'] = parent_pid
-    click.echo(f'Starting `note` with pid: {parent_pid}')
+    kwargs = controller.handle_cli('note', **kwargs)
     return run(**kwargs)

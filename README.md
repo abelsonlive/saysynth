@@ -102,21 +102,24 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo for V1
 
-- [ ] (4) Write Class and CLI Documentation
-- [ ] (4) More unit tests
 - [ ] (5) Write New ReadMe
-- [ ] (2) Refactor Sequence/controller into a class.
+- [ ] (4) More unit tests
 - [ ] (2) Add more chords and fun things to `midi-utils`
+
 
 stretch:
 - [ ] (3) Fix off-by-one error in midi/arp
 - [ ] (2) what to log?
+- [ ] (5) DRY up controller usage
+- [ ] (2) Refactor Sequence into a class.
 
 out of scope:
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 
 done!
 
+- [x] (4) Write Class and CLI Documentation
+- [x] (3) Add stop functionality for all commands (namespace them under `arp` etc?)
 - [x] (3) Documentation Site with CI
 - [x] (4) Refactor core.py
 - [x] (6) Add text-to-speech in arp and midi commands
