@@ -301,7 +301,6 @@
 
     <center>
       <a href="/"><img src="https://assets.globally.ltd/saysynth/icon.png" width="80px"/></a>
-      <hr/>
     </center>
 
     ${extract_toc(module.docstring) if extract_module_toc_into_sidebar else ''}

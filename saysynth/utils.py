@@ -19,7 +19,8 @@ def frange(start, stop, by, sig_digits=5):
 
 def here(f, *args):
     """
-    Pass __file__ to get the current directory and *args to generate a filepath
+    Pass `__file__` to get the current directory and `*args` to generate a filepath relative
+    to the current directory.
     """
     return os.path.join(os.path.dirname(os.path.abspath(f)), *args)
 

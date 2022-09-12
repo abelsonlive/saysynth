@@ -2,9 +2,11 @@
 Generate a melody from a monophonic midi file.
 """
 
+import os
+
 import click
 
-from saysynth import MidiTrack
+from saysynth import MidiTrack, controller
 from saysynth.cli.options import (adsr_opts, group_options, phoneme_opts,
                                   randomize_velocity_opt, say_opts,
                                   segment_opts, show_volume_opts, start_opts,
@@ -45,4 +47,8 @@ def cli(**kwargs):
     """
     Generate a melody from a monophonic midi file.
     """
+    parent_pid = os.getpid()
+    ad = kwargs.get('audio_device', '')
+    controller.add_parent_pid('__sy__', 'midi', ad, parent_pid)
+    kwargs['parent_pid'] = parent_pid
     return run(**kwargs)

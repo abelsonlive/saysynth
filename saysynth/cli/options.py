@@ -1,6 +1,9 @@
 """
 The `saysynth.cli.options` module inlcudes shared `click.option` instances
 for use throughout all commands.
+
+**NOTE**: This documentation for this moduleis not rendered properly
+by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
 
 import os

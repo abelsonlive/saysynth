@@ -17,6 +17,10 @@ COMMAND_NAMES = [
 
 
 class SaySynthCLI(click.MultiCommand):
+    """
+    The SaySynthCLI dynamically loads functions from the
+    `saysynth.cli.commands` module.
+    """
     commands = COMMAND_NAMES
 
     def list_commands(self, ctx):
@@ -33,7 +37,7 @@ class SaySynthCLI(click.MultiCommand):
         return ns[COMMAND_METHOD]
 
 
-main = SaySynthCLI(help="Turn the `say` command into a synthesizer")
+main = SaySynthCLI(help="Generate music with Apple's `say` command.")
 
 if __name__ == "__main__":
     main()

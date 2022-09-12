@@ -12,6 +12,7 @@
 
   html {
     font-family: "Miller Text Reg";
+    font-size: .8em;
   }
 
   body {
@@ -45,7 +46,7 @@
   }
 
   #footer {
-    font-size: .75em;
+    font-size: .8em;
     padding: 5px 30px;
     border-top: 1px solid #ddd;
     text-align: right;
@@ -66,7 +67,7 @@
     line-height: 1.1em;
   }
   h2 {
-    font-size: 1.75em;
+    font-size: 1.8em;
     margin: 1em 0 .50em 0;
   }
   h3 {

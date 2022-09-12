@@ -1,5 +1,5 @@
 """
-A Python-wrapper for the `say` command.
+A Python-wrapper for Apple's [`say`](https://ss64.com/osx/say.html) command.
 """
 
 import os
@@ -99,7 +99,7 @@ def cmd(
 
     -v voice, --voice=voice
         Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in
-        the system, specify '?' as the voice name.
+        the system, specify "?" as the voice name.
 
     -r rate, --rate=rate
         Speech rate to be used, in words per minute.
@@ -117,7 +117,7 @@ def cmd(
     -a ID, --audio-device=ID
     -a name, --audio-device=name
         Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices,
-        specify '?' as the device name.
+        specify "?" as the device name.
 
     --progress
         Display a progress meter during synthesis.
@@ -145,8 +145,8 @@ def cmd(
     file format can be inferred from the extension, although generally some of the options below are required for finer grained control:
 
     --file-format=format
-        The format of the file to write (AIFF, caff, m4af, WAVE). Generally, it's easier to specify a suitable file extension for the output file. To obtain a list of
-        writable file formats, specify '?' as the format name.
+        The format of the file to write (AIFF, caff, m4af, WAVE). Generally, its easier to specify a suitable file extension for the output file. To obtain a list of
+        writable file formats, specify "?" as the format name.
 
     --data-format=format
         The format of the audio data to be stored. Formats other than linear PCM are specified by giving their format identifiers (aac, alac). Linear PCM formats are
@@ -171,7 +171,7 @@ def cmd(
         The number of channels. This will generally be of limited use, as most speech synthesizers produce mono audio only.
 
     --bit-rate=rate
-        The bit rate for formats like AAC. To obtain a list of valid bit rates, specify '?' as the rate. In practice, not all of these bit rates will be available for a
+        The bit rate for formats like AAC. To obtain a list of valid bit rates, specify "?" as the rate. In practice, not all of these bit rates will be available for a
         given format.
 
     --quality=quality
@@ -245,7 +245,6 @@ def run(args: Optional[List] = None, use_tempfile: bool = True, **kwargs):
     or by supplying the kwargs that `cmd` accepts
     """
     parent_pid = kwargs.pop("parent_pid", os.getpid())
-
     # write text as input file
     tempfile = None
     if kwargs.get("input_text"):
