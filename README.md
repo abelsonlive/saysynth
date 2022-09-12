@@ -104,10 +104,10 @@ You can see the full list of options via `sy seq --help`.
 - [ ] (4) More unit tests
 - [ ] (5) Write New ReadMe
 - [ ] (2) Refactor Sequence/controller into a class.
+- [ ] (2) Add more chords and fun things to `midi-utils`
 
 stretch:
 - [ ] (3) Fix off-by-one error in midi/arp
-
 - [ ] (2) what to log?
 
 out of scope:

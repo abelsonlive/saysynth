@@ -99,7 +99,7 @@ class Chord(object):
         """
         return [self._get_cmd_for_note(note) for note in self.notes]
 
-    def play(self) -> None:
+    def play(self, **kwargs) -> None:
         """
         Play each Note in the Chord in parallel.
         """
@@ -110,7 +110,7 @@ class Chord(object):
         Handle the execution of this Chord
         within the context of the CLI.
         """
-        chord = self.__init__(**kwargs)
+        chord = Chord(**kwargs)
         output_file = kwargs.get("output_file")
         if output_file:
             chord.write(output_file)

@@ -42,12 +42,16 @@ class SayObject(object):
         options = prepare_options_for_say(text, **say_options)
         say.run(**options)
 
+    @classmethod
+    def new(cls, **kwargs):
+        return cls(**kwargs)
+
     def cli(self, **kwargs) -> None:
         f"""
         Handle the execution of this {self.klass_name}
         within the context of the CLI.
         """
-        klass = self.__init__(**kwargs)
+        klass = self.new(**kwargs)
         output_file = kwargs.get("output_file")
         if output_file:
             klass.write(output_file)
