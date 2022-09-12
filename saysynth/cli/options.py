@@ -349,7 +349,7 @@ rate_opt = click.option(
     type=int,
     default=70,
     show_default=True,
-    help="Rate to speak at (see `man say`)"
+    help="Rate to speak at (see `man say`)",
 )
 voice_opt = click.option(
     "-v",
@@ -378,10 +378,7 @@ audio_device_opt = click.option(
     help="Name of the audio device to send the signal to",
 )
 networks_send_opt = click.option(
-    "-ns",
-    "--network-send",
-    type=str,
-    help="Network address to send the signal to"
+    "-ns", "--network-send", type=str, help="Network address to send the signal to"
 )
 stereo_opt = click.option(
     "-st",
@@ -405,11 +402,7 @@ sample_rate_opt = click.option(
     help="Sample rate of the signal (0:22050)",
 )
 quality_opt = click.option(
-    "-qu",
-    "--quality",
-    type=int,
-    default=127,
-    help="Quality of the signal (1:127)"
+    "-qu", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
 )
 progress_bar_opt = click.option(
     "-pg",
@@ -553,7 +546,7 @@ styles_opt = click.option(
     help=(
         "A list of styles/sorting algorithms to apply to the notes. "
         f"This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
-    )
+    ),
 )
 
 velocities_opt = click.option(
@@ -566,7 +559,7 @@ velocities_opt = click.option(
     help=(
         "A list of velocities to apply to the notes, if this list is shorter "
         "than the list of notes, a modulo lookup is performed.",
-    )
+    ),
 )
 
 loops_opt = click.option(
