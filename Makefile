@@ -15,11 +15,10 @@ doc:
 	rm -rf html/saysynth
 
 viewdoc:
-
 	cd public/ && python -m http.server 3030
 
 install:
-	pip install -r requirements-dev.txt
+	pip install -r requirements-dev.txt -r requirements.txt
 	pip install -e .
 
 stop:
