@@ -10,8 +10,8 @@ import click
 
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 """
-Where to child pids of parent processes.
-These will take the form of ~/.saysynth/pid/{seq}.{track}.{audio_device}.{parent_pid}
+Where to log child pids of parent processes.
+These will take the form of `~/.saysynth/pid/{seq}.{track}.{audio_device}.{parent_pid}`
 """
 
 
