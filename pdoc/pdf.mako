@@ -92,8 +92,7 @@ ${title(1, ('Namespace' if module.is_namespace else 'Module') + f' `{module.name
 ${module.docstring | to_md}
 
 % if submodules:
-${title(2, 'Sub-modules')}
-    % for m in submodules:
+${title(2, 'submodules:
 * [${m.name}](#${m.refname})
     % endfor
 % endif

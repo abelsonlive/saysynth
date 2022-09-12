@@ -18,9 +18,9 @@ class SayObject(object):
         raise NotImplementedError
 
     def to_say_text(self):
-        f"""
-        Render this {self.klass_name} as Apple SpeechSynthesis DSL text,
-        including the initial tag: {SAY_TUNE_TAG}
+        """
+        Render this object as Apple SpeechSynthesis DSL text,
+        including the initial [[TUNE]] tag.
         """
         return SAY_TUNE_TAG + "\n" + self.to_text()
 
@@ -33,8 +33,8 @@ class SayObject(object):
             f.write(self.to_say_text())
 
     def play(self, **say_options) -> None:
-        f"""
-        Play this {self.klass_name} and pass in additional options to `say.run`
+        """
+        Play this object and pass in additional options to `say.run`
         """
         text = self.to_say_text()
         options = prepare_options_for_say(text, **say_options)
@@ -42,11 +42,14 @@ class SayObject(object):
 
     @classmethod
     def new(cls, **kwargs):
+        """
+        Instantiate this object.
+        """
         return cls(**kwargs)
 
     def cli(self, **kwargs) -> None:
-        f"""
-        Handle the execution of this {self.klass_name}
+        """
+        Handle the execution of this object
         within the context of the CLI.
         """
         klass = self.new(**kwargs)

@@ -102,7 +102,7 @@ ${module.docstring}
 
 
 % if submodules:
-Sub-modules
+submodules
 -----------
     % for m in submodules:
 * ${m.name}
