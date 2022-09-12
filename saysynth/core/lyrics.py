@@ -11,11 +11,6 @@ from .word import Word
 
 
 class Lyrics(object):
-    """
-    The Lyric class enables "singing"-like speech synthesis
-    by translating input text into a list of phonemes which can
-    mapped onto musical passages through other `saysynth` functions.
-    """
 
     def __init__(self, text):
         self.text = text

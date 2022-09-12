@@ -8,7 +8,8 @@ from midi_utils import note_to_midi
 from saysynth import Chord
 from saysynth.cli.options import (adsr_opts, chord_opts, duration_opts,
                                   phoneme_opts, say_opts, segment_opts,
-                                  show_volume_opts, start_opts, velocity_opts)
+                                  show_volume_opts, start_opts, text_opt,
+                                  velocity_opts)
 
 # # # # #
 # Chord #
@@ -21,23 +22,12 @@ def run(**kwargs):
     """
     # generate chord
     chord = Chord(**kwargs)
-    # handle writing text to multiple files
-    output_file = kwargs.pop("output_file", None)
-    if output_file:
-        chord.write(output_file)
-    else:
-        chord.play()
+    chord.cli(**kwargs)
 
 
 @click.command()
 @click.argument("root", type=note_to_midi, default="A2")
-@click.option(
-    "-tx",
-    "--text",
-    type=str,
-    default=None,
-    help="Text to 'sing', or to use when selecting phonemes.",
-)
+@text_opt
 @chord_opts
 @start_opts
 @duration_opts

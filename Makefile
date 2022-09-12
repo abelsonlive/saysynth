@@ -6,9 +6,6 @@ test:
 	pytest -vv
 	./scripts/test_cli.sh
 
-lint:
-	black saysynth/*.py saysynth/*/*.py scripts/*.py tests/*.py *.py
-
 doc:
 	rm -rf public/ || true
 	pdoc --html saysynth/ --force --template-dir pdoc/ -o public/

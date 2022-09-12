@@ -9,22 +9,16 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 from midi_utils import ADSR, midi_to_note, note_to_midi
 
-from ..cli.options import prepare_options_for_say
 from ..constants import (SAY_ALL_PHONEMES, SAY_PHONEME_CLASSES,
                          SAY_PHONEME_VOICE_CLASSES, SAY_SEGMENT_MAX_DURATION,
-                         SAY_SEGMENT_SILENCE_DURATION, SAY_TUNE_TAG,
-                         SAY_TUNED_VOICES)
-from ..lib import say
+                         SAY_SEGMENT_SILENCE_DURATION, SAY_TUNED_VOICES)
 from ..utils import bpm_to_time, frange
+from .base import SayObject
 from .lyrics import Lyrics
 from .segment import Segment
 
 
-class Note(object):
-    """
-    The Note class creates a list of `Segment` with configurable
-    duration, pitch, phonemes, and volume envelope.
-    """
+class Note(SayObject):
 
     def __init__(
         self,
@@ -255,29 +249,3 @@ class Note(object):
         Render this Note as Apple SpeechSynthesis DSL text.
         """
         return "\n".join([s.to_text() for s in self.segments])
-
-    def to_say_text(self):
-        f"""
-        Render this Note as Apple SpeechSynthesis DSL text,
-        including the initial tag: {SAY_TUNE_TAG}
-        """
-        return SAY_TUNE_TAG + "\n" + self.to_text()
-
-    def __eq__(self, other):
-        return self.to_text() == other.to_text()
-
-    def write(self, output_file):
-        """
-        Render this Note as Apple SpeechSynthesis DSL text,
-        and write it to an output file
-        """
-        with open(output_file, "w") as f:
-            f.write(self.to_say_text())
-
-    def play(self, **say_options) -> None:
-        """
-        Play this Note and pass in additional options to `say.run`
-        """
-        text = self.to_say_text()
-        options = prepare_options_for_say(text, **say_options)
-        say.run(**options)

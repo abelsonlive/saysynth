@@ -2,56 +2,18 @@
 Given a scale and other parameters, generate a soundfont
 of each note as an .aiff or .wav file.
 """
-import os
-
 import click
-from midi_utils import (ROOT_TO_MIDI, SCALES, midi_scale, midi_to_note,
-                        note_to_midi)
+from midi_utils import ROOT_TO_MIDI, SCALES
 
-from saysynth import Note
+from saysynth import Font
 from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
                                   say_opts, segment_opts, show_volume_opts,
-                                  velocity_opts)
+                                  text_opt, velocity_opts)
 
 
 def run(**kwargs):
-    # add note type to simplify function call
-    kwargs["type"] = "note"
-
-    # determine set of notes to generate
-    start_at = note_to_midi(kwargs["start_at"])
-    end_at = note_to_midi(kwargs["end_at"])
-    scale = midi_scale(
-        key=kwargs["key"], scale=kwargs["scale"], min_note=start_at, max_note=end_at
-    )
-
-    # generate files for each note in the scale
-    for midi in scale:
-
-        kwargs["type"] = "note"
-        kwargs["midi"] = midi
-        kwargs["note"] = midi_to_note(midi)
-
-        # generate audio output file name
-        filepath = (
-            f"{kwargs['voice'].lower()}-{kwargs['rate']}-"
-            f"{kwargs['note']}-{midi:02d}.{kwargs['format']}"
-        )
-        audio_output_file = os.path.join(
-            kwargs["output_dir"],
-            filepath,
-        )
-        # generate input file of text
-        note = Note(**kwargs)
-        note.play(
-            voice=kwargs["voice"],
-            rate=kwargs["rate"],
-            audio_output_file=audio_output_file,
-        )
-        if not os.path.exists(audio_output_file):
-            raise RuntimeError(
-                f"File {audio_output_file} was not successfully created"
-            )
+    font = Font(**kwargs)
+    font.play(**kwargs)
 
 
 @click.command()
@@ -104,13 +66,11 @@ def run(**kwargs):
 )
 @duration_opts
 @phoneme_opts
+@text_opt
 @velocity_opts
 @show_volume_opts
 @adsr_opts
 @segment_opts
 @say_opts
 def cli(**kwargs):
-    """
-    Generate a "soundfont" (one file per note) for use in a DAW / sampler.
-    """
     return run(**kwargs)

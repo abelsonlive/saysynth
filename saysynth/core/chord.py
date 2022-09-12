@@ -87,3 +87,15 @@ class Chord(object):
                 cmd_kwargs["audio_output_file"] = f"{fn}-{note.name}.{ext}"
             commands.append(cmd_kwargs)
         say.spawn(commands)
+
+    def cli(self, **kwargs) -> None:
+        """
+        Handle the execution of this Chord
+        within the context of the CLI.
+        """
+        this = self.__init__(**kwargs)
+        output_file = kwargs.get("output_file")
+        if output_file:
+            this.write(output_file)
+        else:
+            this.play(**kwargs)

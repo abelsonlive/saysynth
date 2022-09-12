@@ -5,20 +5,16 @@ a midi file into Apple's SpeechSynthesis DSL
 from functools import cached_property
 from typing import List, Optional, Union
 
-from ..cli.options import prepare_options_for_say
-from ..constants import SAY_SEGMENT_SILENCE_DURATION, SAY_TUNE_TAG
-from ..lib import midi, say
+from ..constants import SAY_SEGMENT_SILENCE_DURATION
+from ..lib import midi
 from ..utils import bpm_to_time, frange
+from .base import SayObject
 from .lyrics import Lyrics
 from .note import Note
 from .segment import Segment
 
 
-class MidiTrack(object):
-    """
-    The MidiTrack class enables the translation notes in
-    a midi file into Apple's SpeechSynthesis DSL
-    """
+class MidiTrack(SayObject):
 
     def __init__(
         self,
@@ -124,28 +120,5 @@ class MidiTrack(object):
         note_texts = (n.to_text() for n in self.notes)
         return self._start_text + "\n" + "\n".join(note_texts)
 
-    def to_say_text(self):
-        f"""
-        Render this MidiTrack as Apple SpeechSynthesis DSL text,
-        including the initial tag: {SAY_TUNE_TAG}
-        """
-        return SAY_TUNE_TAG + "\n" + self.to_text()
-
     def __repr__(self):
         return f"<MidiTrack {self.midi_file}>"
-
-    def write(self, output_file) -> None:
-        """
-        Render this MidiTrack as Apple SpeechSynthesis DSL text,
-        and write it to an output file
-        """
-        with open(output_file, "w") as f:
-            f.write(self.to_say_text())
-
-    def play(self, **say_options) -> None:
-        """
-        Play this MidiTrack and pass in additional options to `say.run`
-        """
-        text = self.to_say_text()
-        options = prepare_options_for_say(text, **say_options)
-        say.run(**options)

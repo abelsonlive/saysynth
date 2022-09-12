@@ -433,6 +433,13 @@ bg_color_opt = click.option(
     help="The background color to use when displaying highlighted text",
 )
 
+output_file_opt = click.option(
+    "-o",
+    "--output-file",
+    type=str,
+    help="A filepath to write the generated text to",
+)
+
 
 say_opts = group_options(
     exec_opt,
@@ -707,3 +714,14 @@ seq_opts = group_options(
     seq_output_dir_opt,
     seq_config_overrides_opt,
 )
+
+text_opt = click.option(
+    "-tx",
+    "--text",
+    type=str,
+    default=None,
+    help="Text to to use when selecting phonemes; the text to 'sing'",
+)
+"""
+Text to to use when selecting phonemes; the text to 'sing'
+"""

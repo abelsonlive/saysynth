@@ -7,10 +7,6 @@ from typing import List
 
 
 class Word(object):
-    """
-    The Word class contains info on the text, number of syllables,
-    and list of phonemes in a word. It's used in the `Lyric` class.
-    """
 
     def __init__(self, text: str, syllables: int, phonemes: List[str]):
         self.text = text

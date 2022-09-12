@@ -4,6 +4,7 @@ in Apple SpeechSynthesis DSL.
 """
 from .arp import Arp  # noqa: F401
 from .chord import Chord  # noqa: F401
+from .font import Font  # noqa: F401
 from .lyrics import Lyrics  # noqa: F401
 from .midi_track import MidiTrack  # noqa: F401
 from .note import Note  # noqa: F401

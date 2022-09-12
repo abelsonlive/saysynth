@@ -2,6 +2,6 @@
 .. include:: ../README.md
 """
 
-from .core import (Arp, Chord, Lyrics, MidiTrack, Note, Segment,  # noqa: F401
-                   Word)
+from .core import (Arp, Chord, Font, Lyrics, MidiTrack, Note,  # noqa: F401
+                   Segment, Word)
 from .lib import midi, say  # noqa: F401
