@@ -5,7 +5,7 @@ so they can be dynamically stopped.
 import os
 import signal
 from pathlib import Path
-from typing import Optional, List
+from typing import List, Optional
 
 # where to log pids of of sequences
 # these will take the form of
@@ -15,7 +15,7 @@ SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 
 def _read_pid_file(path: str) -> List[int]:
     with open(path, "r") as f:
-        return list([int(l.strip()) for l in f.readlines()])
+        return list([int(line.strip()) for line in f.readlines()])
 
 
 def _append_pid_file(path: str, pid: int) -> None:
@@ -119,6 +119,9 @@ def lookup_pids(
 def stop_child_pids(
     seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None
 ) -> None:
+    """
+    Stop all the child pids of a parent.
+    """
     pids = lookup_child_pids(seq, track, ad)
     for pid in pids:
         try:

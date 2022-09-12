@@ -10,6 +10,10 @@
     display: flex !important;
   }
 
+  html {
+    font-family: "Miller Text Reg";
+  }
+
   body {
     line-height: 1.5em;
   }

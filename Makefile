@@ -10,7 +10,7 @@ lint:
 
 doc:
 	rm -rf public/ || true
-	pdoc --html saysynth/ --force --template-dir template/ -o public/
+	pdoc --html saysynth/ --force --template-dir pdoc/ -o public/
 	mv public/saysynth/* public/
 	rm -rf html/saysynth
 

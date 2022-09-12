@@ -1,3 +1,6 @@
+"""
+Stop all currently running `say` processes.
+"""
 import os
 
 import click

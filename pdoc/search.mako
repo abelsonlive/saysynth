@@ -35,9 +35,6 @@
     <h3 id="search-status"></h3>
     <ul id="search-results"></ul>
 </main>
-<footer>
-    <p>Search results provided by <a href="https://lunrjs.com">Lunr.js</a></p>
-</footer>
 
 <script src="index.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.8/lunr.min.js" integrity="sha512-HiJdkRySzXhiUcX2VweXaiy8yeY212ep/j51zR/z5IPCX4ZUOxaf6naJ/0dQL/2l+ZL+B9in/u4nT8QJZ/3mig==" crossorigin></script>

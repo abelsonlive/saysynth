@@ -1,3 +1,6 @@
+"""
+Print the current version of `saysynth` to the console.
+"""
 import click
 
 from saysynth import VERSION

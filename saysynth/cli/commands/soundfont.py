@@ -1,3 +1,7 @@
+"""
+Given a scale and other parameters, generate a soundfont
+of each note as an .aiff or .wav file.
+"""
 import os
 
 import click
@@ -13,10 +17,6 @@ from saysynth.lib import say
 
 
 def run(**kw):
-    """
-    Given a scale and other parameters, generate a soundfont
-    of each note as an .aiff or .wav file.
-    """
     # add note type to simplify function call
     kw["type"] = "note"
 
