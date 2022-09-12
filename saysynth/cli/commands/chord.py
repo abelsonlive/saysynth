@@ -42,5 +42,5 @@ def cli(**kwargs):
     """
     Generate a polyphonic chord.
     """
-    kwargs = controller.handle_cli('chord', **kwargs)
+    kwargs = controller.handle_cli_options('chord', **kwargs)
     return run(**kwargs)

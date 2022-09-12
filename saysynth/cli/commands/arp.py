@@ -41,5 +41,5 @@ def cli(**kwargs):
     """
     Generate an arpeggiated melody
     """
-    kwargs = controller.handle_cli('arp', **kwargs)
+    kwargs = controller.handle_cli_options('arp', **kwargs)
     return run(**kwargs)
