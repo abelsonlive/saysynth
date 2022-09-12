@@ -299,7 +299,11 @@
       <%include file="_lunr_search.inc.mako"/>
     % endif
 
-    <h1><a href="/"><img src="https://assets.globally.ltd/saysynth/icon.png" width="30px"></img></a></h1>
+    <center>
+      <a href="/"><img src="https://assets.globally.ltd/saysynth/icon.png" width="80px"/></a>
+      <hr/>
+    </center>
+
     ${extract_toc(module.docstring) if extract_module_toc_into_sidebar else ''}
     <ul id="index">
     % if supermodule:
