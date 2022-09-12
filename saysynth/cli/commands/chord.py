@@ -6,17 +6,9 @@ import click
 from midi_utils import note_to_midi
 
 from saysynth import Chord
-from saysynth.cli.options import (
-    adsr_opts,
-    chord_opts,
-    duration_opts,
-    phoneme_opts,
-    say_opts,
-    segment_opts,
-    show_volume_opts,
-    start_opts,
-    velocity_opts,
-)
+from saysynth.cli.options import (adsr_opts, chord_opts, duration_opts,
+                                  phoneme_opts, say_opts, segment_opts,
+                                  show_volume_opts, start_opts, velocity_opts)
 
 # # # # #
 # Chord #
@@ -44,7 +36,7 @@ def run(**kwargs):
     "--text",
     type=str,
     default=None,
-    help="Text to 'sing', e.g. to use when selecting phonemes.",
+    help="Text to 'sing', or to use when selecting phonemes.",
 )
 @chord_opts
 @start_opts

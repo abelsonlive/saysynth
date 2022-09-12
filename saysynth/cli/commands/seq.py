@@ -11,6 +11,7 @@ import click
 import yaml
 
 from saysynth.cli.commands import arp, chord, midi, note
+from saysynth.cli.options import seq_command_arg, seq_opts
 from saysynth.lib import controller
 
 
@@ -111,24 +112,9 @@ def run_track_func(item):
 
 
 @click.command()
-@click.argument(
-    "command", type=click.Choice(["play", "start", "stop", "render"]), required=True
-)
+@seq_command_arg
 @click.argument("base_config", type=click.File(), required=False)
-@click.option(
-    "-t", "--tracks", type=lambda x: [track for track in x.split(",") if track]
-)
-@click.option(
-    "-ad", "--audio-devices", type=lambda x: [ad for ad in x.split(",") if ad]
-)
-@click.option("-o", "--output-dir", type=str, default="./")
-@click.option(
-    "-c",
-    "--config-overrides",
-    type=lambda x: yaml.safe_load(x),
-    default="{}",
-    help="Override global and track configurations at runtime",
-)
+@seq_opts
 def cli(**kwargs):
     """
     Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks via yaml configuration.

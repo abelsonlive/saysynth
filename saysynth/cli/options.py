@@ -6,19 +6,15 @@ for use throughout all commands.
 import os
 
 import click
+import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
-from saysynth.constants import (
-    SAY_COLORS,
-    SAY_EMPHASIS,
-    SAY_PHONEME_CLASSES,
-    SAY_SEGMENT_MAX_DURATION,
-    SAY_SHOW_VOLUME_PER_NOTE,
-    SAY_SHOW_VOLUME_PER_SEGMENT,
-    SAY_TUNED_VOICES,
-    SAY_VOLUME_RANGE,
-)
+from saysynth.constants import (SAY_COLORS, SAY_EMPHASIS, SAY_PHONEME_CLASSES,
+                                SAY_SEGMENT_MAX_DURATION,
+                                SAY_SHOW_VOLUME_PER_NOTE,
+                                SAY_SHOW_VOLUME_PER_SEGMENT, SAY_TUNED_VOICES,
+                                SAY_VOLUME_RANGE)
 
 
 def group_options(*options):
@@ -31,6 +27,9 @@ def group_options(*options):
 
 
 def prepare_options_for_say(input_text: str, **kwargs):
+    """
+    TODO: Get rid fo this / move to `saysynth.lib.say`?
+    """
     # handle some param edge cases
     rp = kwargs.get("randomize_phoneme")
     # for convenience, set the voice option to the one specified
@@ -81,8 +80,9 @@ time_sig_opt = click.option(
 )
 
 duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
-
-# Phoneme Options
+"""
+CLI options for controlling note duration.
+"""
 
 phoneme_opt = click.option(
     "-p",
@@ -109,6 +109,9 @@ phoneme_opts = group_options(
     phoneme_opt,
     randomize_phoneme_opt,
 )
+"""
+CLI options for controlling phonemes.
+"""
 
 # Start Options
 
@@ -159,6 +162,9 @@ start_opts = group_options(
     start_count_opt,
     start_time_sig_opt,
 )
+"""
+CLI options for adding silence to the beginning of a musical passage.
+"""
 
 
 # Segment Options
@@ -211,6 +217,9 @@ segment_opts = group_options(
     segment_count_opt,
     segment_time_sig_opt,
 )
+"""
+CLI options for controlling segment generation.
+"""
 
 # Velocity Options
 
@@ -255,9 +264,9 @@ velocity_opts = group_options(
     volume_range_opt,
     randomize_velocity_opt,
 )
-
-# Show Volume Opts
-
+"""
+CLI options for controlling velocities
+"""
 
 show_volume_per_segment_opt = click.option(
     "-vps",
@@ -279,9 +288,9 @@ show_volume_per_note_opt = click.option(
 
 
 show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
-
-
-# ADSR Options
+"""
+CLI options for adjusting the granularity of volume envelopes.
+"""
 
 attack_opt = click.option(
     "-at",
@@ -321,6 +330,9 @@ adsr_opts = group_options(
     sustain_opt,
     release_opt,
 )
+"""
+CLI options for ADSR functionality.
+"""
 
 # Say Options
 exec_opt = click.option(
@@ -433,6 +445,9 @@ say_opts = group_options(
     text_color_opt,
     bg_color_opt,
 )
+"""
+CLI options for `say`
+"""
 
 # Chord Options
 
@@ -484,7 +499,9 @@ chord_opts = group_options(
     chord_inversions_opt,
     chord_stack_opt,
 )
-
+"""
+CLI options for handling chords (`sy arp` + `sy chord`)
+"""
 # Arp Options
 
 #
@@ -630,4 +647,52 @@ arp_opts = group_options(
     note_bpm_opt,
     note_count_opt,
     note_time_sig_opt,
+)
+"""
+CLI options specific to `sy arp`.
+"""
+
+seq_tracks_opt = click.option(
+    "-t",
+    "--tracks",
+    type=lambda x: [track for track in x.split(",") if track],
+    help="A comma-separated list of track names to `play`, `start`, `stop`, or `render`",
+)
+seq_audio_devices_opt = click.option(
+    "-ad",
+    "--audio-devices",
+    type=lambda x: [ad for ad in x.split(",") if ad],
+    help="When using `stop`, a comma-separated list of audio-devices to silence.",
+)
+seq_output_dir_opt = click.option(
+    "-o",
+    "--output-dir",
+    type=str,
+    default="./",
+    help="When using `render`, the directory to write audio files of sequence's individual tracks into.",
+)
+seq_config_overrides_opt = click.option(
+    "-c",
+    "--config-overrides",
+    type=lambda x: yaml.safe_load(x),
+    default="{}",
+    help="""
+    Override global and track-level configurations at runtime
+    by passing in yaml-formatted configurations,
+    eg: `-c '{"foo":"bar"}'`.
+    These configurations can be specified at the track-level
+    by nesting them under the track name,
+    eg: `-c '{"track":{"foo":"bar"}}'`.
+    """,
+)
+seq_command_arg = click.argument(
+    "command",
+    type=click.Choice(["play", "start", "stop", "render"]),
+    required=True,
+)
+seq_opts = group_options(
+    seq_tracks_opt,
+    seq_audio_devices_opt,
+    seq_output_dir_opt,
+    seq_config_overrides_opt,
 )
