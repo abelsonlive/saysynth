@@ -100,8 +100,10 @@ You can see the full list of options via `sy seq --help`.
 
 ## todo for V1
 
-- [ ] (6) Documentation Site
-- [ ] (6) More unit tests
+- [x] (3) Documentation Site with CI
+- [ ] (4) Write Class and CLI Documentation
+- [ ] (4) Refactor core.py 
+- [ ] (4) More unit tests
 
 stretch:
 - [ ] (3) Fix off-by-one error in midi/arp
