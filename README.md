@@ -6,9 +6,8 @@ Sounds like this:
 
 <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1231627354&color=%23ffffff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/abelsonlive" title="brian abelson" target="_blank" style="color: #cccccc; text-decoration: none;">brian abelson</a> · <a href="https://soundcloud.com/abelsonlive/saymidi-example" title="saymidi example" target="_blank" style="color: #cccccc; text-decoration: none;">saysynth example</a></div>
 
-------------------------------------------
-
 ## about
+<hr/>
 
 `saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Nearly 30 years ago, Apple first demonstrated a "Talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
 
@@ -18,6 +17,7 @@ Sounds like this:
 At some point in this feature's development, the ability
 
 ## how it works
+<hr/>
 
 `saysynth` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
 
@@ -31,6 +31,7 @@ Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 
 
 ## usage
+<hr/>
 
 ### installation
 `saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
@@ -40,7 +41,7 @@ that path by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
 
 To install via `pypi` run:
 
-```
+```shell
 pip install saysynth
 ```
 
@@ -50,13 +51,13 @@ pip install saysynth
 
 To install via `git` for local development:
 
-* clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
-* create a virtualenv: `cd saysynth && python -m venv .venv`
-* activate it: `source .venv/bin/activate`
-* install the lib `pip install -e . `
+  * clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
+  * create a virtualenv: `cd saysynth && python -m venv .venv`
+  * activate it: `source .venv/bin/activate`
+  * install the lib `pip install -e . `
 
 ### `sy`
-
+<hr/>
 `saysynth` is primarily designed to be used via it's comamnd-line interface (`sy` for short).
 
 You can view all commands (and their corresponding docs) by runnings `sy --help`:
@@ -81,54 +82,60 @@ Commands:
   version  Print the current version of `saysynth` to the console.
 ```
 
-#### `sy arp`
+#### **`sy arp`**
+<hr/>
+`sy arp` accepts a chord root (eg: C3), chord name, and list of styles to generate a melodic, arpeggiated sequence of speech synthesis.
 
-`sy arp`
+_example_:
 
-**example**
+```shell
+sy arp E0 -cn 0,3,5,7,9,12,14  -bb 160 -bc 1/16 -nb 160 -sl 'random_shuffle,random_octaves' -p m -vl 127 -l 300 -vpn 5 -vps 5 -x --text '. EY SEE EY BEE .' -sb 160 -sc 1/32
+```
 
-#### `sy chord`
+You can see the full list of options via `sy arp --help`.
 
+#### **`sy chord`**
+<hr/>
 `sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other paremeters to spawn multiple `say` commands that generate a polyphonic chord.
 
-**example**
+_example_:
 
-```
+```shell
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
 ```
 
 You can see the full list of options via `sy chord --help`.
 
-#### `sy demo`
-
+#### **`sy demo`**
+<hr/>
 `sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [bandcamp](https://buy.globally.ltd).
 
-**example**
+_example_:
 
-```
+```shell
 sy demo play fire
 ```
 
 You can see the full list of options via `sy demo --help`.
 
-#### `sy font`
-
+#### **`sy font`**
+<hr/>
 `sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual soundfiles, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
 
-**example**
+_example_:
 
-```
+```shell
 sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v Fred -od tmp/ -f aiff --phoneme=m -d 1000 -rv 40 120
 ```
 
 You can see the full list of options via `sy font --help`.
 
-#### `sy midi`
-
+#### **`sy midi`**
+<hr/>
 `sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. (In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.) `sy midi` then maps the notes in the midi file onto pitched phonemes
 
 
-**example**
+_example_:
 
 **NOTE**: you must clone this repository and run this example from the root directory.
 
@@ -138,11 +145,11 @@ sy midi examples/arp.mid --phoneme m | say -v Fred
 
 You can see the full list of options via `sy midi --help`.
 
-#### `sy note`
-
+#### **`sy note`**
+<hr/>
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
-**example**
+_example_:
 
 ```
 sy note D#3 -rp Fred:drone | say -v Fred &
@@ -150,8 +157,8 @@ sy note D#3 -rp Fred:drone | say -v Fred &
 
 You can see the full list of options via `sy note --help`.
 
-#### `sy seq`
-
+#### **`sy seq`**
+<hr/>
 `sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed. Each commond
 
 The `yaml` file might look something like this:
@@ -176,7 +183,7 @@ tracks: # list of tracks / configurations
       root: F#3
 ```
 
-**example**
+_example_:
 
 ```
 sy seq play examples/sequence.yml
@@ -185,11 +192,11 @@ sy seq play examples/sequence.yml
 
 You can see the full list of options via `sy seq --help`.
 
-#### `sy stop`
-
+#### **`sy stop`**
+<hr/>
 `sy stop` allows you to stop any track (and its children) via a `pid`. You can also pass in `all` to stop all running tracks.
 
-**example**
+_example_:
 
 ```shell
 sy note D#3 -rp Fred:drone  -x
@@ -198,11 +205,11 @@ echo "stopping note now!"
 sy stop all
 ```
 
-#### `sy version`
-
+#### **`sy version`**
+<hr/>
 `sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
 
-**example**
+_example_:
 
 ```
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
