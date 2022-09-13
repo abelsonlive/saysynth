@@ -1,6 +1,8 @@
 ----------------------------
 
-Generate music with Apple's `say` command. Sounds like this:
+Generate music with Apple's `say` command.
+
+Sounds like this:
 
 <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1231627354&color=%23ffffff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/abelsonlive" title="brian abelson" target="_blank" style="color: #cccccc; text-decoration: none;">brian abelson</a> · <a href="https://soundcloud.com/abelsonlive/saymidi-example" title="saymidi example" target="_blank" style="color: #cccccc; text-decoration: none;">saysynth example</a></div>
 
@@ -12,6 +14,7 @@ Generate music with Apple's `say` command. Sounds like this:
 
 <center><iframe width="90%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
+At some point in this feature's development, the ability
 
 ## usage
 
@@ -57,6 +60,11 @@ Commands:
   seq      Play a sequence of `chord`, `midi`, `note`, and/or `arp`...
   ```
 
+#### `sy arp`
+
+`sy arp`
+
+##### example
 
 #### `sy chord`
 
@@ -70,17 +78,11 @@ sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0
 
 You can see the full list of options via `sy chord --help`.
 
-#### `sy version`
+#### `sy font`
 
-`sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
+`sy font`
 
 ##### example
-
-```
-sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
-```
-
-You can see the full list of options via `sy chord --help`.
 
 
 #### `sy midi`
@@ -113,13 +115,14 @@ You can see the full list of options via `sy midi --help`.
 
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
-Example:
+##### example
 
 ```
 sy note D#3 -rp Fred:drone | say -v Fred &
 ```
 
 You can see the full list of options via `sy note --help`.
+
 
 
 #### `sy seq`
@@ -145,13 +148,31 @@ tracks:
       duration_bpm: 80
 ```
 
-Example:
+##### example
 
 ```
 sy seq examples/sequence.yml
 ```
 
 You can see the full list of options via `sy seq --help`.
+
+#### `sy stop`
+
+`sy stop`
+
+##### example
+
+#### `sy version`
+
+`sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
+
+##### example
+
+```
+sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+```
+
+You can see the full list of options via `sy chord --help`.
 
 
 ### `api`

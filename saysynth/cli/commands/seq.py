@@ -121,6 +121,7 @@ def run_track_func(item):
 @seq_opts
 def cli(**kwargs):
     """
-    Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks via yaml configuration.
+    Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks
+    via yaml configuration.
     """
     run(**kwargs)
