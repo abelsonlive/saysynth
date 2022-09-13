@@ -12,84 +12,14 @@ Sounds like this:
 
 `saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Nearly 30 years ago, Apple first demonstrated a "Talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
 
-<center><iframe width="90%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+<center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+
 
 At some point in this feature's development, the ability
 
-## usage
+## how it works
 
-### installation
-`saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`, though you can override
-that by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
-
-#### pypi
-
-To install via `pypi` run: `pip install saysynth`
-
-**NOTE**: `saysynth` is in active development, so the API is likely to change. I'll follow [semantic versioning standards](https://semver.org/).
-
-#### local development
-
-To install via `git` for local development:
-* clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
-* create a virtualenv: `cd saysynth && python -m venv .venv`
-* activate it: `source .venv/bin/activate`
-* install the lib `pip install -e . `
-
-### `sy`
-
-`saysynth` is designed be primarily used via it's comamnd-line interface (`sy` for short). You can view all commands (and their corresponding docs) by runnings `sy --help`.
-
-```bash
-Usage: sy [OPTIONS] COMMAND [ARGS]...
-
-  Generate music with Apple's `say` command.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  chord    Generate a polyphonic chord.
-  version  Print the current version of `saysynth` to the console.
-  midi     Generate a melody from a monophonic midi file.
-  stop     Stop currently running `saysynth` processes by passing in the...
-  font     Given a scale and other parameters, generate a soundfont of...
-  arp      Generate an arpeggiated melody
-  demo     Play a built-in demo.
-  note     Generate an individual note.
-  seq      Play a sequence of `chord`, `midi`, `note`, and/or `arp`...
-  ```
-
-#### `sy arp`
-
-`sy arp`
-
-##### example
-
-#### `sy chord`
-
-`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
-
-##### example
-
-```
-sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
-```
-
-You can see the full list of options via `sy chord --help`.
-
-#### `sy font`
-
-`sy font`
-
-##### example
-
-
-#### `sy midi`
-
-`sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.
-
-`sy midi` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
+`saysynth` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
 
 The syntax for these pitch contours looks something like this:
 
@@ -99,15 +29,112 @@ AA {D 120; P 176.9:0 171.4:22 161.7:61}
 
 Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` signifies the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in pairs of frequnect and percentage duration. (For now, `sy midi` only generates flat pitch contours for each phoneme).
 
-##### example
 
-Here's a simple example of `sy midi` that pipes its output to the `say command`: (**NOTE**: The only `say` voices which accept pitch contours are `Fred`, `Alex` and `Victoria`)
+## usage
+
+### installation
+`saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
+that path by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
+
+#### pypi
+
+To install via `pypi` run:
+
+```
+pip install saysynth
+```
+
+**NOTE**: `saysynth` is in active development, so the API is likely to change. I'll follow [semantic versioning standards](https://semver.org/).
+
+#### local development
+
+To install via `git` for local development:
+
+* clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
+* create a virtualenv: `cd saysynth && python -m venv .venv`
+* activate it: `source .venv/bin/activate`
+* install the lib `pip install -e . `
+
+### `sy`
+
+`saysynth` is primarily designed to be used via it's comamnd-line interface (`sy` for short).
+
+You can view all commands (and their corresponding docs) by runnings `sy --help`:
+
+```bash
+Usage: sy [OPTIONS] COMMAND [ARGS]...
+
+  Generate music with the `say` command.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  arp      Generate an arpeggiated melody
+  chord    Generate a polyphonic chord.
+  demo     Play a built-in demo.
+  font     Given a scale and other parameters, generate a soundfont of...
+  midi     Generate a melody from a monophonic midi file.
+  note     Generate an individual note.
+  seq      Play a sequence of `chord`, `midi`, `note`, and/or `arp`...
+  stop     Stop currently running `saysynth` processes by passing in the...
+  version  Print the current version of `saysynth` to the console.
+```
+
+#### `sy arp`
+
+`sy arp`
+
+**example**
+
+#### `sy chord`
+
+`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other paremeters to spawn multiple `say` commands that generate a polyphonic chord.
+
+**example**
+
+```
+sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+```
+
+You can see the full list of options via `sy chord --help`.
+
+#### `sy demo`
+
+`sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [bandcamp](https://buy.globally.ltd).
+
+**example**
+
+```
+sy demo play fire
+```
+
+You can see the full list of options via `sy demo --help`.
+
+#### `sy font`
+
+`sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual soundfiles, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
+
+**example**
+
+```
+sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v Fred -od tmp/ -f aiff --phoneme=m -d 1000 -rv 40 120
+```
+
+You can see the full list of options via `sy font --help`.
+
+#### `sy midi`
+
+`sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. (In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.) `sy midi` then maps the notes in the midi file onto pitched phonemes
+
+
+**example**
+
+**NOTE**: you must clone this repository and run this example from the root directory.
 
 ```shell
 sy midi examples/arp.mid --phoneme m | say -v Fred
 ```
-
-Here, we pass in a midi file and generate a series pitches all with the phoneme `m`. `sy midi` fills in gaps between notes with silence using the `%` phoneme.
 
 You can see the full list of options via `sy midi --help`.
 
@@ -115,15 +142,13 @@ You can see the full list of options via `sy midi --help`.
 
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
-##### example
+**example**
 
 ```
 sy note D#3 -rp Fred:drone | say -v Fred &
 ```
 
 You can see the full list of options via `sy note --help`.
-
-
 
 #### `sy seq`
 
@@ -132,41 +157,52 @@ You can see the full list of options via `sy note --help`.
 The `yaml` file might look something like this:
 
 ```yaml
-tracks:
-  - type: chord
+name: my-sequence # the name of the sequence
+globals: # configurations shared between all tracks
+  duration_bpm: 80
+tracks: # list of tracks / configurations
+  chord1:
+    type: chord
     options:
       root: E3
       chord: min6
-      duration_bpm: 80
       duration_count: 128
       segment_bpm: 80
-  - type: note
+  note1:
+    type: note
     options:
       start_bpm: 80
       start_count: 2
       root: F#3
-      duration_bpm: 80
 ```
 
-##### example
+**example**
 
 ```
-sy seq examples/sequence.yml
+sy seq play examples/sequence.yml
 ```
+
 
 You can see the full list of options via `sy seq --help`.
 
 #### `sy stop`
 
-`sy stop`
+`sy stop` allows you to stop any track (and its children) via a `pid`. You can also pass in `all` to stop all running tracks.
 
-##### example
+**example**
+
+```shell
+sy note D#3 -rp Fred:drone  -x
+sleep 1
+echo "stopping note now!"
+sy stop all
+```
 
 #### `sy version`
 
 `sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
 
-##### example
+**example**
 
 ```
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
@@ -177,14 +213,7 @@ You can see the full list of options via `sy chord --help`.
 
 ### `api`
 
-## references
-
-- [Docs on advanced say usage](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW3)
-- [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
-
-
-
-
+Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd)
 
 ## todo for V1
 
@@ -196,7 +225,6 @@ You can see the full list of options via `sy chord --help`.
 stretch:
 - [ ] (3) Fix off-by-one error in midi/arp
 - [ ] (2) what to log?
-- [ ] (5) DRY up controller usage
 - [ ] (2) Refactor Sequence into a class.
 
 out of scope:
@@ -225,9 +253,3 @@ done!
 - [x] (2) Add syllable counting.
 - [x] (4) arpeggiation via `midi-utils` ?
 - [x] (1) custom note list for a chord
-
-
-## ideas
-- use pedalboard / guitarboard for realtime audio processing?
-  * https://github.com/spotify/pedalboard
-  * https://github.com/stefanobazzi/guitarboard

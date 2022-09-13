@@ -185,7 +185,7 @@ def stop_child_pids(
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:
             # remove the pid log file
-            for path in _list_pid_file_paths(pid=pid):
+            for path in _list_pid_file_paths(parent_pid=pid):
                 path.unlink()
     rm_parent_pid(seq, track, ad, parent_pid)
 
@@ -199,6 +199,6 @@ def handle_cli_options(command, **kwargs) -> dict:
     """
     parent_pid = os.getpid()
     add_parent_pid('__sy__', command, kwargs.get('audio_device'), parent_pid)
-    click.echo(f'Starting {command} with pid: {parent_pid}')
+    click.echo(f'Starting {command} with pid: {parent_pid}', err=True)
     kwargs['parent_pid'] = parent_pid
     return kwargs

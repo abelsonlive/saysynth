@@ -17,12 +17,12 @@ class Font(object):
         self.scale = midi_scale(
             key=kwargs["key"],
             scale=kwargs["scale"],
-            min_note=note_to_midi(kwargs["start_at"]),
-            max_note=note_to_midi(kwargs["end_at"]),
+            min_note=note_to_midi(kwargs["scale_start_at"]),
+            max_note=note_to_midi(kwargs["scale_end_at"]),
         )
         self._note_options = kwargs
 
-    def _get_kwargs(self, midi, **kwargs) -> dict:
+    def _get_kwargs(self, midi, kwargs) -> dict:
         kw = dict(self._note_options)
         kw["type"] = "note"
         kw["midi"] = midi
@@ -31,10 +31,13 @@ class Font(object):
         return kw
 
     def play(self, **kwargs) -> None:
-
+        try:
+            os.makedirs(kwargs['output_dir'])
+        except FileExistsError:
+            pass
         # generate files for each note in the scale
         for midi in self.scale:
-            kwargs = self._get_kwargs(midi, **kwargs)
+            kwargs = self._get_kwargs(midi, kwargs)
 
             # generate audio output file name
             filepath = (
@@ -51,6 +54,7 @@ class Font(object):
                 voice=kwargs["voice"],
                 rate=kwargs["rate"],
                 audio_output_file=audio_output_file,
+                wait_for_process=True
             )
             if not os.path.exists(audio_output_file):
                 raise RuntimeError(

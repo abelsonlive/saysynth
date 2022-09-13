@@ -9,7 +9,8 @@ globals:
   exec: true
   stereo: false
 tracks:
-  - type: chord
+  chord1:
+    type: chord
     options:
       root: E1
       chord: min6
@@ -21,7 +22,8 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.1, 0.5]
-  - type: note
+  note1:
+    type: note
     options:
       root: F#1
       duration_count: 64
@@ -32,12 +34,13 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.4, 0.7]
-  - type: arp
+  arp1:
+    type: arp
     options:
       start_count: 8
       root: F#2
       duration_count: 64
-      attack: 0.3
+      attack: 0.0
       decay: 0.3
       sustain: 0.6
       release: 0.4

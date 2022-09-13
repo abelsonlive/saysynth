@@ -111,7 +111,7 @@ def run_track_func(item):
         raise ValueError(
             f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
         )
-    click.echo(f"Starting track {track} on audio device {ad} with parent pid {pid}")
+    click.echo(f"Starting track {track} on audio device {ad} with parent pid {pid}", err=True)
     return TRACK_FUNCS.get(type)(**options)
 
 

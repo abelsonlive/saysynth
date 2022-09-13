@@ -49,7 +49,7 @@ def run(**kwargs):
     help="Root note of scale",
 )
 @click.option(
-    "-o",
+    "-od",
     "--output-dir",
     default="./",
     type=str,
