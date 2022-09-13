@@ -21,6 +21,10 @@ def run(**kwargs):
     command = kwargs.pop("command")
     output_dir = kwargs.pop("output_dir", "./")
     if config_path:
+        # print config
+        if command == "echo":
+            click.echo(str(config_path.read()))
+            return
         base_config = yaml.safe_load(config_path)
     else:
         base_config = {"name": "*"}

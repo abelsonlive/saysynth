@@ -1,8 +1,9 @@
 """
 Constants for use throughout `saysynth`
 """
+import os
 
-SAY_EXECUTABLE = "/usr/bin/say"
+SAY_EXECUTABLE = os.getenv('SAYSYNTH_SAY_EXECUTABLE', "/usr/bin/say")
 """The path to where the `say` command exists."""
 
 SAY_FILE_FORMATS = ["wav", "aiff"]

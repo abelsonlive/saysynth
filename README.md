@@ -6,16 +6,84 @@ Generate music with Apple's `say` command. Sounds like this:
 
 ------------------------------------------
 
-## installation
+## about
 
-* clone this repo
-* create a virtualenv: `python -m venv .venv`
-* activate it `source .venv/bin/activate`
-* install the lib `pip install -e . `
+`saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Nearly 30 years ago, Apple first demonstrated a "Talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
+
+<center><iframe width="90%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+
 
 ## usage
 
-### `sy midi`
+### installation
+`saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`, though you can override
+that by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
+
+#### pypi
+
+To install via `pypi` run: `pip install saysynth`
+
+**NOTE**: `saysynth` is in active development, so the API is likely to change. I'll follow [semantic versioning standards](https://semver.org/).
+
+#### local development
+
+To install via `git` for local development:
+* clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
+* create a virtualenv: `cd saysynth && python -m venv .venv`
+* activate it: `source .venv/bin/activate`
+* install the lib `pip install -e . `
+
+### `sy`
+
+`saysynth` is designed be primarily used via it's comamnd-line interface (`sy` for short). You can view all commands (and their corresponding docs) by runnings `sy --help`.
+
+```bash
+Usage: sy [OPTIONS] COMMAND [ARGS]...
+
+  Generate music with Apple's `say` command.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  chord    Generate a polyphonic chord.
+  version  Print the current version of `saysynth` to the console.
+  midi     Generate a melody from a monophonic midi file.
+  stop     Stop currently running `saysynth` processes by passing in the...
+  font     Given a scale and other parameters, generate a soundfont of...
+  arp      Generate an arpeggiated melody
+  demo     Play a built-in demo.
+  note     Generate an individual note.
+  seq      Play a sequence of `chord`, `midi`, `note`, and/or `arp`...
+  ```
+
+
+#### `sy chord`
+
+`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
+
+##### example
+
+```
+sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+```
+
+You can see the full list of options via `sy chord --help`.
+
+#### `sy version`
+
+`sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
+
+##### example
+
+```
+sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+```
+
+You can see the full list of options via `sy chord --help`.
+
+
+#### `sy midi`
 
 `sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.
 
@@ -29,6 +97,8 @@ AA {D 120; P 176.9:0 171.4:22 161.7:61}
 
 Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` signifies the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in pairs of frequnect and percentage duration. (For now, `sy midi` only generates flat pitch contours for each phoneme).
 
+##### example
+
 Here's a simple example of `sy midi` that pipes its output to the `say command`: (**NOTE**: The only `say` voices which accept pitch contours are `Fred`, `Alex` and `Victoria`)
 
 ```shell
@@ -39,7 +109,7 @@ Here, we pass in a midi file and generate a series pitches all with the phoneme 
 
 You can see the full list of options via `sy midi --help`.
 
-### `sy note`
+#### `sy note`
 
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
@@ -51,19 +121,8 @@ sy note D#3 -rp Fred:drone | say -v Fred &
 
 You can see the full list of options via `sy note --help`.
 
-### `sy chord`
 
-`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic note,
-
-Example:
-
-```
-sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
-```
-
-You can see the full list of options via `sy chord --help`.
-
-### `sy seq`
+#### `sy seq`
 
 `sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed. Each commond
 
@@ -95,10 +154,16 @@ sy seq examples/sequence.yml
 You can see the full list of options via `sy seq --help`.
 
 
+### `api`
+
 ## references
 
 - [Docs on advanced say usage](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW3)
 - [List of phonemes](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1)
+
+
+
+
 
 ## todo for V1
 

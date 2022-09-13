@@ -1,12 +1,19 @@
+name: example-sequence
+globals:
+  start_bpm: 80
+  duration_bpm: 80
+  segment_bpm: 80
+  segment_count: 1/2
+  beat_bpm: 80
+  rate: 160
+  exec: true
+  stereo: false
 tracks:
   - type: chord
     options:
-      root: E3
+      root: E1
       chord: min6
-      duration_bpm: 80
-      duration_count: 128
-      segment_bpm: 80
-      segment_count: 1/2
+      duration_count: 64
       attack: 0.3
       decay: 0.3
       sustain: 0.7
@@ -14,16 +21,10 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.1, 0.5]
-      exec: yes
   - type: note
     options:
-      start_bpm: 80
-      start_count: 2
-      root: F#3
-      duration_bpm: 80
-      duration_count: 128
-      segment_bpm: 80
-      segment_count: 1/2
+      root: F#1
+      duration_count: 64
       attack: 0.3
       decay: 0.3
       sustain: 0.7
@@ -31,33 +32,11 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.4, 0.7]
-      exec: yes
-  - type: note
+  - type: arp
     options:
-      start_bpm: 80
-      start_count: 4
-      root: F#4
-      duration_bpm: 80
-      duration_count: 128
-      segment_bpm: 80
-      segment_count: 1/2
-      attack: 0.3
-      decay: 0.3
-      sustain: 0.6
-      release: 0.4
-      randomize_segments: phoneme
-      randomize_phoneme: 'Fred:drone'
-      volume_range: [0.2, 0.50]
-      exec: yes
-  - type: note
-    options:
-      root: B4
-      start_bpm: 80
       start_count: 8
-      duration_bpm: 80
-      duration_count: 150
-      segment_bpm: 80
-      segment_count: 1/2
+      root: F#2
+      duration_count: 64
       attack: 0.3
       decay: 0.3
       sustain: 0.6
@@ -65,4 +44,3 @@ tracks:
       randomize_segments: phoneme
       randomize_phoneme: 'Fred:drone'
       volume_range: [0.2, 0.50]
-      exec: yes
