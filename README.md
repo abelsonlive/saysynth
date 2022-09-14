@@ -46,10 +46,16 @@ pip install saysynth
 
 To install via `git` for local development:
 
-  * clone this repo: `git clone https://gitlab.com/gltd/saysynth.git`
-  * create a virtualenv: `cd saysynth && python -m venv .venv`
-  * activate it: `source .venv/bin/activate`
-  * install the lib `pip install -e . `
+  * clone this repo:
+    - `git clone https://gitlab.com/gltd/saysynth.git`
+  * create a virtualenv:
+    - `cd saysynth && python -m venv .venv`
+  * activate it:
+    - `source .venv/bin/activate`
+  * install the lib:
+    - `make install`
+  * check if it worked:
+    - `saysynth --help`
 
 ### `sy`
 <hr/>
@@ -77,7 +83,7 @@ Commands:
   version  Print the current version of `saysynth` to the console.
 ```
 
-#### **`sy arp`**
+#### **sy arp**
 <hr/>
 `sy arp` accepts a chord root (eg: C3), chord name, and list of styles to generate a melodic, arpeggiated sequence of speech synthesis.
 
@@ -89,7 +95,7 @@ sy arp E0 -cn 0,3,5,7,9,12,14  -bb 160 -bc 1/16 -nb 160 -sl 'random_shuffle,rand
 
 You can see the full list of options via `sy arp --help`.
 
-#### **`sy chord`**
+#### **sy chord**
 <hr/>
 `sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other paremeters to spawn multiple `say` commands that generate a polyphonic chord.
 
@@ -101,7 +107,7 @@ sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0
 
 You can see the full list of options via `sy chord --help`.
 
-#### **`sy demo`**
+#### **sy demo**
 <hr/>
 `sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [bandcamp](https://buy.globally.ltd).
 
@@ -113,7 +119,7 @@ sy demo play fire
 
 You can see the full list of options via `sy demo --help`.
 
-#### **`sy font`**
+#### **sy font**
 <hr/>
 `sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual soundfiles, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
 
@@ -125,7 +131,7 @@ sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v
 
 You can see the full list of options via `sy font --help`.
 
-#### **`sy midi`**
+#### **sy midi**
 <hr/>
 `sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. (In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.) `sy midi` then maps the notes in the midi file onto pitched phonemes
 
@@ -140,7 +146,7 @@ sy midi examples/arp.mid --phoneme m | say -v Fred
 
 You can see the full list of options via `sy midi --help`.
 
-#### **`sy note`**
+#### **sy note**
 <hr/>
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
@@ -152,7 +158,7 @@ sy note D#3 -rp Fred:drone | say -v Fred &
 
 You can see the full list of options via `sy note --help`.
 
-#### **`sy seq`**
+#### **sy seq**
 <hr/>
 `sy seq` accepts a `yaml` filepath specifying multiple `saysynth` commands to be concurrently executed. Each commond
 
@@ -187,7 +193,7 @@ sy seq play examples/sequence.yml
 
 You can see the full list of options via `sy seq --help`.
 
-#### **`sy stop`**
+#### **sy stop**
 <hr/>
 `sy stop` allows you to stop any track (and its children) via a `pid`. You can also pass in `all` to stop all running tracks.
 
@@ -200,7 +206,7 @@ echo "stopping note now!"
 sy stop all
 ```
 
-#### **`sy version`**
+#### **sy version**
 <hr/>
 `sy version` accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
 
