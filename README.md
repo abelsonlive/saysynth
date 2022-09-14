@@ -14,21 +14,16 @@ Sounds like this:
 <center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
 
-At some point in this feature's development, the ability
-
-## how it works
-<hr/>
-
-`saysynth` works by mapping midi notes to their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)).
-
-The syntax for these pitch contours looks something like this:
+At some point in this feature's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of their computer voices. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme). The syntax for this DSL looks something like this:
 
 ```
 AA {D 120; P 176.9:0 171.4:22 161.7:61}
 ```
 
-Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` signifies the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in pairs of frequnect and percentage duration. (For now, `sy midi` only generates flat pitch contours for each phoneme).
+Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` signifies the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in pairs of frequnect and percentage duration.
 
+
+`saysynth` works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)). Full text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words.
 
 ## usage
 <hr/>
@@ -222,22 +217,22 @@ You can see the full list of options via `sy chord --help`.
 
 Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd)
 
-## todo for V1
+## todo
 
+### for v1 release
 - [ ] (5) Write New ReadMe
 - [ ] (4) More unit tests
 - [ ] (2) Add more chords and fun things to `midi-utils`
 
-
-stretch:
+### stretch
 - [ ] (3) Fix off-by-one error in midi/arp
 - [ ] (2) what to log?
 - [ ] (2) Refactor Sequence into a class.
 
-out of scope:
+### out of scope
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 
-done!
+### done
 
 - [x] (4) Write Class and CLI Documentation
 - [x] (3) Add stop functionality for all commands (namespace them under `arp` etc?)
