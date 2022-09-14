@@ -66,7 +66,9 @@ def add_parent_pid(seq: str, track: str, ad: str, parent_pid: int) -> None:
         parent_pid: The parent pid
     """
     ensure_pid_log()
-    Path(f"{SEQUENCE_PID_LOG}/{seq}.{track}.{ad}.{parent_pid}").touch()
+    path = f"{SEQUENCE_PID_LOG}/{seq}.{track}.{ad}.{parent_pid}"
+    Path(path).touch()
+    return path
 
 
 def rm_parent_pid(
@@ -86,7 +88,7 @@ def rm_parent_pid(
         path.unlink()
 
 
-def add_child_pid(child_pid: int, parent_pid: int) -> None:
+def add_child_pid(child_pid: int, parent_pid: int, parent_pid_file: Optional[str]) -> None:
     """
     Add a child pid to a parent_pid.
 
@@ -94,7 +96,10 @@ def add_child_pid(child_pid: int, parent_pid: int) -> None:
         child_pid: The child process to register with the parent.
         parent_pid: The parent pid.
     """
-    paths = _list_pid_file_paths(parent_pid=parent_pid)
+    if parent_pid_file:
+        paths = [parent_pid_file]
+    else:
+        paths = _list_pid_file_paths(parent_pid=parent_pid)
     for path in paths:
         _append_pid_file(path, child_pid)
 

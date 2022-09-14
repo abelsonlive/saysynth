@@ -185,6 +185,7 @@ def run(args: Optional[List] = None, **kwargs):
     wait_for_process = kwargs.pop('wait_for_process', False)
     if not args:
         parent_pid = kwargs.pop("parent_pid", os.getpid())
+        parent_pid_file = kwargs.pop("parent_pid_file", os.getpid())
         # write text as input file
         tempfile = None
         if kwargs.get("input_text"):
@@ -199,7 +200,7 @@ def run(args: Optional[List] = None, **kwargs):
     try:
         process = subprocess.Popen(args, stdout=subprocess.PIPE)
         # register each process with the parent pid.
-        controller.add_child_pid(process.pid, parent_pid)
+        controller.add_child_pid(process.pid, parent_pid, parent_pid_file)
         if wait_for_process:
             process.wait()
     except KeyboardInterrupt:

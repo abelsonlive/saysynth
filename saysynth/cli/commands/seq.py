@@ -81,24 +81,25 @@ def run(**kwargs):
         # stop by audio device
         if len(audio_devices):
             for ad in audio_devices:
-                click.echo(f"Stopping {seq} tracks on audio device {ad}")
+                click.echo(f"Stopping {seq} tracks on audio device {ad}", err=True)
                 controller.stop_child_pids(seq, track=None, ad=ad)
 
         else:
             if not len(tracks):
                 tracks = ["*"]
             for track in tracks:
-                click.echo(f"Stopping {seq} track: {track}")
+                click.echo(f"Stopping {seq} track: {track}", err=True)
                 controller.stop_child_pids(seq, track)
 
 
 def run_track_func(item):
     seq_name, track, ad, kwargs = item
     pid = os.getpid()
-    controller.add_parent_pid(seq_name, track, ad, pid)
+    parent_pid_file = controller.add_parent_pid(seq_name, track, ad, pid)
     type = kwargs.get("type", None)
     options = kwargs.get("options", {})
     options["parent_pid"] = pid  # pass parent id to child process.
+    options["parent_pid_file"] = parent_pid_file
 
     TRACK_FUNCS = {
         "chord": chord.run,
