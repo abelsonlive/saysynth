@@ -6,7 +6,7 @@ Sounds like this:
 
 <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1231627354&color=%23ffffff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/abelsonlive" title="brian abelson" target="_blank" style="color: #cccccc; text-decoration: none;">brian abelson</a> · <a href="https://soundcloud.com/abelsonlive/saymidi-example" title="saymidi example" target="_blank" style="color: #cccccc; text-decoration: none;">saysynth example</a></div>
 
-## about
+## About
 <hr/>
 
 `saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Apple first demonstrated a "talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
@@ -23,16 +23,9 @@ Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 
 `saysynth` works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)). Full text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words.
 
-## usage
-<hr/>
-
-Below are basic details on `saysynth`'s built-in functionality. For a detailed overview on how to make music with `saysynth`, refer to this [blog post](https://brian./abelson.live/todo) or view the full API documentation at [saysynth.globally.ltd](https://saysynth.globally.ltd).
-
-### installation
+## Installation
 `saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
 that path by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
-
-#### pypi
 
 To install via `pypi` run:
 
@@ -42,22 +35,12 @@ pip install saysynth
 
 **NOTE**: `saysynth` is in active development, so the API is likely to change. I'll follow [semantic versioning standards](https://semver.org/).
 
-#### local development
+## Usage
+<hr/>
 
-To install via `git` for local development:
+Below are basic details on `saysynth`'s built-in functionality. For a detailed overview on how to make music with `saysynth`, refer to this [blog post](https://brian./abelson.live/todo) or view the full API documentation at [saysynth.globally.ltd](https://saysynth.globally.ltd).
 
-  * clone this repo:
-    - `git clone https://gitlab.com/gltd/saysynth.git`
-  * create a virtualenv:
-    - `cd saysynth && python -m venv .venv`
-  * activate it:
-    - `source .venv/bin/activate`
-  * install the lib:
-    - `make install`
-  * check if it worked:
-    - `saysynth --help`
-
-### `sy`
+### Command-Line Interface (`sy`)
 <hr/>
 `saysynth` is primarily designed to be used via it's comamnd-line interface (`sy` for short).
 
@@ -93,7 +76,7 @@ _example_:
 sy arp E0 -cn 0,3,5,7,9,12,14  -bb 160 -bc 1/16 -nb 160 -sl 'random_shuffle,random_octaves' -p m -vl 127 -l 300 -vpn 5 -vps 5 -x --text '. EY SEE EY BEE .' -sb 160 -sc 1/32
 ```
 
-You can see the full list of options via `sy arp --help`.
+You can see the full list of options for this command via `sy arp --help`.
 
 #### **sy chord**
 <hr/>
@@ -105,7 +88,7 @@ _example_:
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
 ```
 
-You can see the full list of options via `sy chord --help`.
+You can see the full list of options for this command via `sy chord --help`.
 
 #### **sy demo**
 <hr/>
@@ -117,7 +100,7 @@ _example_:
 sy demo play fire
 ```
 
-You can see the full list of options via `sy demo --help`.
+You can see the full list of options for this command via `sy demo --help`.
 
 #### **sy font**
 <hr/>
@@ -129,7 +112,7 @@ _example_:
 sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v Fred -od tmp/ -f aiff --phoneme=m -d 1000 -rv 40 120
 ```
 
-You can see the full list of options via `sy font --help`.
+You can see the full list of options for this command via `sy font --help`.
 
 #### **sy midi**
 <hr/>
@@ -144,7 +127,7 @@ _example_:
 sy midi examples/arp.mid --phoneme m | say -v Fred
 ```
 
-You can see the full list of options via `sy midi --help`.
+You can see the full list of options for this command via `sy midi --help`.
 
 #### **sy note**
 <hr/>
@@ -156,7 +139,7 @@ _example_:
 sy note D#3 -rp Fred:drone | say -v Fred &
 ```
 
-You can see the full list of options via `sy note --help`.
+You can see the full list of options for this command via `sy note --help`.
 
 #### **sy seq**
 <hr/>
@@ -190,13 +173,13 @@ _example_:
 sy seq play examples/sequence.yml
 ```
 
-You can also see an archive of my past `saysynth` [performances](https://gitlab.com/gltd/saysynth/-/tree/main/performances).
+You can also see an archive of my past `saysynth` [performances](https://gitlab.com/gltd/saysynth/-/tree/main/performances) for examples of sequences.
 
-
-You can see the full list of options via `sy seq --help`.
+You can see the full list of options for this command via `sy seq --help`.
 
 #### **sy stop**
 <hr/>
+
 `sy stop` allows you to stop any track (and its children) via a `pid`. You can also pass in `all` to stop all running tracks.
 
 _example_:
@@ -218,25 +201,41 @@ _example_:
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
 ```
 
-You can see the full list of options via `sy chord --help`.
+You can see the full list of options for this command via `sy chord --help`.
 
-
-### `api`
+## Python API
 
 Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd)
 
-## development / contributing
+## Development / Contributing
 
-If you're interested in contributing to `saysynth`, all development is done on [gitlab](https://gitlab.com/gltd/saysynth)
+If you're interested in contributing to `saysynth` or would like to report [an issue](https://gitlab.com/gltd/saysynth/-/issues), all development is done on [gitlab](https://gitlab.com/gltd/saysynth).  You can also reach out to me via `hey [at] gltd [dot] email`. I maintain an up-to-date [todo list](#todo) of the issues I'm currently working on below.
+
+To install via `git` for local development:
+
+  * clone this repo:
+    - `git clone https://gitlab.com/gltd/saysynth.git`
+  * create a virtualenv:
+    - `cd saysynth && python -m venv .venv`
+  * activate it:
+    - `source .venv/bin/activate`
+  * install the lib:
+    - `make install`
+  * check if it worked:
+    - `saysynth --help`
+  * run the tests:
+    - `make test`
+  * compile and view the docs:
+    - `make doc && make viewdoc`
 
 
-
-## todo
+## Todo
 
 ### v1
-- [ ] (5) Write New ReadMe
+- [ ] (5) Write New Readme
 - [ ] (4) More unit tests
 - [ ] (2) Add more chords and fun things to `midi-utils`
+- [ ] (5) Write "How to make music with saysynth" blog post.
 
 ### stretch
 - [ ] (3) Fix off-by-one error in midi/arp
