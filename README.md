@@ -9,7 +9,7 @@ Sounds like this:
 ## about
 <hr/>
 
-`saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Nearly 30 years ago, Apple first demonstrated a "Talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
+`saysynth` is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Apple first demonstrated a "talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
 
 <center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
@@ -26,7 +26,7 @@ Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 ## usage
 <hr/>
 
-Below are basic details on `saysynth`'s built-in functionality. For a detailed overview on how to make music with `saysynth`, refer to this [blog post](https://brian./abelson.live/todo).
+Below are basic details on `saysynth`'s built-in functionality. For a detailed overview on how to make music with `saysynth`, refer to this [blog post](https://brian./abelson.live/todo) or view the full API documentation at [saysynth.globally.ltd](https://saysynth.globally.ltd).
 
 ### installation
 `saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
