@@ -24,6 +24,8 @@ where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 **saysynth** works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)). Full text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words.
 
 ## Installation
+<hr/>
+
 **saysynth** only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
 that path by setting the environment variable `SAYSYNTH_SAY_EXECUTABLE`.
 
@@ -210,6 +212,10 @@ sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0
 ```
 
 You can see the full list of options for this command via `sy chord --help`.
+
+### Python API
+
+Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd).
 
 ## Development / Contributing
 
