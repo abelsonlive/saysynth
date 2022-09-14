@@ -4,7 +4,6 @@
 
 test:
 	pytest -vv
-	./scripts/test_cli.sh
 
 doc:
 	rm -rf public/ || true
