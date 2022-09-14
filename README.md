@@ -13,7 +13,6 @@ Sounds like this:
 
 <center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
-
 At some point in this feature's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of their computer voices. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme). The syntax for this DSL looks something like this:
 
 ```
@@ -27,6 +26,8 @@ Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/docu
 
 ## usage
 <hr/>
+
+Below are basic details on `saysynth`'s built-in functionality. For a detailed overview on how to make music with `saysynth`, refer to this [blog post](https://brian./abelson.live/todo).
 
 ### installation
 `saysynth` only works on Mac OS X machines with a working `say` instllation. By default, the path to the executable is set to `/usr/bin/say`. You can override
