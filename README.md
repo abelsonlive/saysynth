@@ -215,10 +215,12 @@ sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0
 You can see the full list of options for this command via `sy chord --help`.
 
 ### Python API
+<hr/>
 
 Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd).
 
 ## Development / Contributing
+<hr/>
 
 If you're interested in contributing to <code>saysynth</code> or would like to report [an issue](https://gitlab.com/gltd/saysynth/-/issues), all development is done on [gitlab](https://gitlab.com/gltd/saysynth).  You can also reach out to me via `hey [at] gltd [dot] email`. I maintain an up-to-date [todo list](#todo) of the issues I'm currently working on below.
 
@@ -241,6 +243,7 @@ To install via `git` for local development:
 
 
 ## Todo
+<hr/>
 
 ### v1
 - [ ] (4) More unit tests
