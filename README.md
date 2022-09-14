@@ -190,6 +190,8 @@ _example_:
 sy seq play examples/sequence.yml
 ```
 
+You can also see an archive of my past `saysynth` [performances](https://gitlab.com/gltd/saysynth/-/tree/main/performances).
+
 
 You can see the full list of options via `sy seq --help`.
 
@@ -223,9 +225,15 @@ You can see the full list of options via `sy chord --help`.
 
 Full python API documentation can be found be here: [saysynth.globally.ltd](https://saysynth.globally.ltd)
 
+## development / contributing
+
+If you're interested in contributing to `saysynth`, all development is done on [gitlab](https://gitlab.com/gltd/saysynth)
+
+
+
 ## todo
 
-### for v1 release
+### v1
 - [ ] (5) Write New ReadMe
 - [ ] (4) More unit tests
 - [ ] (2) Add more chords and fun things to `midi-utils`
