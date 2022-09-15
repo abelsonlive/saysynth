@@ -185,7 +185,7 @@ def run(args: Optional[List] = None, **kwargs):
     wait_for_process = kwargs.pop('wait_for_process', False)
     if not args:
         parent_pid = kwargs.pop("parent_pid", os.getpid())
-        parent_pid_file = kwargs.pop("parent_pid_file", os.getpid())
+        parent_pid_file = kwargs.pop("parent_pid_file", None)
         # write text as input file
         tempfile = None
         if kwargs.get("input_text"):
