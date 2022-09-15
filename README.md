@@ -9,17 +9,17 @@ Sounds like this:
 ## About
 <hr/>
 
-<code>saysynth</code> is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework. Apple first demonstrated a "talking computer" nearly 30 years ago, when Steve Jobs Introduced us to "Fred":
+<code>saysynth</code> is a a synthesizer built on top of Apple's built-in [Speech Synthesis](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6) framework, which was first introduced nearly 30 years ago, when Steve Jobs demoed "Fred":
 
 <center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
-At some point in this feature's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of their computer voices. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme). The syntax for this DSL looks something like this:
+At some point in Fred's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of his voice. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme) and were eventually expanded to "Alex" and "Victoria", two other built-in voices. The syntax for this DSL looks something like this:
 
 ```
 AA {D 120; P 176.9:0 171.4:22 161.7:61}
 ```
 
-where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` signifies the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in colon-separated pairs of frequnecy and percentage duration.
+where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` is the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in colon-separated pairs of frequnecy and percentage duration.
 
 <code>saysynth</code> works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)). Full text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words.
 
@@ -246,8 +246,6 @@ To install via `git` for local development:
 <hr/>
 
 ### v1
-- [ ] (4) More unit tests
-- [ ] (2) Add more chords and fun things to `midi-utils`
 - [ ] (5) Write "How to make music with saysynth" blog post.
 
 ### stretch

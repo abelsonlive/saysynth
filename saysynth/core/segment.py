@@ -111,7 +111,7 @@ class Segment(object):
         Render this Segment as Apple SpeechSynthesis DSL text.
         """
         if self.is_silence:
-            return f"{SAY_PHONEME_SILENCE} {{D {self.duration}}}"
+            return f"{self.volume} {SAY_PHONEME_SILENCE} {{D {self.duration}}}"
         return f"{self.volume} {self.emphasis}{self.phoneme} {{D {self.duration}; {self.frequency_envelope}}}"
 
     def __eq__(self, other):
