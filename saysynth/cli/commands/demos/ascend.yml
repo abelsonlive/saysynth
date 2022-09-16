@@ -52,7 +52,7 @@ tracks:
             randomize_phoneme: EY
             segment_count: 1
             rate: 160
-            volume_range: [0.1, 0.33]
+            volume_range: [0.1, 0.26]
 
     desc_melody:
         type: arp
@@ -69,7 +69,7 @@ tracks:
             randomize_phoneme: EY
             segment_count: 1/4
             rate: 160
-            volume_range: [0.1, 0.25]
+            volume_range: [0.1, 0.22]
 
     asc_melody:
         type: arp
@@ -86,4 +86,4 @@ tracks:
             randomize_phoneme: EY
             segment_count: 1/8
             rate: 160
-            volume_range: [0.1, 0.25]
+            volume_range: [0.1, 0.22]

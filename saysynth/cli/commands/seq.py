@@ -119,7 +119,7 @@ def run_track_func(item):
     colorfx = green
     if command == "stop":
         colorfx = red
-    click.echo(f"▶️ {colorfx(f'{command}ing')} ➡️ {yellow('track')}: {blue(track).ljust(26)} {yellow('audio_device')}: {blue(ad or 'default').ljust(20)} {yellow('parent_pid')}: {blue(pid)}", err=True)
+    click.echo(f"▶️ {colorfx(f'{command}ing')} ➡️ {yellow('track')}: {blue(track).ljust(25)} {yellow('audio_device')}: {blue(ad or 'default').ljust(20)} {yellow('parent_pid')}: {blue(pid)}", err=True)
     return TRACK_FUNCS.get(type)(**options)
 
 

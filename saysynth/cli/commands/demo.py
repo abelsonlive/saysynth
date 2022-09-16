@@ -22,7 +22,7 @@ def run(**kwargs):
 
 @click.command()
 @seq_command_arg
-@click.argument("name", type=click.Choice(DEMO_NAMES), default="fire")
+@click.argument("name", type=click.Choice(DEMO_NAMES), default=None)
 @seq_opts
 def cli(**kwargs):
     """
