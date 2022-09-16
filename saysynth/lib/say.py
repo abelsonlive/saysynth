@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Optional
 
 from ..constants import (SAY_COLORS, SAY_DATA_TYPES, SAY_ENDIANESS,
                          SAY_EXECUTABLE, SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES)
+from ..core import controller
 from ..utils import make_tempfile
-from . import controller
 
 
 def _gen_data_format_arg(
