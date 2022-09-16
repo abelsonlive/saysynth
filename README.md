@@ -58,15 +58,16 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  arp      Generate an arpeggiated melody
   chord    Generate a polyphonic chord.
-  demo     Play a built-in demo.
+  version  Print the current version of `saysynth` to the console.
+  list     List all currently running `saysynth` processes.
+  midi     Synthesize a melody from a monophonic midi file.
+  stop     Stop currently running `say` processes by `sequence`, `track`,...
   font     Given a scale and other parameters, generate a soundfont of...
-  midi     Generate a melody from a monophonic midi file.
+  arp      Generate an arpeggiated melody
+  demo     Play a built-in demo.
   note     Generate an individual note.
   seq      Play a sequence of `chord`, `midi`, `note`, and/or `arp`...
-  stop     Stop currently running <code>saysynth</code> processes by passing in the...
-  version  Print the current version of <code>saysynth</code> to the console.
 ```
 
 #### **sy arp**
