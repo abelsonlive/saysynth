@@ -11,7 +11,10 @@ from saysynth.cli.commands.seq import run as run_sequence
 from saysynth.cli.options import seq_command_arg, seq_opts
 
 DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
-DEMO_NAMES = [f.split("/")[-1].split(".yml")[0] for f in os.listdir(DEMO_DIR)]
+DEMO_NAMES = [
+    f.split("/")[-1].split(".yml")[0].split('-')[-1].strip()
+    for f in os.listdir(DEMO_DIR)
+]
 
 
 def run(**kwargs):
