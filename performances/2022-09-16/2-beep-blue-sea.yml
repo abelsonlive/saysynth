@@ -123,7 +123,7 @@ tracks:
             beat_count: 4/16
             styles:
                 - down
-                - random
+                - random_shuffle
                 - random_silence
                 - random_silence
                 - random_silence
