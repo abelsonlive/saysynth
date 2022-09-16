@@ -189,9 +189,7 @@ def stop_child_pids(
         try:
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:
-            # remove the pid log file
-            for path in _list_pid_file_paths(parent_pid=pid):
-                path.unlink()
+            pass
     rm_parent_pid(seq, track, ad, parent_pid)
 
 
