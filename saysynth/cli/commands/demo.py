@@ -11,21 +11,22 @@ from saysynth.cli.commands.seq import run as run_sequence
 from saysynth.cli.options import seq_command_arg, seq_opts
 
 DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
-DEMO_NAMES = [
-    f.split("/")[-1].split(".yml")[0].split('-')[-1].strip()
+DEMO_NAMES = {
+    f.split("/")[-1].split(".yml")[0][2:].strip(): f.split("/")[-1].split(".yml")[0].split('-')[0].strip()
     for f in os.listdir(DEMO_DIR)
-]
+}
 
 
 def run(**kwargs):
     name = kwargs.pop("name")
-    kwargs["base_config"] = open(os.path.join(DEMO_DIR, f"{name}.yml"), "r")
+    num = DEMO_NAMES.get(name)
+    kwargs["base_config"] = open(os.path.join(DEMO_DIR, f"{num}-{name}.yml"), "r")
     run_sequence(**kwargs)
 
 
 @click.command()
 @seq_command_arg
-@click.argument("name", type=click.Choice(DEMO_NAMES), default=None)
+@click.argument("name", type=click.Choice(list(DEMO_NAMES.keys())), default=None)
 @seq_opts
 def cli(**kwargs):
     """

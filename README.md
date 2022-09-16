@@ -270,7 +270,7 @@ To install via `git` for local development:
 - [ ] (5) Write "How to make music with saysynth" blog post.
 
 ### stretch
-
+- [ ] (2) detect and enumerate multiple sequences in controller store
 - [ ] (2) Refactor Sequence into a class.
 
 ### out of scope

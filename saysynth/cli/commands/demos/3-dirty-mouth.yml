@@ -116,13 +116,14 @@ tracks:
         type: chord
         options:
             root: A#1
-            chord: maj6_9
+            chord: maj
             start_count: 72
             attack: 0.5
             sustain: 0.8
             release: 0.2
             rate: 160
-            text: house
+            text: |
+                oo. . . . . . . . . . . . . . . .
             duration_count: 144
             segment_count: 1/6
             volume_range: [0.01, 0.23]
@@ -132,13 +133,31 @@ tracks:
         type: chord
         options:
             root: A#2
-            chord: maj6_9
+            chord: maj
             start_count: 96
             attack: 0.5
             sustain: 0.8
             release: 0.2
             rate: 160
-            text: house
+            text: |
+                oo. . . . . . . . . . . . . . . .
+            duration_count: 168
+            segment_count: 1/6
+            volume_range: [0.01, 0.23]
+            audio_device: sy-4
+
+    high_chord3:
+        type: chord
+        options:
+            root: F#2
+            chord: min7
+            start_count: 96
+            attack: 0.5
+            sustain: 0.8
+            release: 0.2
+            rate: 160
+            text: |
+                oo. . . . . . . . . . . . . . . .
             duration_count: 168
             segment_count: 1/6
             volume_range: [0.01, 0.23]
