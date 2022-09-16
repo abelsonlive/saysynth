@@ -62,7 +62,7 @@ tracks:
             chord_notes: [7]
             attack: 0.3
             octaves: [0]
-            loops: 16
+            loops: 8
             beat_count: 4
             note_count: 4
             styles: [down]
@@ -79,7 +79,7 @@ tracks:
             chord_notes: [7]
             attack: 0.3
             octaves: [0]
-            loops: 16
+            loops: 8
             beat_count: 6
             note_count: 6
             styles: [up]
