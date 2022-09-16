@@ -27,6 +27,7 @@ tracks:
             randomize_segments: phoneme
             randomize_phoneme: UH,AH,IH,EH
             volume_range: [0.02, 0.25]
+            audio_device: sy-1
 
     note_b2:
         type: note
@@ -42,6 +43,7 @@ tracks:
             randomize_segments: phoneme,octave
             randomize_phoneme: UW,AW,EW
             volume_range: [0.02, 0.18]
+            audio_device: sy-2
 
     note_d3:
         type: note
@@ -59,6 +61,7 @@ tracks:
             randomize_segments: phoneme,octave,velocity
             randomize_phoneme: UH,AH,IH,EH
             volume_range: [0.02, 0.33]
+            audio_device: sy-2
 
     chord_b1:
         type: chord
@@ -72,6 +75,7 @@ tracks:
             segment_count: 1/4
             randomize_phoneme: wOY,AA
             volume_range: [0.0, 0.19]
+            audio_device: sy-3
 
     chord_b2:
         type: chord
@@ -85,6 +89,7 @@ tracks:
             segment_count: 1
             randomize_phoneme: wOY,AA.OOH
             volume_range: [0.0, 0.19]
+            audio_device: sy-3
 
     chord_b3:
         type: chord
@@ -99,3 +104,4 @@ tracks:
             randomize_phoneme: wOY,AA,EW
             voice: Fred
             volume_range: [0.0, 0.1]
+            audio_device: sy-4
