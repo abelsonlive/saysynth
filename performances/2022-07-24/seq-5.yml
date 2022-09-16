@@ -1,78 +1,75 @@
-
+---
 globals:
-  start_bpm: 130
-  duration_bpm: 130
-  segment_bpm: 130
-  beat_bpm: 130
-  note_bpm: 130
-  rate: 160
-  exec: true
-  stereo: false
+    start_bpm: 130
+    duration_bpm: 130
+    segment_bpm: 130
+    beat_bpm: 130
+    note_bpm: 130
+    rate: 160
+    exec: true
+    stereo: true
 tracks:
 
-  # bass arp
-  ooh_chord:
-    type: chord
-    options:
-      root: B1
-      chord: min
-      text: ooh. ooh. ooh. aah!
-      voice: Victoria
-      attack: 0.1
-      release: 0.7
-      chord_notes: [-12,0,3,9,14]
-      start_count: 0
-      duration_count: 80
-      segment_count: 1/16
-      randomize_segments: octaves,velocity
-      volume_range: [0.05, 0.31]
-      audio_device: sy-1
+    ooh_chord:
+        type: chord
+        options:
+            root: B1
+            chord: min
+            text: ooh. ooh. ooh. aah!
+            voice: Victoria
+            attack: 0.1
+            release: 0.7
+            chord_notes: [-12, 0, 3, 9, 14]
+            start_count: 0
+            duration_count: 80
+            segment_count: 1/16
+            randomize_segments: octaves,velocity
+            volume_range: [0.05, 0.31]
+            audio_device: sy-1
 
-  # bass arp
-  spoken_bass:
-    type: note
-    options:
-      root: B0
-      text: ooh! oo. oo. ah. oo. oo. ah. ooh.
-      voice: Alex
-      start_count: 126
-      duration_count: 96
-      segment_count: 1/32
-      randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.27]
-      audio_device: sy-2
+    spoken_bass:
+        type: note
+        options:
+            root: B0
+            text: ooh! oo. oo. ah. oo. oo. ah. ooh.
+            voice: Alex
+            start_count: 126
+            duration_count: 96
+            segment_count: 1/32
+            randomize_segments: octaves,velocity
+            volume_range: [0.1, 0.27]
+            audio_device: sy-2
 
-  # bass arp
-  wow_chord:
-    type: chord
-    options:
-      root: E2
-      chord: sus2
-      text: wow
-      start_count: 288
-      attack: 0.4
-      release: 0.6
-      duration_count: 144
-      segment_count: 1/12
-      randomize_segments: octaves,velocity
-      volume_range: [0.07, 0.24]
-      audio_device: sy-3
+    wow_chord:
+        type: chord
+        options:
+            root: E2
+            chord: sus2
+            text: wow
+            start_count: 288
+            attack: 0.4
+            release: 0.6
+            duration_count: 144
+            segment_count: 1/12
+            randomize_segments: octaves,velocity
+            volume_range: [0.07, 0.24]
+            audio_device: sy-3
 
 
-  melody:
-    type: arp
-    options:
-      start_count: 96
-      root: E3
-      chord: sus2
-      loops: 96
-      beat_count: 4
-      note_count: 4
-      styles: [random_shuffle]
-      randomize_phoneme: AH,UW
-      randomize_segment: velocity
-      segment_count: 1/4
-      rate: 160
-      velocities: [60,70,90]
-      volume_range: [0.1, 0.12]
-      audio_device: sy-4
+    melody:
+        type: arp
+        options:
+            start_count: 96
+            root: E3
+            chord: sus2
+            loops: 96
+            beat_count: 4
+            note_count: 4
+            styles: [random_shuffle]
+            randomize_phoneme: AH,UW
+            randomize_segment: velocity
+            segment_count: 1/4
+            rate: 160
+            velocities: [60, 70, 90]
+            volume_range: [0.1, 0.12]
+            audio_device: sy-4

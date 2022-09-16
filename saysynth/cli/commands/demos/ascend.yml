@@ -8,7 +8,7 @@ globals:
     note_bpm: 120
     rate: 160
     exec: true
-    stereo: false
+    stereo: true
 tracks:
 
     fast_chords:

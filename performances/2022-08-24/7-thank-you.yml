@@ -1,30 +1,28 @@
+---
 name: thank-you
 globals:
-  start_bpm: 80
-  duration_bpm: 80
-  segment_bpm: 80
-  rate: 160
-  stereo: false
-  exec: true
-  voice: Fred
+    start_bpm: 80
+    duration_bpm: 80
+    segment_bpm: 80
+    rate: 160
+    stereo: true
+    exec: true
+    voice: Fred
 
 tracks:
-
-  # Initial drone-y chord
-  thank_you:
-    type: chord
-    options:
-      start_count: 0
-      duration_count: 100
-      root: C#2
-      chord_notes: [-12,-5,0,4,9,14]
-      rate: 160
-      stack: 1
-      segment_count: 1/8
-      attack: 0.2
-      release: 0.7
-      volume_range: [0.05, 0.125]
-      audio_device: sy-1
-      voice: Victoria
-      text: thank you. .
-
+    thank_you:
+        type: chord
+        options:
+            start_count: 0
+            duration_count: 100
+            root: C#2
+            chord_notes: [-12, -5, 0, 4, 9, 14]
+            rate: 160
+            stack: 1
+            segment_count: 1/8
+            attack: 0.2
+            release: 0.7
+            volume_range: [0.05, 0.125]
+            audio_device: sy-1
+            voice: Victoria
+            text: thank you. .

@@ -8,7 +8,7 @@ globals:
     note_bpm: 65
     rate: 160
     exec: true
-    stereo: false
+    stereo: true
 tracks:
     water:
         type: chord

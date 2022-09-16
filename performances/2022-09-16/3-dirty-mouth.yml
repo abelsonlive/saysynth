@@ -7,7 +7,8 @@ globals:
     beat_bpm: 120
     rate: 160
     exec: true
-    stereo: false
+    stereo: true
+
 tracks:
     bass_arp:
         type: arp

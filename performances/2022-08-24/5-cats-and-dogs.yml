@@ -1,115 +1,159 @@
-
+---
 name: cats-and-dogs
 globals:
-  start_bpm: 130
-  duration_bpm: 130
-  segment_bpm: 130
-  beat_bpm: 130
-  note_bpm: 130
-  rate: 160
-  exec: true
-  stereo: false
+    start_bpm: 130
+    duration_bpm: 130
+    segment_bpm: 130
+    beat_bpm: 130
+    note_bpm: 130
+    rate: 160
+    exec: true
+    stereo: true
 tracks:
+    spoken_bass:
+        type: note
+        options:
+            start_count: 0
+            duration_count: 124
+            root: B0
+            text: dooh! doo. doo. dah. doo. doo. dah. dooh.
+            voice: Fred
+            segment_count: 1/32
+            randomize_segments: octaves,velocity
+            volume_range: [0.1, 0.6]
+            audio_device: sy-1
+            attack: 0.08
+            release: 0.23
 
+    woof_chord1:
+        type: chord
+        options:
+            start_count: 32
+            duration_count: 88
+            root: B1
+            chord: min
+            text: oof oof oof
+            voice: Victoria
+            attack: 0.33
+            release: 0.33
+            chord_notes: [-12, 0, 3, 9, 14]
+            segment_count: 1.5
+            randomize_segments: octaves,velocity
+            volume_range: [0.02, 0.09]
+            audio_device: sy-2
 
-  spoken_bass:
-    type: note
-    options:
-      start_count: 0
-      duration_count: 124
-      root: B0
-      text: dooh! doo. doo. dah. doo. doo. dah. dooh.
-      voice: Fred
-      segment_count: 1/32
-      randomize_segments: octaves,velocity
-      volume_range: [0.1, 0.6]
-      audio_device: sy-1
-      attack: 0.08
-      release: 0.23
+    meow_chord:
+        type: chord
+        options:
+            start_count: 40
+            duration_count: 88
+            root: F#3
+            chord: min
+            text: meow. . . . meow. . . .
+            voice: Victoria
+            attack: 0.33
+            release: 0.33
+            segment_count: 3/4
+            randomize_segments: octaves,velocity
+            volume_range: [0.02, 0.09]
+            audio_device: sy-2
 
-  woof_chord1:
-    type: chord
-    options:
-      start_count: 32
-      duration_count: 88
-      root: B1
-      chord: min
-      text: oof oof oof
-      voice: Victoria
-      attack: 0.33
-      release: 0.33
-      chord_notes: [-12,0,3,9,14]
-      segment_count: 1.5
-      randomize_segments: octaves,velocity
-      volume_range: [0.02, 0.09]
-      audio_device: sy-2
+    mew_chord:
+        type: chord
+        options:
+            start_count: 48
+            duration_count: 88
+            root: E3
+            chord: min
+            chord_notes: [0, 12]
+            text: mew mew mew
+            voice: Victoria
+            attack: 0.33
+            release: 0.33
+            segment_count: 3/4
+            randomize_segments: octaves,velocity
+            volume_range: [0.02, 0.09]
+            audio_device: sy-2
 
-  meow_chord:
-    type: chord
-    options:
-      start_count: 40
-      duration_count: 88
-      root: F#3
-      chord: min
-      text: meow. . . . meow. . . .
-      voice: Victoria
-      attack: 0.33
-      release: 0.33
-      segment_count: 3/4
-      randomize_segments: octaves,velocity
-      volume_range: [0.02, 0.09]
-      audio_device: sy-2
+    family:
+        type: chord
+        options:
+            root: F#2
+            chord_notes: [0, 12]
+            start_count: 48
+            attack: 0.1
+            release: 0.1
+            duration_count: 144
+            segment_count: 1/16
+            voice: Fred
+            text: |
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . .   . . . . . . . . . . . . . .
+                .   . . . . . . . . . . . . . . .  .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . .   . . . . . . . . . .
+                . . . . .   . . . . . . . . . . . . .
+                . .  you and me  . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . .   . . . . . . . . . . . . . .
+                .   . . . . . . . . . . . . . . .  .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . .   . . . . . . . . . .
+                . . . . .   . . . . . . . . . . . . .
+                . .  the kit tee  . . .. . .. . .. .
+                .. . .. . .. . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . .   . . . . . . . . . . . . . .
+                .   . . . . . . . . . . . . . . .  . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . . . . . . .
+                . . . . .   . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . .  ash. . ley
+                . . .
+            randomize_segments: octaves,velocity
+            volume_range: [0.05, 0.15]
+            audio_device: sy-3
 
-  mew_chord:
-    type: chord
-    options:
-      start_count: 48
-      duration_count: 88
-      root: E3
-      chord: min
-      chord_notes: [0,12]
-      text: mew mew mew
-      voice: Victoria
-      attack: 0.33
-      release: 0.33
-      segment_count: 3/4
-      randomize_segments: octaves,velocity
-      volume_range: [0.02, 0.09]
-      audio_device: sy-2
-
-  family:
-    type: chord
-    options:
-      root: F#2
-      chord_notes: [0,12]
-      start_count: 48
-      attack: 0.1
-      release: 0.1
-      duration_count: 144
-      segment_count: 1/16
-      voice: Fred
-      text: |
-        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  you and me  . . .
-        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  the kit tee  . . .. . .. . .. . .. . .. . .. . .
-        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .   . . . . . . . . . . . . . . .  ash. . ley  . . .
-      randomize_segments: octaves,velocity
-      volume_range: [0.05, 0.15]
-      audio_device: sy-3
-
-  in_harmony:
-    type: chord
-    options:
-      root: A2
-      chord: maj
-      start_count: 48
-      attack: 0.1
-      release: 0.1
-      duration_count: 144
-      rate: 170
-      segment_count: 1/16
-      voice: Victoria
-      text: |
-         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . . .  . .. . . . . . . . . . . . . . . . . . . . . . .. . . . . . . . . . . . .  . .in harmony
-      randomize_segments: octaves,velocity
-      volume_range: [0.05, 0.089]
-      audio_device: sy-4
+    in_harmony:
+        type: chord
+        options:
+            root: A2
+            chord: maj
+            start_count: 48
+            attack: 0.1
+            release: 0.1
+            duration_count: 144
+            rate: 170
+            segment_count: 1/16
+            voice: Victoria
+            text: |
+                . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . . . .
+                . . . . . . . . . .  . . . . .
+                . . . . . . . . . . . . . . . .
+                . . . . .  . . . . . . . . . .
+                . . . . . . . . . . . . . . . .
+                . .. . . . . . . . . . . . . . .
+                . . . . . . . . .  . .. . . . . .
+                . . . . . . . . . . . . . . . . .
+                .  . .. . . . . . . . . . . . . .
+                . . . . . . . . . .  . .. . . . .
+                . . . . . . . . . . . . . . . . .
+                . .  . .. . . . . . . . . . . . .
+                . . . . . . . . . . .  . .. . . .
+                . . . . . . . . . . . . . . . . . . .
+                . . . . . . . . . . . . .  . .in harmony
+            randomize_segments: octaves,velocity
+            volume_range: [0.05, 0.089]
+            audio_device: sy-4
