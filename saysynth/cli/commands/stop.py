@@ -1,5 +1,5 @@
 """
-Stop currently running `saysynth` processes by `sequences`, `tracks`, `audio_device`, and/or `parent_pids`
+Stop currently running `saysynth` processes by `sequences`, `tracks`, `audio_devices`, and/or `parent_pids`
 """
 import click
 
@@ -51,10 +51,10 @@ def cli(**kwargs):
             continue
         all_null = False
         for val in vals:
-            click.echo(f"🛑 {red('stopping')} {yellow(key)}: {blue(val)}")
+            click.echo(f"🛑 {red('stopping')} ➡️ {yellow(key)}: {blue(val)}")
             controller.stop_child_pids(**{key: val})
             if key == "parent_pid":
                 controller.rm_parent_pid(parent_pid=val)
     if all_null:
-        click.echo(f"🛑 {red('stopping')} {yellow('all processes')}!")
+        click.echo(f"🛑 {red('stopping')} ➡️ {yellow('all processes')}!")
         controller.stop_child_pids()

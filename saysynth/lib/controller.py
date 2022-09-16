@@ -75,7 +75,7 @@ def list_pids() -> List[Dict[str, Union[str, int, List[int]]]]:
                 "child_pids": child_pids,
             }
         )
-    return sorted(pids, key=lambda x: x['seq'])
+    return sorted(pids, key=lambda x: x['seq'] + x['track'])
 
 
 def add_parent_pid(seq: str, track: str, ad: str, parent_pid: int) -> None:

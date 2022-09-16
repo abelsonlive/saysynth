@@ -16,11 +16,11 @@ def run(**kwargs):
     for p in pids:
         seq = p["seq"]
         if last_seq != seq:
-            click.echo(r"-" * 70, err=True)
+            click.echo(r"-" * 79, err=True)
             click.echo(f"{red('sequence')}: {green(p['seq'])}")
-            click.echo(r"-" * 70, err=True)
+            click.echo(r"-" * 79, err=True)
         click.echo(
-            f"➡️ {yellow('track')}: {blue(p['track'])} {yellow('audio_device')}: {blue(p['ad'])} {yellow('parent_pid')}: {blue(p['parent_pid'])} {yellow('child_pids')}: {blue(len(p['child_pids']))}"
+            f"➡️ {yellow('track')}: {blue(p['track']).ljust(21)} {yellow('audio_device')}: {blue(p['ad']).ljust(19)} {yellow('parent_pid')}: {blue(p['parent_pid']).ljust(15)} {yellow('child_pids')}: {blue(len(p['child_pids']))}"
         )
         last_seq = seq
 

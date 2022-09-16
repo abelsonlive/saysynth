@@ -82,14 +82,14 @@ def run(**kwargs):
 
         if len(audio_devices):
             for ad in audio_devices:
-                click.echo(f"🛑 {red('stopping')} all tracks on  {yellow('audio_device')}: {blue(ad)} in {yellow('sequence')}: {blue(seq)}", err=True)
+                click.echo(f"🛑 {red('stopping')} ➡️ all tracks on  {yellow('audio_device')}: {blue(ad)} in {yellow('sequence')}: {blue(seq)}", err=True)
                 controller.stop_child_pids(seq, track=None, ad=ad)
 
         else:
             if not len(tracks):
                 tracks = ["*"]
             for track in tracks:
-                click.echo(f"🛑 {red('stopping')} {yellow('track')}: { blue(track)} in {yellow('sequence')}: { blue(seq) }", err=True)
+                click.echo(f"🛑 {red('stopping')} ➡️ {yellow('track')}: { blue(track)} in {yellow('sequence')}: { blue(seq) }", err=True)
                 controller.stop_child_pids(seq, track)
 
 
@@ -113,7 +113,7 @@ def run_track_func(item):
         raise ValueError(
             f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
         )
-    click.echo(f"▶️ {green('starting')} {yellow('track')}: {blue(track)} on {yellow('audio_device')}: {blue(ad or 'default')} with {yellow('parent_pid')}: {blue(pid)}", err=True)
+    click.echo(f"▶️ {green('starting')} ➡️ {yellow('track')}: {blue(track).ljust(19)} {yellow('audio_device')}: {blue(ad or 'default').ljust(19)} {yellow('parent_pid')}: {blue(pid)}", err=True)
     return TRACK_FUNCS.get(type)(**options)
 
 
