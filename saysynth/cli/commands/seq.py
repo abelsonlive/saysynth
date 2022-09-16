@@ -10,6 +10,7 @@ from multiprocessing.pool import ThreadPool as Pool
 import click
 import yaml
 
+from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.cli.commands import arp, chord, midi, note
 from saysynth.cli.options import seq_command_arg, seq_opts
 from saysynth.lib import controller
@@ -78,17 +79,17 @@ def run(**kwargs):
             continue
 
     if command == "stop":
-        # stop by audio device
+
         if len(audio_devices):
             for ad in audio_devices:
-                click.echo(f"Stopping {seq} tracks on audio device {ad}", err=True)
+                click.echo(f"🛑 {red('stopping')} all tracks on  {yellow('audio_device')}: {blue(ad)} in {yellow('sequence')}: {blue(seq)}", err=True)
                 controller.stop_child_pids(seq, track=None, ad=ad)
 
         else:
             if not len(tracks):
                 tracks = ["*"]
             for track in tracks:
-                click.echo(f"Stopping {seq} track: {track}", err=True)
+                click.echo(f"🛑 {red('stopping')} {yellow('track')}: { blue(track)} in {yellow('sequence')}: { blue(seq) }", err=True)
                 controller.stop_child_pids(seq, track)
 
 
@@ -112,7 +113,7 @@ def run_track_func(item):
         raise ValueError(
             f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
         )
-    click.echo(f"Starting track {track} on audio_device: {ad or 'default'} with parent_pid: {pid}", err=True)
+    click.echo(f"▶️ {green('starting')} {yellow('track')}: {blue(track)} on {yellow('audio_device')}: {blue(ad or 'default')} with {yellow('parent_pid')}: {blue(pid)}", err=True)
     return TRACK_FUNCS.get(type)(**options)
 
 

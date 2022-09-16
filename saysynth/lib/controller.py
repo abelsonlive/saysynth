@@ -4,9 +4,12 @@ Utilities for registering processes as files under `~/.saysynth/pid` so they can
 import os
 import signal
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Union
 
 import click
+
+from saysynth.cli.colors import blue, green, yellow
+from saysynth.constants import DEFAULT_SEQUENCE_NAME
 
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 """
@@ -55,6 +58,26 @@ def _list_pid_file_paths(
     )
 
 
+def list_pids() -> List[Dict[str, Union[str, int, List[int]]]]:
+    """
+    List and parse all pid file paths and lookup the child pids.
+    """
+    pids = []
+    for path in _list_pid_file_paths():
+        seq, track, ad, parent_pid = str(path).split("/")[-1].split('.')
+        child_pids = lookup_child_pids(seq, track, ad, parent_pid)
+        pids.append(
+            {
+                "seq": seq if seq != DEFAULT_SEQUENCE_NAME else 'none',
+                "track": track,
+                "ad": ad if ad != 'None' else 'default',
+                "parent_pid": parent_pid,
+                "child_pids": child_pids,
+            }
+        )
+    return sorted(pids, key=lambda x: x['seq'])
+
+
 def add_parent_pid(seq: str, track: str, ad: str, parent_pid: int) -> None:
     """
     Associate a pid with a track wihin a sequence.
@@ -72,7 +95,9 @@ def add_parent_pid(seq: str, track: str, ad: str, parent_pid: int) -> None:
 
 
 def rm_parent_pid(
-    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None,
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
     parent_pid: Optional[int] = None,
 ) -> None:
     """
@@ -88,7 +113,9 @@ def rm_parent_pid(
         path.unlink()
 
 
-def add_child_pid(child_pid: int, parent_pid: int, parent_pid_file: Optional[str]) -> None:
+def add_child_pid(
+    child_pid: int, parent_pid: int, parent_pid_file: Optional[str]
+) -> None:
     """
     Add a child pid to a parent_pid.
 
@@ -120,7 +147,9 @@ def rm_child_pid(child_pid: int, parent_pid: int) -> None:
 
 
 def lookup_parent_pids(
-    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None,
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
     parent_pid: Optional[int] = None,
 ) -> List[int]:
     """
@@ -133,12 +162,15 @@ def lookup_parent_pids(
         parent_pid: An optional parent_pid to filter parent pids by
     """
     return [
-        int(str(path).split(".")[-1]) for path in _list_pid_file_paths(seq, track, ad, parent_pid)
+        int(str(path).split(".")[-1])
+        for path in _list_pid_file_paths(seq, track, ad, parent_pid)
     ]
 
 
 def lookup_child_pids(
-    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None,
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
     parent_pid: Optional[int] = None,
 ) -> List[int]:
     """
@@ -157,7 +189,9 @@ def lookup_child_pids(
 
 
 def lookup_pids(
-    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None,
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
     parent_pid: Optional[int] = None,
 ) -> None:
     """
@@ -169,11 +203,16 @@ def lookup_pids(
         ad: An optional audio device to filter pids by
         parent_pid: An optional parent_pid to filter pids by
     """
-    return lookup_parent_pids(seq, track, ad, parent_pid) + lookup_child_pids(seq, track, ad, parent_pid)
+    return lookup_parent_pids(seq, track, ad, parent_pid) + lookup_child_pids(
+        seq, track, ad, parent_pid
+    )
 
 
 def stop_child_pids(
-    seq: Optional[str] = None, track: Optional[str] = None, ad: Optional[str] = None, parent_pid: Optional[int] = None,
+    seq: Optional[str] = None,
+    track: Optional[str] = None,
+    ad: Optional[str] = None,
+    parent_pid: Optional[int] = None,
 ) -> None:
     """
     Stop all the child pids of a parent.
@@ -201,7 +240,12 @@ def handle_cli_options(command, **kwargs) -> dict:
         command: The name of the cli command (eg: `chord`)
     """
     parent_pid = os.getpid()
-    add_parent_pid('__sy__', command, kwargs.get('audio_device'), parent_pid)
-    click.echo(f'Starting {command} with pid: {parent_pid}', err=True)
-    kwargs['parent_pid'] = parent_pid
+    add_parent_pid(
+        DEFAULT_SEQUENCE_NAME, command, kwargs.get("audio_device"), parent_pid
+    )
+    click.echo(
+        f"▶️ {green('starting')} {blue(command)} with {yellow('pid')}: {blue(parent_pid)}",
+        err=True,
+    )
+    kwargs["parent_pid"] = parent_pid
     return kwargs

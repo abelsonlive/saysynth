@@ -12,6 +12,7 @@ from saysynth.cli.options import (adsr_opts, group_options, phoneme_opts,
                                   segment_opts, show_volume_opts, start_opts,
                                   text_opt, velocity_emphasis_opt,
                                   volume_range_opt)
+from saysynth.constants import DEFAULT_SEQUENCE_NAME
 
 
 def run(**kwargs):
@@ -49,6 +50,6 @@ def cli(**kwargs):
     """
     parent_pid = os.getpid()
     ad = kwargs.get('audio_device', '')
-    controller.add_parent_pid('__sy__', 'midi', ad, parent_pid)
+    controller.add_parent_pid(DEFAULT_SEQUENCE_NAME, 'midi', ad, parent_pid)
     kwargs['parent_pid'] = parent_pid
     return run(**kwargs)
