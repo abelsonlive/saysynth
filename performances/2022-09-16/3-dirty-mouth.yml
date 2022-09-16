@@ -121,6 +121,7 @@ tracks:
             duration_count: 144
             segment_count: 1/6
             volume_range: [0.01, 0.23]
+            audio_device: sy-4
 
     high_chord2:
         type: chord
@@ -136,3 +137,4 @@ tracks:
             duration_count: 168
             segment_count: 1/6
             volume_range: [0.01, 0.23]
+            audio_device: sy-4
