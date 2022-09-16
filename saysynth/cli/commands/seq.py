@@ -38,6 +38,7 @@ def run(**kwargs):
     tracks = kwargs.get("tracks") or []
     audio_devices = kwargs.get("audio_devices") or []
 
+    click.echo("-" * 79, err=True)
     click.echo(f"{red('sequence')}: {yellow(seq)}", err=True)
     click.echo("-" * 79, err=True)
     # play/start sequences/tracks
