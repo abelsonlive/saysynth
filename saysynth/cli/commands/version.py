@@ -12,4 +12,4 @@ def cli():
     """
     Print the current version of `saysynth` to the console.
     """
-    click.echo(f"ℹ️ {green('saysynth')} ({red('sy')}) {yellow('version:')} {blue(VERSION)}", err=True)
+    click.echo(f"➡️ {green('saysynth')} ({red('sy')}) {yellow('version:')} {blue(VERSION)}", err=True)
