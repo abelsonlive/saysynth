@@ -267,15 +267,17 @@ To install via `git` for local development:
 - [ ] (5) Write "How to make music with saysynth" blog post.
 
 ### stretch
-- [ ] (3) Fix off-by-one error in midi/arp
-- [ ] (2) what to log?
+
 - [ ] (2) Refactor Sequence into a class.
 
 ### out of scope
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 
 ### done
-
+- [x] (3) Fix off-by-one error in midi/arp (hack for now: add periods)
+- [x] (2) colored logging
+- [x] (2) what to log?
+- [x] (2) sy list command
 - [x] (5) Write New Readme
 - [x] (4) Write Class and CLI Documentation
 - [x] (3) Add stop functionality for all commands (namespace them under `arp` etc?)

@@ -1,5 +1,5 @@
 """
-Stop all currently running `say` processes.
+Stop currently running `say` processes by `sequence`, `track`, `audio_device`, and/or `parent_pid`
 """
 import click
 
@@ -41,7 +41,9 @@ from saysynth.cli.colors import blue, red, yellow
     default=None,
 )
 def cli(**kwargs):
-    """ """
+    """
+    Stop currently running `say` processes by `sequence`, `track`, `audio_device`, and/or `parent_pid`
+    """
     all_null = True
     for key in ["seq", "track", "ad", "parent_pid"]:
         vals = kwargs.get(key, None)

@@ -39,7 +39,8 @@ class MidiTrack(SayObject):
         # text / lyrics
         self.lyrics = None
         if text:
-            self.lyrics = Lyrics(text)
+            # HACK: add padding to prevent skipping phonemes
+            self.lyrics = Lyrics(' . ' + text + ' . ')
 
     @cached_property
     def notes(self) -> List[Note]:
