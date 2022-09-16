@@ -179,7 +179,7 @@ tracks: # list of tracks / configurations
 
 Where `globals` define options shared between all `tracks`, each of which have a `type` which corresponds to a <code>saysynth</code> command (`chord`, `midi`, `note`, and/or `arp`) and a set of `options`.
 
-##### **sy seq <cmd>**
+**subcommands**
 
 `sy seq` provides multiple subcommands to control the behavior of your sequence. These include:
 
@@ -208,29 +208,31 @@ You can see the full list of options for this command via `sy seq --help`.
 #### **sy stop**
 <hr/>
 
-`sy stop` allows you to stop any track (and its children) via a `pid`. You can also pass in `all` to stop all running tracks.
+`sy stop` allows you to stop currently running <code>saysynth</code> processes by `sequences`, `tracks`, `audio_devices`, and/or `parent_pids`.
+Omit all the flags to stop all running processes.
 
 _example_:
 
 ```shell
 sy note D#3 -rp Fred:drone  -x
+sy note G#3 -rp Fred:drone  -x
 sleep 1
-echo "stopping note now!"
-sy stop all
+echo "stopping all notes now!"
+sy stop -t note
 ```
 
 #### **sy version**
 <hr/>
 
-<code>sy version</code> accepts a chord root (eg: C3) or midi note number (eg: 69) and generates multiple `say` commands generating a polyphonic chord.
+<code>sy version</code> prints the current version of <code>saysynth</code>
 
 _example_:
 
 ```
-sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+sy version
 ```
 
-You can see the full list of options for this command via `sy chord --help`.
+You can see the full list of options for this command via `sy version --help`.
 
 ### Python API
 <hr/>

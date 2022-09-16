@@ -1,5 +1,5 @@
 """
-Stop currently running `say` processes by `sequence`, `track`, `audio_device`, and/or `parent_pid`
+Stop currently running `saysynth` processes by `sequences`, `tracks`, `audio_device`, and/or `parent_pids`
 """
 import click
 
