@@ -13,15 +13,15 @@ Sounds like this:
 
 <center><iframe width="100%"  src="https://www.youtube.com/embed/NnsDFSXBWoM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
 
-At some point in Fred's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of his voice. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme) and were eventually expanded to "Alex" and "Victoria", two other built-in voices. The syntax for this DSL looks something like this:
+At some point in Fred's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of his voice. These capabilities were provided via a [domain-specific language](https://en.wikipedia.org/wiki/Domain-specific_language) (DSL) Apple created to specify the duration and pitch contours of individual [phonemes](https://en.wikipedia.org/wiki/Phoneme). Eventually, this DSL was expanded to support "Alex" and "Victoria", two other built-in voices. The syntax for this DSL looks something like this:
 
 ```
 AA {D 120; P 176.9:0 171.4:22 161.7:61}
 ```
 
-where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` is the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in colon-separated pairs of frequnecy and percentage duration.
+Where `AA` is a [valid phoneme](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1), `D 120` is the duration of the phoneme in milliseconds, and ` P 176.9:0 171.4:22 161.7:61` represents the pitch contour for the phoneme in colon-separated pairs of frequnecy and percentage duration.
 
-<code>saysynth</code> works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)) and generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)). Full text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words.
+<code>saysynth</code> works by harnessing this DSL to create musical passages with the `say` command, mapping notes onto their associated frequencies (via my associated library [`midi-utils`](https://gitlab.com/gltd/midi-utils/)), generating phonemes with pitch contours (as described in [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7)), and spawning many subprocesses to create polyphonic, mostly drone-oriented music. Rudimentary text-to-speech capabilities are provided by [`g2p-en`](https://pypi.org/project/g2p-en/), a library for extracting phonemes from words, though, as of now, a lot of trial and error is necessary to get this to sound decent.
 
 ## Installation
 <hr/>
@@ -153,7 +153,7 @@ You can see the full list of options for this command via `sy note --help`.
 #### **sy seq**
 <hr/>
 
-`sy seq` accepts a `yaml` filepath specifying multiple <code>saysynth</code> commands to be concurrently executed. Each commond
+`sy seq` accepts a `yaml` filepath specifying multiple <code>saysynth</code> commands to be concurrently executed.
 
 The `yaml` file might look something like this:
 
@@ -177,10 +177,28 @@ tracks: # list of tracks / configurations
       root: F#3
 ```
 
-_example_:
+Where `globals` define options shared between all `tracks`, each of which have a `type` which corresponds to a <code>saysynth</code> command (`chord`, `midi`, `note`, and/or `arp`) and a set of `options`.
+
+##### **sy seq <cmd>**
+
+`sy seq` provides multiple subcommands to control the behavior of your sequence. These include:
+
+- `play`: Play the sequence as-is, from beginning to end, respecting any `start_*` configurations.
+- `start`: Launch all tracks in the sequence immediately, irregardless of any `start_*` configurations.
+- `stop`: Stop one or more tracks currently playing from the sequence.
+- `echo`: Print the sequence to the console.
+- `render`: Render all tracks in the sequence as separate, monophonic audio-files.
+
+Each of these subcommands accepts command line flags, as well. For instance, `--tracks` allows you to
+`play`, `start`, `stop`, or `render` only certain tracks in the sequence. Similarly `--audio-devices` allows
+you to filter tracks which are configured to play on certain audio outputs. `--config-overrides` provides the ability to override global and track-level configurations at runtime by passing in yaml-formatted configurations, eg: `-c '{"foo":"bar"}'`. These configurations can be specified at the track-level by nesting them under the track name, eg: `-c '{"track":{"foo":"bar"}}'`. Finally, `--output-dir` allows you to specify the directory to write audio files into as a part of the `render` command.
+
+_examples_:
 
 ```shell
-sy seq play examples/sequence.yml
+sy seq play examples/hello-world.yml
+sleep 10
+sy seq stop examples/hello-world.yml -t hello_world
 ```
 
 You can also see an archive of my past <code>saysynth</code> [performances](https://gitlab.com/gltd/saysynth/-/tree/main/performances) for examples of sequences.
