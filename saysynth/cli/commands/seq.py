@@ -38,6 +38,8 @@ def run(**kwargs):
     tracks = kwargs.get("tracks") or []
     audio_devices = kwargs.get("audio_devices") or []
 
+    click.echo(f"{red('sequence')}: {yellow(seq)}", err=True)
+    click.echo("-" * 79, err=True)
     # play/start sequences/tracks
     if command in ["play", "start", "render"]:
         track_configs = []
@@ -72,7 +74,7 @@ def run(**kwargs):
             base_track_config["options"] = track_options
             ad = track_options.get("audio_device", None)
             if not len(audio_devices) or ad in audio_devices:
-                track_configs.append((seq, track, ad, base_track_config))
+                track_configs.append((seq, track, ad, base_track_config, command))
 
         # run everything
         for _ in Pool(len(track_configs)).imap(run_track_func, track_configs):
@@ -82,19 +84,19 @@ def run(**kwargs):
 
         if len(audio_devices):
             for ad in audio_devices:
-                click.echo(f"🛑 {red('stopping')} ➡️ all tracks on  {yellow('audio_device')}: {blue(ad)} in {yellow('sequence')}: {blue(seq)}", err=True)
+                click.echo(f"🛑 {red('stopping')} ➡️ all tracks on  {yellow('audio_device')}: {blue(ad)}", err=True)
                 controller.stop_child_pids(seq, track=None, ad=ad)
 
         else:
             if not len(tracks):
                 tracks = ["*"]
             for track in tracks:
-                click.echo(f"🛑 {red('stopping')} ➡️ {yellow('track')}: { blue(track)} in {yellow('sequence')}: { blue(seq) }", err=True)
+                click.echo(f"🛑 {red('stopping')} ➡️ {yellow('track')}: { blue(track)}", err=True)
                 controller.stop_child_pids(seq, track)
 
 
 def run_track_func(item):
-    seq_name, track, ad, kwargs = item
+    seq_name, track, ad, kwargs, command = item
     pid = os.getpid()
     parent_pid_file = controller.add_parent_pid(seq_name, track, ad, pid)
     type = kwargs.get("type", None)
@@ -113,7 +115,10 @@ def run_track_func(item):
         raise ValueError(
             f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
         )
-    click.echo(f"▶️ {green('starting')} ➡️ {yellow('track')}: {blue(track).ljust(19)} {yellow('audio_device')}: {blue(ad or 'default').ljust(19)} {yellow('parent_pid')}: {blue(pid)}", err=True)
+    colorfx = green
+    if command == "stop":
+        colorfx = red
+    click.echo(f"▶️ {colorfx(f'{command}ing')} ➡️ {yellow('track')}: {blue(track).ljust(26)} {yellow('audio_device')}: {blue(ad or 'default').ljust(20)} {yellow('parent_pid')}: {blue(pid)}", err=True)
     return TRACK_FUNCS.get(type)(**options)
 
 

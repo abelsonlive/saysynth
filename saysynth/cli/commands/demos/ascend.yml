@@ -24,7 +24,7 @@ tracks:
             randomize_segments: octaves,velocity
             volume_range: [0.0, 0.4]
 
-    fast_chords_2:
+    fast_chords2:
         type: chord
         options:
             start_count: 32
@@ -54,7 +54,7 @@ tracks:
             rate: 160
             volume_range: [0.1, 0.33]
 
-    descending_melody:
+    desc_melody:
         type: arp
         options:
             start_count: 80
@@ -71,7 +71,7 @@ tracks:
             rate: 160
             volume_range: [0.1, 0.25]
 
-    asecnding_melody:
+    asc_melody:
         type: arp
         options:
             start_count: 96
