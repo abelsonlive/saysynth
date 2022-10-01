@@ -270,12 +270,15 @@ To install via `git` for local development:
 - [ ] (5) Write "How to make music with saysynth" blog post.
 - [ ] (3) Calculate duration of each track and log it when starting the track.
 
+
 ### stretch
 - [ ] (2) detect and enumerate multiple sequences of the same name in controller store
-- [ ] (2) Refactor Sequence into a class.
+- [ ] (4) Finish adding type hints throughout codebase
+- [ ] (4) Finish adding parameter documentation throughout codebase
 
 ### out of scope
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
+- [ ] (2) Refactor Sequence into a class.
 
 ### done
 - [x] (3) Figure out bug with duration of `sy arp` (it's probably in `midi-utils`)
