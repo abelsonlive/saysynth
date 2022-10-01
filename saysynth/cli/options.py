@@ -37,7 +37,6 @@ def prepare_options_for_say(input_text: str, **kwargs):
     if rp and ":" in rp:
         kwargs["voice"] = rp.split(":")[0].strip().title()
     kwargs["input_text"] = input_text
-    kwargs["exec"] = True
     return kwargs
 
 

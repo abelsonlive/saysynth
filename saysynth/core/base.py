@@ -54,7 +54,7 @@ class SayObject(object):
         output_file = kwargs.get("output_file")
         if output_file:
             klass.write(output_file)
-        elif not kwargs.get("exec", False):
+        elif kwargs.get("no_exec", False):
             sys.stdout.write(klass.to_say_text())
         else:
             klass.play(**kwargs)
