@@ -32,7 +32,7 @@ class Font(object):
 
     def play(self, **kwargs) -> None:
         try:
-            os.makedirs(kwargs['output_dir'])
+            os.makedirs(kwargs["output_dir"])
         except FileExistsError:
             pass
         # generate files for each note in the scale
@@ -54,7 +54,7 @@ class Font(object):
                 voice=kwargs["voice"],
                 rate=kwargs["rate"],
                 audio_output_file=audio_output_file,
-                wait_for_process=True
+                wait=True,
             )
             if not os.path.exists(audio_output_file):
                 raise RuntimeError(

@@ -21,6 +21,7 @@ class SaySynthCLI(click.MultiCommand):
     The SaySynthCLI dynamically loads functions from the
     `saysynth.cli.commands` module.
     """
+
     commands = COMMAND_NAMES
 
     def list_commands(self, ctx):

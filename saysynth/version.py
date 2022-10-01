@@ -3,7 +3,7 @@ This module exists to sync the version
 returned via `sy version` to that which is
 in `setup.py`.
 """
-VERSION = "0.1.6"
+VERSION = "0.1.7"
 """
 The current version of `saysynth`
 """

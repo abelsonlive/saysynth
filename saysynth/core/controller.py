@@ -64,18 +64,18 @@ def list_pids() -> List[Dict[str, Union[str, int, List[int]]]]:
     """
     pids = []
     for path in _list_pid_file_paths():
-        seq, track, ad, parent_pid = str(path).split("/")[-1].split('.')
+        seq, track, ad, parent_pid = str(path).split("/")[-1].split(".")
         child_pids = lookup_child_pids(seq, track, ad, parent_pid)
         pids.append(
             {
-                "seq": seq if seq != DEFAULT_SEQUENCE_NAME else 'none',
+                "seq": seq if seq != DEFAULT_SEQUENCE_NAME else "none",
                 "track": track,
-                "ad": ad if ad != 'None' else 'default',
+                "ad": ad if ad != "None" else "default",
                 "parent_pid": parent_pid,
                 "child_pids": child_pids,
             }
         )
-    return sorted(pids, key=lambda x: x['seq'] + x['track'])
+    return sorted(pids, key=lambda x: x["seq"] + x["track"])
 
 
 def add_parent_pid(seq: str, track: str, ad: str, parent_pid: int) -> None:

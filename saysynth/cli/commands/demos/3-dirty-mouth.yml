@@ -6,7 +6,6 @@ globals:
     segment_bpm: 120
     beat_bpm: 120
     rate: 160
-    exec: true
     stereo: true
 tracks:
     bass_arp:

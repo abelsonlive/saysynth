@@ -268,15 +268,17 @@ To install via `git` for local development:
 
 ### v1
 - [ ] (5) Write "How to make music with saysynth" blog post.
+- [ ] (3) Figure out bug with duration of `sy arp` (it's probably in `midi-utils`)
 
 ### stretch
-- [ ] (2) detect and enumerate multiple sequences in controller store
+- [ ] (2) detect and enumerate multiple sequences of the same name in controller store
 - [ ] (2) Refactor Sequence into a class.
 
 ### out of scope
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 
 ### done
+- [ ] (2) Add `wait` option.
 - [x] (3) Fix off-by-one error in midi/arp (hack for now: add periods)
 - [x] (2) colored logging
 - [x] (2) what to log?

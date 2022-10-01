@@ -10,7 +10,7 @@ import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
-from saysynth.constants import (SAY_COLORS, SAY_EMPHASIS, SAY_PHONEME_CLASSES,
+from saysynth.constants import (SAY_EMPHASIS, SAY_PHONEME_CLASSES,
                                 SAY_SEGMENT_MAX_DURATION,
                                 SAY_SHOW_VOLUME_PER_NOTE,
                                 SAY_SHOW_VOLUME_PER_SEGMENT, SAY_TUNED_VOICES,
@@ -56,6 +56,7 @@ bpm_opt = click.option(
     "--duration-bpm",
     "duration_bpm",
     default=120,
+    show_default=True,
     type=float,
     help="The bpm to use when calculating note duration.",
 )
@@ -191,6 +192,7 @@ segment_bpm_opt = click.option(
     "-sb",
     "--segment-bpm",
     default=120.0,
+    show_default=True,
     type=float,
     help="The bpm to use when calculating phoneme duration",
 )
@@ -307,6 +309,7 @@ decay_opt = click.option(
     "-de",
     "--decay",
     default=0.0,
+    show_default=True,
     type=float,
     help="The percentage of the duration it takes to reach the sustain volume of the note",
 )
@@ -341,10 +344,16 @@ adsr_opts = group_options(
 # Say Options
 exec_opt = click.option(
     "-x",
-    "--exec",
-    is_flag=True,
+    "--no-exec",
+    is_flag=False,
     default=False,
-    help="Run the generated text through the `say` command.",
+    help=(
+        "Don't execute the say command and print the text to the console instead. "
+        "NOTE: This doesn't work with the `chord` command since this launches "
+        "multiple subprocesses and the outputted text will be jumbled. "
+        "In order to output the text representation of a chord, use "
+        "the `--output-file` option."
+    ),
 )
 
 rate_opt = click.option(
@@ -363,12 +372,13 @@ voice_opt = click.option(
     show_default=True,
     help="Voice to use",
 )
-# input_file_opt = click.option(
-#     '-i',
-#     "--input-file",
-#     type=click.File(mode = "w"),
-#     help="File to read text input from"
-# )
+input_file_opt = click.option(
+    "-i",
+    "--input-file",
+    type=str,
+    help="Filepath to read text input for say from",
+    default=None,
+)
 output_file_opt = click.option(
     "-ao",
     "--audio-output-file",
@@ -396,6 +406,7 @@ sample_size_opt = click.option(
     "--sample-size",
     type=int,
     default=32,
+    show_default=True,
     help="Sample size of the signal (1:32)",
 )
 sample_rate_opt = click.option(
@@ -403,39 +414,52 @@ sample_rate_opt = click.option(
     "--sample-rate",
     type=int,
     default=22050,
+    show_default=True,
     help="Sample rate of the signal (0:22050)",
 )
 quality_opt = click.option(
-    "-qu", "--quality", type=int, default=127, help="Quality of the signal (1:127)"
+    "-qu",
+    "--quality",
+    type=int,
+    default=127,
+    help="Quality of the signal (1:127)",
+    show_default=True,
 )
-progress_bar_opt = click.option(
-    "-pg",
-    "--progress",
+wait_opt = click.option(
+    "-w",
+    "--wait",
     is_flag=True,
     default=False,
-    help="Whether or not to display an interactive progress bar",
+    help="Whether or not to wait for the process to complete.",
 )
-interactive_opt = click.option(
-    "-in",
-    "--interactive",
-    is_flag=True,
-    default=False,
-    help="Whether or not to display highlighted text",
-)
-text_color_opt = click.option(
-    "-cf",
-    "--text-color",
-    type=click.Choice(SAY_COLORS),
-    default="white",
-    help="The text color to use when displaying highlighted text",
-)
-bg_color_opt = click.option(
-    "-cb",
-    "--bg-color",
-    type=click.Choice(SAY_COLORS),
-    default="black",
-    help="The background color to use when displaying highlighted text",
-)
+# progress_bar_opt = click.option(
+#     "-pg",
+#     "--progress",
+#     is_flag=True,
+#     default=False,
+#     help="Whether or not to display an interactive progress bar",
+# )
+# interactive_opt = click.option(
+#     "-in",
+#     "--interactive",
+#     is_flag=True,
+#     default=False,
+#     help="Whether or not to display highlighted text",
+# )
+# text_color_opt = click.option(
+#     "-cf",
+#     "--text-color",
+#     type=click.Choice(SAY_COLORS),
+#     default="white",
+#     help="The text color to use when displaying highlighted text",
+# )
+# bg_color_opt = click.option(
+#     "-cb",
+#     "--bg-color",
+#     type=click.Choice(SAY_COLORS),
+#     default="black",
+#     help="The background color to use when displaying highlighted text",
+# )
 
 output_file_opt = click.option(
     "-o",
@@ -449,6 +473,7 @@ CLI options for `say`
 """
 say_opts = group_options(
     exec_opt,
+    wait_opt,
     rate_opt,
     voice_opt,
     output_file_opt,
@@ -458,10 +483,10 @@ say_opts = group_options(
     sample_size_opt,
     sample_rate_opt,
     quality_opt,
-    progress_bar_opt,
-    interactive_opt,
-    text_color_opt,
-    bg_color_opt,
+    # progress_bar_opt,
+    # interactive_opt,
+    # text_color_opt,
+    # bg_color_opt,
 )
 
 
@@ -571,7 +596,7 @@ velocities_opt = click.option(
 loops_opt = click.option(
     "-l",
     "--loops",
-    default=4,
+    default=None,
     show_default=True,
     type=int,
     help="The number of times to loop the notes",

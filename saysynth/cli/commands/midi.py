@@ -49,7 +49,7 @@ def cli(**kwargs):
     Synthesize a melody from a monophonic midi file.
     """
     parent_pid = os.getpid()
-    ad = kwargs.get('audio_device', '')
-    controller.add_parent_pid(DEFAULT_SEQUENCE_NAME, 'midi', ad, parent_pid)
-    kwargs['parent_pid'] = parent_pid
+    ad = kwargs.get("audio_device", "")
+    controller.add_parent_pid(DEFAULT_SEQUENCE_NAME, "midi", ad, parent_pid)
+    kwargs["parent_pid"] = parent_pid
     return run(**kwargs)

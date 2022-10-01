@@ -25,7 +25,9 @@ class Lyrics(object):
         return self.phonemes[seg_index]
 
     def get_phonemes(self, start_at: int = 0, end_at: int = -1) -> List[str]:
-        """ """
+        """
+        Get phonemes of these lyrics between a specific index range.
+        """
         return self.phonemes[start_at:end_at]
 
     @cached_property

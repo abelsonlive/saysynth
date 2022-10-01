@@ -32,5 +32,5 @@ def cli(**kwargs):
     """
     Generate an individual note.
     """
-    kwargs = controller.handle_cli_options('note', **kwargs)
+    kwargs = controller.handle_cli_options("note", **kwargs)
     return run(**kwargs)

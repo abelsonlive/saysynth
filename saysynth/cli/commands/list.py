@@ -17,7 +17,7 @@ def run(**kwargs):
         seq = p["seq"]
         if last_seq != seq:
             click.echo(r"-" * 79, err=True)
-            click.echo(f"{red('sequence')}: {green(p['seq'])}")
+            click.echo(f"{red('sequence')}: {green(seq)}")
             click.echo(r"-" * 79, err=True)
         click.echo(
             f"➡️ {yellow('track')}: {blue(p['track']).ljust(23)} {yellow('audio_device')}: {blue(p['ad']).ljust(18)} {yellow('parent_pid')}: {blue(p['parent_pid']).ljust(14)} {yellow('child_pids')}: {blue(len(p['child_pids']))}"

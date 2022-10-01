@@ -12,7 +12,12 @@ from saysynth.cli.options import seq_command_arg, seq_opts
 
 DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
 DEMO_NAMES = {
-    f.split("/")[-1].split(".yml")[0][2:].strip(): f.split("/")[-1].split(".yml")[0].split('-')[0].strip()
+    f.split("/")[-1]
+    .split(".yml")[0][2:]
+    .strip(): f.split("/")[-1]
+    .split(".yml")[0]
+    .split("-")[0]
+    .strip()
     for f in os.listdir(DEMO_DIR)
 }
 

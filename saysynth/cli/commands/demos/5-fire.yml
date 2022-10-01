@@ -7,7 +7,6 @@ globals:
     beat_bpm: 65
     note_bpm: 65
     rate: 160
-    exec: true
     stereo: true
 tracks:
     water:

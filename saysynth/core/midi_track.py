@@ -40,7 +40,7 @@ class MidiTrack(SayObject):
         self.lyrics = None
         if text:
             # HACK: add padding to prevent skipping phonemes
-            self.lyrics = Lyrics(' . ' + text + ' . ')
+            self.lyrics = Lyrics(" . " + text + " . ")
 
     @cached_property
     def notes(self) -> List[Note]:

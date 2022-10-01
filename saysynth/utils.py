@@ -67,7 +67,7 @@ def rescale(
     x: Union[int, float],
     range_x: List[Union[int, float]],
     range_y: List[Union[int, float]],
-    sig_digits: int = 3
+    sig_digits: int = 3,
 ) -> float:
     """
     Rescale value `x` to scale `y` give the range of `x` and the range of `y`

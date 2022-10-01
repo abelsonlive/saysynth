@@ -6,7 +6,6 @@ globals:
     segment_bpm: 80
     rate: 160
     stereo: true
-    exec: true
     voice: Fred
 
 tracks:

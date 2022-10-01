@@ -92,7 +92,7 @@ class Arp(SayObject):
         self.lyrics = None
         if text:
             # HACK: add padding to prevent skipping phonemes
-            self.lyrics = Lyrics(' . ' + text + ' . ')
+            self.lyrics = Lyrics(" . " + text + " . ")
 
     def _get_kwargs(self, index, **kwargs):
         """
