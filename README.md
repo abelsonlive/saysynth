@@ -269,11 +269,11 @@ To install via `git` for local development:
 ### v1
 - [ ] (5) Write "How to make music with saysynth" blog post.
 - [ ] (3) Edit demos to have sane durations.
+- [ ] (4) Finish adding type hints throughout codebase
+- [ ] (4) Finish adding parameter documentation throughout codebase
 
 ### stretch
 - [ ] (2) detect and enumerate multiple sequences of the same name in controller store
-- [ ] (4) Finish adding type hints throughout codebase
-- [ ] (4) Finish adding parameter documentation throughout codebase
 
 ### out of scope
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?

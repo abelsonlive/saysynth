@@ -15,44 +15,86 @@ from .segment import Segment
 class Arp(SayObject):
     def __init__(
         self,
-        text: Optional[str] = None,  # text to 'sing'
-        notes: List[int] = [],  # arbitrary list of notes to arpeggiate
-        root: str = "A3",  # root note of chord
-        chord: str = "min6_9",  # chord name,
-        inversions: List[int] = [],  # inversions list
-        stack: int = 0,  # stack a chord up or down
+        text: Optional[str] = None,
+        notes: List[int] = [],
+        root: str = "C2",
+        chord: str = "min6_9",
+        inversions: List[int] = [],
+        stack: int = 0,
         styles: List[str] = ["down"],
-        octaves: List[int] = [0],  # a list of octaves to add to the notes (eg: [-1, 2])
+        octaves: List[int] = [0],
         velocities: List[int] = [100],
-        # a list of velocities to apply across notes,
-        # velocities are retrieved using a modulo so
-        # this can be any duration and will be applied
-        # in order
         show_volume_per_note: int = 3,
-        beat_bpm: float = 131.0,  # bpm to use when determining beat length
-        beat_count: Union[float, int, str] = "1/16",  # count of one beat of the arp
-        beat_time_sig: str = "4/4",  # time signature of arp
-        beat_duration: Optional[float] = None,  # the time of the note in ms
-        note_bpm: float = 131.0,  # bpm to use when determining note duration
+        beat_bpm: float = 131.0,
+        beat_count: Union[float, int, str] = "1/16",
+        beat_time_sig: str = "4/4",
+        beat_duration: Optional[float] = None,
+        note_bpm: float = 131.0,
         note_count: Union[
             float, int, str
-        ] = "3/64",  # count of note legth (should be less than or equat to beat count)
-        note_time_sig: str = "4/4",  # time signature of arp
-        note_duration: Optional[float] = None,  # arbitrary duration of note in ms
+        ] = "3/64",
+        note_time_sig: str = "4/4",
+        note_duration: Optional[float] = None,
         randomize_start: Optional[List[int]] = None,
-        start_bpm: float = 131.0,  # bpm to use when determining the start of the arp and adds silence at the beginning
-        start_count: Union[float, int, str] = 0,  # the start beat count
-        start_time_sig: str = "4/4",  # time signature to use when determining start
+        start_bpm: float = 131.0,
+        start_count: Union[float, int, str] = 0,
+        start_time_sig: str = "4/4",
         start_duration: Optional[
             float
-        ] = None,  # the amount of silence to add at the beginning in ms
-        duration_bpm: float = 131.0,  # bpm to use when determining note duration
-        duration_count: Union[float, int, str] = "16",  # the duration beat count
-        duration_time_sig: str = "4/4",  # time signature to use when determining duration
-        duration: Optional[float] = None,  # the total duration of the pattern in ms
+        ] = None,
+        duration_bpm: float = 131.0,
+        duration_count: Union[float, int, str] = "16",
+        duration_time_sig: str = "4/4",
+        duration: Optional[float] = None,
         loops: Optional[int] = None,
         **note_options,
     ):
+        """
+        Generate an arpeggiated melody
+
+        Args:
+            text: text to 'sing'
+            notes: an arbitrary list of notes to arpeggiate
+            root: root note of chord to arpeggiate
+            chord: the chord name
+            inversions: a list of inversions to apply to the chord notes
+            stack: Stack a chord up (1) or down (-1)
+            styles: A list of arpeggiated style names.
+                    See https://gitlab.com/gltd/midi-utils/-/blob/main/midi_utils/arp.py for the full list.
+            octaves: A list of octaves to add to the notes (eg: [-1, 2])
+            velocities: A list of velocities for each note of the arpeggiator.
+                        If this list is shorter than the list of notes, a modulo
+                        operator is user.
+            show_volume_per_note: How many notes it takes to re-adjust the volume/velocity.
+                                  This parameter exists because too many volume changes
+                                  can cause sporadically audio to dropout.
+            beat_bpm: The bpm to use when calculating the duration of each beat of the arp.
+            beat_count: The count of one beat of the arp
+            beat_time_sig: str = The time signature of the arp.
+            beat_duration: The duration of the beat. If provided, this overrides
+                           the other beat_* parameters.
+            note_bpm: The bpm to use when calculating the duration of each note of the arp.
+                      By default, this is the
+            note_count: The count of one beat of the arp
+            note_time_sig: str = The time signature of the arp.
+            note_duration: The duration of the beat. If provided, this overrides
+                           the other note_* parameters.
+            randomize_start: Optional[List[int]] = None,
+            start_bpm: bpm to use when determining the start of the arp. The start_* parameters
+                       adds silence at the beginning of the arpeggiator. This is particularly
+                       useful when creating sequences.
+            start_count: The count of one beat of starting silence.
+            start_time_sig: The time signature to use when calculating the duration
+                           of one beat of starting silence.
+            start_duration: The amount of silence to add at the beginning in ms
+            duration_bpm: bpm to use when determining the duration of the arpeggiator.
+            duration_count: The duration beat count
+            duration_time_sig: Time signature to use when determining duration
+            duration: The total duration of the pattern in ms.
+            loops: The number of times to loop the pattern.
+                   This overrides `duration_*` settings.
+
+        """
         self.styles = styles
 
         if randomize_start:
