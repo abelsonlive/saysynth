@@ -7,6 +7,9 @@ import os
 import tempfile
 from typing import List, Union
 
+from .constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
+                        DEFAULT_BPM_TIME_SIG)
+
 
 def frange(start: float, stop: float, by: float, sig_digits: int = 5):
     """
@@ -15,7 +18,7 @@ def frange(start: float, stop: float, by: float, sig_digits: int = 5):
     Args:
         start: The starting value of the range.
         stop: The ending value of the range.
-        by: the amount to divid the range by.
+        by: the amount to divide the range by.
         sig_digits:  The number of significant digits to use when rounding.
 
     """
@@ -45,22 +48,24 @@ def make_tempfile(format: str = "txt"):
 
 
 def bpm_to_time(
-    bpm: float = 120.00, count: Union[str, int, float] = 1, timesig: str = "4/4"
+    bpm: float = 120.00,
+    count: Union[str, int, float] = 1,
+    time_sig: str = DEFAULT_BPM_TIME_SIG,
 ) -> float:
     """
-    Take a bpm, note count, and timesig and return a length in seconds
+    Take a bpm, note count, and timesig and return a length in milliseconds
     Args:
         bpm: The bpm as a float
         count: the count as a string, int, or float (eg: '2/1', 2, 2.0 )
-        timesig: Time time signatur as a string (eg: '4/4')
+        timesig: The time signature as a string (eg: '4/4')
 
     """
     if isinstance(count, str):
         if "/" in count:
             numerator, denominator = count.split("/")
             count = float(numerator) / float(denominator)
-    time_segs = timesig.split("/")
-    return (60.00 / float(bpm)) * float(time_segs[0]) * float(count) * 1000.0
+    time_segments = time_sig.split("/")
+    return (60.00 / float(bpm)) * float(time_segments[0]) * float(count) * 1000.0
 
 
 def rescale(
@@ -89,3 +94,30 @@ def rescale(
     scale_factor = float(y_span) / float(x_span)
 
     return round(y_min + (x - x_min) * scale_factor, sig_digits)
+
+
+def calculate_total_duration(**kwargs) -> float:
+    """
+    Calculate the total duration of a track/chord/etc.
+    """
+    if not kwargs.get("start_duration", None):
+        start_duration = bpm_to_time(
+            kwargs.get("start_bpm", DEFAULT_BPM_TIME_BPM),
+            kwargs.get("start_count", DEFAULT_BPM_TIME_COUNT),
+            kwargs.get("start_time_sig", DEFAULT_BPM_TIME_SIG),
+        )
+    else:
+        start_duration = kwargs.get("start_duration", 0)
+    if not kwargs.get("duration", None):
+        duration = bpm_to_time(
+            kwargs.get("duration_bpm", DEFAULT_BPM_TIME_BPM),
+            kwargs.get("duration_count", DEFAULT_BPM_TIME_COUNT),
+            kwargs.get("duration_time_sig", DEFAULT_BPM_TIME_SIG),
+        )
+    else:
+        duration = kwargs.get("duration", 0)
+
+    seconds = (start_duration + duration) / 1000.0
+    minutes = math.floor(seconds / 60.0)
+    remainder_seconds = seconds - (minutes * 60.0)
+    return f"{minutes}:{int(math.floor(remainder_seconds)):02}"

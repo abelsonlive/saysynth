@@ -268,8 +268,7 @@ To install via `git` for local development:
 
 ### v1
 - [ ] (5) Write "How to make music with saysynth" blog post.
-- [ ] (3) Calculate duration of each track and log it when starting the track.
-
+- [ ] (3) Edit demos to have sane durations.
 
 ### stretch
 - [ ] (2) detect and enumerate multiple sequences of the same name in controller store
@@ -281,6 +280,7 @@ To install via `git` for local development:
 - [ ] (2) Refactor Sequence into a class.
 
 ### done
+- [x] (3) Calculate duration of each track and log it when starting the track.
 - [x] (3) Figure out bug with duration of `sy arp` (it's probably in `midi-utils`)
 - [x] (2) Add `wait` option.
 - [x] (3) Fix off-by-one error in midi/arp (hack for now: add periods)

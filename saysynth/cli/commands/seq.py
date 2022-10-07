@@ -14,6 +14,7 @@ from saysynth import controller
 from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.cli.commands import arp, chord, midi, note
 from saysynth.cli.options import seq_command_arg, seq_opts
+from saysynth.utils import calculate_total_duration
 
 
 def run(**kwargs):
@@ -35,8 +36,8 @@ def run(**kwargs):
     if seq is None:
         raise ArgumentError("You must set a `name` in your sequence config")
 
-    tracks = kwargs.get("tracks") or []
-    audio_devices = kwargs.get("audio_devices") or []
+    tracks = kwargs.get("tracks", None) or []
+    audio_devices = kwargs.get("audio_devices", None) or []
 
     click.echo("-" * 79, err=True)
     click.echo(f"{red('sequence')}: {yellow(seq)}", err=True)
@@ -61,9 +62,9 @@ def run(**kwargs):
             )  # override with base track configs
             track_options.update(config_overrides)
 
-            # optinally filter by audio device
+            # optionally filter by audio device
             ad = track_options.get("audio_device", None)
-            if not len(audio_devices) or ad in audio_devices:
+            if len(audio_devices) and ad not in audio_devices:
                 continue
 
             # optionally start tracks immediately
@@ -129,8 +130,12 @@ def run_track_func(item):
     colorfx = green
     if command == "stop":
         colorfx = red
+
+    # calculate total_duration of track
+    total_duration = calculate_total_duration(**options)
+
     click.echo(
-        f"▶️ {colorfx(f'{command}ing')} ➡️ {yellow('track')}: {blue(track).ljust(25)} {yellow('audio_device')}: {blue(ad or 'default').ljust(20)} {yellow('parent_pid')}: {blue(pid)}",
+        f"▶️ {colorfx(f'{command}ing')} ➡️ {yellow('track')}: {blue(track).ljust(25)} {yellow('audio_device')}: {blue(ad or 'default').ljust(20)} {yellow('parent_pid')}: {blue(pid).ljust(15)} {yellow('total_duration')}: {blue(total_duration)}",
         err=True,
     )
     return TRACK_FUNCS.get(type)(**options)

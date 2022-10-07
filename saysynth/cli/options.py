@@ -10,8 +10,9 @@ import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
-from saysynth.constants import (SAY_EMPHASIS, SAY_PHONEME_CLASSES,
-                                SAY_SEGMENT_MAX_DURATION,
+from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
+                                DEFAULT_BPM_TIME_SIG, SAY_EMPHASIS,
+                                SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
                                 SAY_SHOW_VOLUME_PER_NOTE,
                                 SAY_SHOW_VOLUME_PER_SEGMENT, SAY_TUNED_VOICES,
                                 SAY_VOLUME_RANGE)
@@ -54,7 +55,7 @@ bpm_opt = click.option(
     "-db",
     "--duration-bpm",
     "duration_bpm",
-    default=120,
+    default=DEFAULT_BPM_TIME_BPM,
     show_default=True,
     type=float,
     help="The bpm to use when calculating note duration.",
@@ -63,7 +64,7 @@ count_opt = click.option(
     "-dc",
     "--duration-count",
     "duration_count",
-    default=4,
+    default=DEFAULT_BPM_TIME_COUNT,
     type=str,
     show_default=True,
     help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
@@ -72,7 +73,7 @@ time_sig_opt = click.option(
     "-dts",
     "--duration-time-sig",
     "duration_time_sig",
-    default="4/4",
+    default=DEFAULT_BPM_TIME_SIG,
     type=str,
     show_default=True,
     help="The time signature to use when calculating note duration",
@@ -135,7 +136,7 @@ start_opt = click.option(
 start_bpm_opt = click.option(
     "-tb",
     "--start-bpm",
-    default=120,
+    default=DEFAULT_BPM_TIME_BPM,
     type=float,
     help="The bpm to use when calculating start time",
 )
@@ -150,7 +151,7 @@ start_count_opt = click.option(
 start_time_sig_opt = click.option(
     "-tts",
     "--start-time-sig",
-    default="4/4",
+    default=DEFAULT_BPM_TIME_SIG,
     type=str,
     show_default=True,
     help="The time signature to use when calculating start time",
@@ -206,7 +207,7 @@ segment_count_opt = click.option(
 segment_time_sig_opt = click.option(
     "-sts",
     "--segment-time-sig",
-    default="4/4",
+    default=DEFAULT_BPM_TIME_SIG,
     type=str,
     show_default=True,
     help="The time signature to use when calculating phoneme duration",
@@ -614,7 +615,7 @@ beat_duration_opt = click.option(
 beat_bpm_opt = click.option(
     "-bb",
     "--beat-bpm",
-    default=120,
+    default=DEFAULT_BPM_TIME_BPM,
     type=float,
     show_default=True,
     help="The bpm to use when calculating beat duration.",
@@ -622,7 +623,7 @@ beat_bpm_opt = click.option(
 beat_count_opt = click.option(
     "-bc",
     "--beat-count",
-    default=4,
+    default=DEFAULT_BPM_TIME_COUNT,
     type=str,
     show_default=True,
     help="The note count to use when calculating beat duration (eg: 1/8 or 0.123 or 3)",
@@ -630,7 +631,7 @@ beat_count_opt = click.option(
 beat_time_sig_opt = click.option(
     "-bts",
     "--beat-time-sig",
-    default="4/4",
+    default=DEFAULT_BPM_TIME_SIG,
     type=str,
     show_default=True,
     help="The time signature to use when calculating beat duration",
@@ -649,7 +650,7 @@ note_bpm_opt = click.option(
     "-nb",
     "--note-bpm",
     "note_bpm",
-    default=120,
+    default=DEFAULT_BPM_TIME_BPM,
     type=float,
     show_default=True,
     help="The bpm to use when calculating note duration.",
@@ -658,7 +659,7 @@ note_count_opt = click.option(
     "-nc",
     "--note-count",
     "note_count",
-    default=4,
+    default=DEFAULT_BPM_TIME_COUNT,
     type=str,
     show_default=True,
     help="The note length to use when calculating note duration (eg: 1/8 or 0.123 or 3)",
@@ -666,7 +667,7 @@ note_count_opt = click.option(
 note_time_sig_opt = click.option(
     "-nts",
     "--note-time-sig",
-    default="4/4",
+    default=DEFAULT_BPM_TIME_SIG,
     type=str,
     show_default=True,
     help="The time signature to use when calculating note duration",

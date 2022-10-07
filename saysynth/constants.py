@@ -320,3 +320,7 @@ DEFAULT_SEQUENCE_NAME = "__sy__"
 The sequence name to assign to a process when launched outside the context
 of a sequence.
 """
+
+DEFAULT_BPM_TIME_SIG = "4/4"
+DEFAULT_BPM_TIME_BPM = 120
+DEFAULT_BPM_TIME_COUNT = 1
