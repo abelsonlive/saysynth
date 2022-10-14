@@ -639,7 +639,7 @@ beat_time_sig_opt = click.option(
 
 
 note_duration_opt = click.option(
-    "-od",
+    "-nd",
     "--note-duration",
     default=None,
     required=False,
