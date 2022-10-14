@@ -30,6 +30,19 @@ class Segment(object):
         duration_sig_digits: int = 4,
         **kwargs,
     ):
+        """
+        An individual segment of a note:
+        Args:
+            note: TODO
+            velocity: TODO
+            phoneme: TODO
+            duration: TODO
+            type: TODO
+            emphasis: TODO
+            volume_range: TODO
+            show_volume: TODO
+            duration_sig_digits: TODO
+        """
         self._phoneme = phoneme
         self._duration = duration
         self._emphasis = emphasis

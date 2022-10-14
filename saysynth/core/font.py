@@ -4,6 +4,7 @@ scale and writes them to separate files. This
 makes them easy to import into samplers or DAWs.
 """
 import os
+from typing import Union
 
 from midi_utils import midi_scale, midi_to_note, note_to_midi
 
@@ -11,24 +12,38 @@ from .note import Note
 
 
 class Font(object):
-    """
-    The Font class creates a list of `Notes` within a
-    scale and writes them to separate files. This
-    makes them easy to import into samplers or DAWs.
-    """
-    def __init__(self, **kwargs):
+    def __init__(
+        self,
+        key: Union[str, int],
+        scale: str,
+        scale_start_at: Union[int, str],
+        scale_end_at: Union[int, str],
+        **note_options,
+    ):
+        """
+        The Font class creates a list of `Notes` within a
+        scale and writes them to separate files. This
+        makes them easy to import into samplers or DAWs.
+        Scale generation is provided by `midi_scale`
+        Args:
+            key: The root note of the scale, eg: C,D,G#,etc
+            scale: The name of the scale (see midi_utils.constants.SCALES)
+            scale_start_at: A note name or midi note number to start the scale at
+            scale_end_at: A note name or midi note number to end the scale at
+            **note_options: Additional options to pass to `Note` generation.
+        """
         # add note type to simplify function call
-        kwargs["type"] = "note"
         self.scale = midi_scale(
-            key=kwargs["key"],
-            scale=kwargs["scale"],
-            min_note=note_to_midi(kwargs["scale_start_at"]),
-            max_note=note_to_midi(kwargs["scale_end_at"]),
+            key=key,
+            scale=scale,
+            min_note=note_to_midi(scale_start_at),
+            max_note=note_to_midi(scale_end_at),
         )
-        self._note_options = kwargs
+        note_options.set_default("type", "note")
+        self.note_options = note_options
 
     def _get_kwargs(self, midi, kwargs) -> dict:
-        kw = dict(self._note_options)
+        kw = dict(self.note_options)
         kw["type"] = "note"
         kw["midi"] = midi
         kw["note"] = midi_to_note(midi)
@@ -36,6 +51,12 @@ class Font(object):
         return kw
 
     def play(self, **kwargs) -> None:
+        """
+        Alias of `self.generate`
+        """
+        return self.generate(**kwargs)
+
+    def generate(self, **kwargs) -> None:
         try:
             os.makedirs(kwargs["output_dir"])
         except FileExistsError:

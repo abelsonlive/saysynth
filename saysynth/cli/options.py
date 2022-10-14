@@ -506,7 +506,7 @@ chord_notes_opt = click.option(
     required=False,
     default=[],
     type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="An optional list of midi numbers to build a chord from the root.",
+    help="An optional list of midi numbers to build a chord from based off of the root. For example, the notes '[0,3,7]' with the root of 'C1' would create a C-minor chord.",
 )
 chord_velocities_opt = click.option(
     "-cv",

@@ -14,25 +14,28 @@ from .note import Note
 
 class Chord(object):
     """
-    The Chord class creates a list of `Note` which can
+    The Chord class creates a list of `Note` objects which can
     be played in parallel, producing polyphonic sounds.
+    Args:
+        note/root: The base root of the chord
+        chord_notes: An optional list of midi numbers to build a chord from based off of the root. For example, the notes '[0,3,7]' with the root of 'C1' would create a C-minor chord.
+        **note_options: Additional options to pass to `Note`.
+                        These will affect how each note of the
+                        arpeggiator sounds.
     """
 
-    def __init__(self, **kwargs):
-        og_note = kwargs.pop("note", "A1")
-        self.root = kwargs.pop("root", og_note)  # root == note
+    def __init__(self, note=None, root=None, chord_notes=[], **note_options):
+        self.root = note or root or "A1"  # root == note
         self.root_midi = note_to_midi(self.root)
-        self.chord_notes = kwargs.pop("chord_notes", [])
-
-        # all other kwargs are note-specific options
-        self._note_options = kwargs
+        self.chord_notes = chord_notes
+        self.note_options = note_options
 
     def _get_kwargs(self, **kwargs) -> Dict[str, Any]:
         """
         get kwargs + update with new ones
         used for mapping similar kwargs over different notes
         """
-        d = dict(self._note_options.items())
+        d = dict(self.note_options.items())
         d.update(kwargs)
         return d
 
@@ -41,7 +44,7 @@ class Chord(object):
         # check for arbitrary notes
         if len(self.chord_notes):
             return [self.root_midi + n for n in self.chord_notes]
-        return midi_chord(root=self.root, **self._note_options)
+        return midi_chord(root=self.root, **self.note_options)
 
     @cached_property
     def notes(self) -> List[Note]:
@@ -84,7 +87,9 @@ class Chord(object):
         )
         audio_output_file = cmd.get("audio_output_file", None)
         if audio_output_file:
-            cmd["audio_output_file"] = self._get_audio_output_file_for_note(audio_output_file, note)
+            cmd["audio_output_file"] = self._get_audio_output_file_for_note(
+                audio_output_file, note
+            )
         return cmd
 
     @cached_property

@@ -96,9 +96,14 @@ def rescale(
     return round(y_min + (x - x_min) * scale_factor, sig_digits)
 
 
-def calculate_total_duration(**kwargs) -> float:
+def calculate_total_duration(**kwargs) -> str:
     """
-    Calculate the total duration of a track/chord/etc.
+    Calculate the total duration of a track/chord/etc and
+    format it as a string.
+    Args:
+        start_bpm/count/time_sig: the start of the track
+        duration_bpm/count/time_sig: the duration of the passage
+    Returns: float
     """
     if not kwargs.get("start_duration", None):
         start_duration = bpm_to_time(

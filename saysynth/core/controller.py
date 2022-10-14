@@ -28,7 +28,7 @@ def _append_pid_file(path: str, pid: int) -> None:
         f.write(str(pid) + "\n")
 
 
-def _write_pid_file(path, pids) -> None:
+def _write_pid_file(path: str, pids: List[int]) -> None:
     with open(path, "w") as f:
         f.write("\n".join([str(p) for p in pids]))
 

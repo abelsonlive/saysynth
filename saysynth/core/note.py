@@ -56,7 +56,40 @@ class Note(SayObject):
         **segment_options,
     ):
         """
-        Generate say text for a collection of phonemes with adsr + pitch modulation
+        Generate say text for a collection of phonemes with adsr, pitch modulation, and more.
+        Args:
+            note: TODO: see CLI docs via sy note --help
+            phoneme: TODO: see CLI docs via sy note --help
+            text: TODO: see CLI docs via sy note --help
+            # start position
+            start: TODO: see CLI docs via sy note --help
+            start_bpm: TODO: see CLI docs via sy note --help
+            start_count: TODO: see CLI docs via sy note --help
+            start_time_sig: TODO: see CLI docs via sy note --help
+            # envelope
+            velocity: TODO: see CLI docs via sy note --help
+            show_volume_per_segment: TODO: see CLI docs via sy note --help
+            show_volume: TODO: see CLI docs via sy note --help
+            attack: TODO: see CLI docs via sy note --help
+            decay: TODO: see CLI docs via sy note --help
+            sustain: TODO: see CLI docs via sy note --help
+            release: TODO: see CLI docs via sy note --help
+            # length
+            duration: TODO: see CLI docs via sy note --help
+            duration_bpm: TODO: see CLI docs via sy note --help
+            duration_count: TODO: see CLI docs via sy note --help
+            duration_time_sig: TODO: see CLI docs via sy note --help
+            # segmentation
+            segment_duration: TODO: see CLI docs via sy note --help
+            segment_bpm: TODO: see CLI docs via sy note --help
+            segment_count: TODO: see CLI docs via sy note --help
+            segment_time_sig: TODO: see CLI docs via sy note --help
+            # randomization
+            randomize_phoneme: TODO: see CLI docs via sy note --help
+            randomize_velocity: TODO: see CLI docs via sy note --help
+            randomize_octave: TODO: see CLI docs via sy note --help
+            randomize_segments: TODO: see CLI docs via sy note --help
+            randomize_start: TODO: see CLI docs via sy note --help
         """
 
         self.segment_options = segment_options

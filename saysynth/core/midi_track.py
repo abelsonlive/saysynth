@@ -27,6 +27,19 @@ class MidiTrack(SayObject):
         text: Optional[str] = None,
         **kwargs,
     ):
+        """
+        Generate a melody from a monophonic midifile
+        Args:
+            midi_file:
+            loops:
+            # start position
+            start:
+            start_bpm:
+            start_count:
+            start_time_sig:
+            text:
+            **kwargs,
+        """
         self.midi_file = midi_file
         self.loops = loops
 

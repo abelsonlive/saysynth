@@ -93,7 +93,7 @@ class Arp(SayObject):
             duration: The total duration of the pattern in ms.
             loops: The number of times to loop the pattern.
                    This overrides `duration_*` settings.
-            note_options: Additional options to pass to `Note`.
+            **note_options: Additional options to pass to `Note`.
                           These will affect how each note of the
                           arpeggiator sounds.
 
