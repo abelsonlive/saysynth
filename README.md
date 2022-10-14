@@ -267,7 +267,6 @@ To install via `git` for local development:
 <hr/>
 
 ### v1
-- [ ] (3) Edit demos to have sane durations.
 - [ ] (5) Write "How to make music with saysynth" blog post.
 - [ ] (3) Render tracks to aiff
 - [ ] (3) Load tracks into Ableton projects
@@ -283,6 +282,7 @@ To install via `git` for local development:
 - [ ] (2) Refactor Sequence into a class.
 
 ### done
+- [x] (3) Edit demos to have sane durations.
 - [x] (4) Finish adding type hints throughout codebase
 - [x] (4) Finish adding parameter documentation throughout codebase
 - [x] (3) Calculate duration of each track and log it when starting the track.

@@ -13,10 +13,10 @@ tracks:
         type: chord
         options:
             start_count: 0
-            duration_count: 112
+            duration_count: 124
             root: B1
             chord: maj6_9
-            velocities: [50, 50, 50]
+            velocities: [50, 53, 54, 56, 40, 62, 38, 50]
             segment_count: 1/2
             attack: 0.2
             decay: 0.4
@@ -30,7 +30,7 @@ tracks:
         type: chord
         options:
             start_count: 48
-            duration_count: 96
+            duration_count: 76
             root: B2
             chord: maj7
             segment_count: 1/4
@@ -44,8 +44,8 @@ tracks:
     drone_bmaj6:
         type: chord
         options:
-            start_count: 64
-            duration_count: 112
+            start_count: 53
+            duration_count: 72
             root: B3
             chord: maj6
             inversions: [0, 0, -1, -1]
@@ -61,7 +61,7 @@ tracks:
     drone_bmaj72:
         type: chord
         options:
-            start_count: 104
+            start_count: 64
             duration_count: 64
             root: B2
             chord: maj7
@@ -76,8 +76,8 @@ tracks:
     beep_arp_1:
         type: arp
         options:
-            start_count: 40
-            duration_count: 120
+            start_count: 32
+            duration_count: 92
             root: F#4
             chord_notes: [-12, 5, 7, 8, 9, 12]
             octaves: [0, 1]
@@ -97,8 +97,8 @@ tracks:
     beep_arp_1_2:
         type: arp
         options:
-            start_count: 48
-            duration_count: 112
+            start_count: 42
+            duration_count: 88
             root: F#4
             chord_notes: [-12, 5, 7, 8, 9, 12]
             octaves: [0, 1]
@@ -116,8 +116,8 @@ tracks:
     beep_arp_2:
         type: arp
         options:
-            start_count: 56
-            duration_count: 120
+            start_count: 40
+            duration_count: 90
             root: F#3
             chord_notes: [-12, 5, 0]
             octaves: [0, 1]

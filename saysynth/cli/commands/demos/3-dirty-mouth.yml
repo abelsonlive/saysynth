@@ -31,7 +31,7 @@ tracks:
             randomize_segments: octaves,velocity
             velocities: [60, 70, 90, 25, 20, 0, 33]
             volume_range: [0.0, 0.09]
-            loops: 240
+            duration_count: 108
 
     noise_arp:
         type: arp
@@ -44,20 +44,21 @@ tracks:
             randomize_phoneme: s,t,c,k
             velocities: [60, 70, 90]
             volume_range: [0.6, 0.8]
-            loops: 50
+            duration_count: 102
 
     noise_arp2:
         type: arp
         options:
             root: F#3
-            start_count: 34
+            start_count: 30
             chord_notes: [0, 3, 7, 14]
             octaves: [1]
             beat_count: 2.50
             randomize_phoneme: s,t,c,k
             velocities: [60, 70, 90]
             volume_range: [0.3, 0.7]
-            loops: 50
+            duration_count: 82
+
 
     melody_arp1:
         type: arp
@@ -72,7 +73,8 @@ tracks:
             randomize_segments: octaves,velocity
             velocities: [69, 70, 90]
             volume_range: [0.3, 0.7]
-            loops: 50
+            duration_count: 82
+
 
     melody_arp2:
         type: arp
@@ -87,15 +89,16 @@ tracks:
             randomize_segments: octaves,velocity
             velocities: [60, 70, 90]
             volume_range: [0.3, 0.7]
-            loops: 30
+            duration_count: 60
+
 
     high_arp:
         type: arp
         options:
-            start_count: 80
+            start_count: 48
             root: F#3
             chord_notes: [-12, 5, 7, 9, 12]
-            loops: 69
+            duration_count: 64
             beat_count: 1/6
             attack: 0.03
             styles: [random_shuffle, random_silence]
