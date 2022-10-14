@@ -30,7 +30,7 @@ class Chord(object):
     def _get_kwargs(self, **kwargs) -> Dict[str, Any]:
         """
         get kwargs + update with new ones
-        used for mapping similar kwards over different notes
+        used for mapping similar kwargs over different notes
         """
         d = dict(self._note_options.items())
         d.update(kwargs)
@@ -72,9 +72,9 @@ class Chord(object):
             with open(note_output_file, "w") as f:
                 f.write(note.to_say_text())
 
-    def _get_audio_output_file_for_note(self, basefile, note: Note) -> str:
-        fn = ".".join(basefile.split(".")[:-1])
-        ext = "aiff" if "." not in basefile else basefile.split(".")[-1]
+    def _get_audio_output_file_for_note(self, filename, note: Note) -> str:
+        fn = ".".join(filename.split(".")[:-1])
+        ext = "aiff" if "." not in filename else filename.split(".")[-1]
         return f"{fn}-{note.name}.{ext}"
 
     def _get_cmd_for_note(self, note: Note):
@@ -84,8 +84,7 @@ class Chord(object):
         )
         audio_output_file = cmd.get("audio_output_file", None)
         if audio_output_file:
-            aof = self._get_audio_output_file_for_note(audio_output_file, note)
-            cmd["audio_output_file"] = aof
+            cmd["audio_output_file"] = self._get_audio_output_file_for_note(audio_output_file, note)
         return cmd
 
     @cached_property
@@ -97,7 +96,7 @@ class Chord(object):
 
     def play(self, **kwargs) -> None:
         """
-        Play each Note in the Chord in parallel.
+        Play each `Note` of the Chord in parallel.
         """
         say.spawn(self.commands)
 

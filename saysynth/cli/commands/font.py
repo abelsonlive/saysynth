@@ -1,5 +1,5 @@
 """
-Given a scale and other parameters, generate a soundfont
+Given a scale and other parameters, generate a sound-font
 of each note as an .aiff or .wav file.
 """
 import click

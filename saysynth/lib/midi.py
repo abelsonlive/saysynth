@@ -20,7 +20,7 @@ def _load(midi_file: str) -> List[mido.Message]:
 
     mid = mido.MidiFile(midi_file)
 
-    # TODO: handle multitrack midi files
+    # TODO: handle multi-track midi files
     if len(mid.tracks) > 1:
         raise NotImplementedError(
             "There is not currently support for multi-track midifiles."

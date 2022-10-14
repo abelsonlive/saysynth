@@ -84,8 +84,8 @@ class Segment(object):
         of say volume tags, eg: "[[ volm +0.1 ]]"
         """
         if self.show_volume:
-            volm = rescale(self.velocity, [0, 127], self.volume_range)
-            return f"[[ volm {volm} ]]"
+            volume = rescale(self.velocity, [0, 127], self.volume_range)
+            return f"[[ volm {volume} ]]"
         return ""
 
     @property

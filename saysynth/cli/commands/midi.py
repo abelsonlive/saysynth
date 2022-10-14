@@ -46,7 +46,7 @@ def run(**kwargs):
 @say_opts
 def cli(**kwargs):
     """
-    Synthesize a melody from a monophonic midi file.
+    Synthesize a melody from a fully-monophonic midi file.
     """
     parent_pid = os.getpid()
     ad = kwargs.get("audio_device", "")

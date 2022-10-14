@@ -11,6 +11,11 @@ from .note import Note
 
 
 class Font(object):
+    """
+    The Font class creates a list of `Notes` within a
+    scale and writes them to separate files. This
+    makes them easy to import into samplers or DAWs.
+    """
     def __init__(self, **kwargs):
         # add note type to simplify function call
         kwargs["type"] = "note"

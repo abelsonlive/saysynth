@@ -93,6 +93,9 @@ class Arp(SayObject):
             duration: The total duration of the pattern in ms.
             loops: The number of times to loop the pattern.
                    This overrides `duration_*` settings.
+            note_options: Additional options to pass to `Note`.
+                          These will affect how each note of the
+                          arpeggiator sounds.
 
         """
         self.styles = styles
@@ -134,12 +137,13 @@ class Arp(SayObject):
         self.lyrics = None
         if text:
             # HACK: add padding to prevent skipping phonemes
+            # TODO: figure why this is happening.
             self.lyrics = Lyrics(" . " + text + " . ")
 
     def _get_kwargs(self, index, **kwargs):
         """
         get kwargs + update with new ones
-        used for mapping similar kwards over different notes
+        used for mapping similar kwargs over different notes
         """
         d = dict(self._note_options.items())
         d.update(kwargs)
