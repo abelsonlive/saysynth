@@ -345,7 +345,7 @@ adsr_opts = group_options(
 exec_opt = click.option(
     "-x",
     "--no-exec",
-    is_flag=False,
+    is_flag=True,
     default=False,
     help=(
         "Don't execute the say command and print the text to the console instead. "

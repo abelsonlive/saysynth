@@ -45,7 +45,7 @@ Below are basic details on saysynth's built-in functionality. For a detailed ove
 ### Command-Line Interface (`sy`)
 <hr/>
 
-<code>saysynth</code> is primarily designed to be used via it's comamnd-line interface (`sy` for short).
+<code>saysynth</code> is primarily designed to be used via it's command-line interface (`sy` for short).
 
 You can view all commands (and their corresponding docs) by runnings `sy --help`:
 
@@ -63,7 +63,7 @@ Commands:
   list     List all currently running `saysynth` processes.
   midi     Synthesize a melody from a monophonic midi file.
   stop     Stop currently running `say` processes by `sequence`, `track`,...
-  font     Given a scale and other parameters, generate a soundfont of...
+  font     Given a scale and other parameters, generate a sound-font of...
   arp      Generate an arpeggiated melody
   demo     Play a built-in demo.
   note     Generate an individual note.
@@ -86,7 +86,7 @@ You can see the full list of options for this command via `sy arp --help`.
 #### **sy chord**
 <hr/>
 
-`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other paremeters to spawn multiple `say` commands that generate a polyphonic chord.
+`sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other parameters to spawn multiple `say` commands that generate a polyphonic chord.
 
 _example_:
 
@@ -99,7 +99,7 @@ You can see the full list of options for this command via `sy chord --help`.
 #### **sy demo**
 <hr/>
 
-`sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [bandcamp](https://buy.globally.ltd).
+`sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [basecamp](https://buy.globally.ltd).
 
 _example_:
 
@@ -112,7 +112,7 @@ You can see the full list of options for this command via `sy demo --help`.
 #### **sy font**
 <hr/>
 
-`sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual soundfiles, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
+`sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual sound files, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
 
 _example_:
 
@@ -268,8 +268,6 @@ To install via `git` for local development:
 
 ### v1
 - [ ] (3) Edit demos to have sane durations.
-- [ ] (4) Finish adding type hints throughout codebase
-- [ ] (4) Finish adding parameter documentation throughout codebase
 - [ ] (5) Write "How to make music with saysynth" blog post.
 - [ ] (3) Render tracks to aiff
 - [ ] (3) Load tracks into Ableton projects
@@ -285,6 +283,8 @@ To install via `git` for local development:
 - [ ] (2) Refactor Sequence into a class.
 
 ### done
+- [x] (4) Finish adding type hints throughout codebase
+- [x] (4) Finish adding parameter documentation throughout codebase
 - [x] (3) Calculate duration of each track and log it when starting the track.
 - [x] (3) Figure out bug with duration of `sy arp` (it's probably in `midi-utils`)
 - [x] (2) Add `wait` option.

@@ -19,6 +19,8 @@ from saysynth.utils import calculate_total_duration
 
 def run(**kwargs):
     controller.ensure_pid_log()
+
+    # process configurations
     config_path = kwargs.pop("base_config")
     command = kwargs.pop("command")
     output_dir = kwargs.pop("output_dir", "./")
@@ -39,9 +41,11 @@ def run(**kwargs):
     tracks = kwargs.get("tracks", None) or []
     audio_devices = kwargs.get("audio_devices", None) or []
 
+    # log sequence name
     click.echo("-" * 79, err=True)
     click.echo(f"{red('sequence')}: {yellow(seq)}", err=True)
     click.echo("-" * 79, err=True)
+
     # play/start sequences/tracks
     if command in ["play", "start", "render"]:
         track_configs = []
