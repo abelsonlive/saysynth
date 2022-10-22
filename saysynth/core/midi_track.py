@@ -2,7 +2,7 @@
 The MidiTrack class enables the translation notes in
 a midi file into Apple's SpeechSynthesis DSL
 """
-from functools import cached_property
+# from functools import cached_property
 from typing import List, Optional, Union
 
 from ..constants import SAY_SEGMENT_SILENCE_DURATION
@@ -32,7 +32,6 @@ class MidiTrack(SayObject):
         Args:
             midi_file: A path to the midi file
             loops: the number of times to loop the pattern in the midi file.
-            # start position
             start: The number of milliseconds of silence to add to the beginning of the track.
             start_bpm: A BPM to use when calculating the number of milliseconds of silence to add to the beginning of the track.
             start_count: A count to use when calculating the number of milliseconds of silence to add to the beginning of the track.
@@ -57,7 +56,7 @@ class MidiTrack(SayObject):
             # HACK: add padding to prevent skipping phonemes
             self.lyrics = Lyrics(" . " + text + " . ")
 
-    @cached_property
+    # @cached_property
     def notes(self) -> List[Note]:
         """
         The generated list of `Note` in the MidiTrack.
@@ -81,28 +80,28 @@ class MidiTrack(SayObject):
                 _notes.append(note)
         return _notes
 
-    @cached_property
+    # @cached_property
     def segments(self) -> List[Segment]:
         """
         The generated list of `Segment` in the Arp.
         """
         return [segment for note in self.notes for segment in note.segments]
 
-    @cached_property
+    # @cached_property
     def n_notes(self) -> int:
         """
         The number of Notes in the Arp.
         """
         return len(self.notes)
 
-    @cached_property
+    # @cached_property
     def n_segments(self) -> int:
         """
         The number of Segments in the Arp.
         """
         return sum([note.n_segments for note in self.notes])
 
-    @cached_property
+    # @cached_property
     def _start_text(self) -> str:
         """
         Add starting silence to the MidiTrack.

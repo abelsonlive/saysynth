@@ -1,7 +1,7 @@
 """The Arp class enables melodic speech synthesis by mapping input text or phonemes onto a configurable arpeggiator.
 """
 import random
-from functools import cached_property
+# from functools import cached_property
 from typing import List, Optional, Union
 
 from midi_utils import midi_arp
@@ -150,7 +150,7 @@ class Arp(SayObject):
         d["show_volume"] = index % self.show_volume_per_note == 0
         return d
 
-    @cached_property
+    # @cached_property
     def notes(self) -> List[Note]:
         """
         The generated list of `Note` in the Arp.
@@ -173,21 +173,21 @@ class Arp(SayObject):
             _notes.append(note)
         return _notes
 
-    @cached_property
+    # @cached_property
     def segments(self) -> List[Segment]:
         """
         The generated list of `Segment` in the Arp.
         """
         return [segment for note in self.notes for segment in note.segments]
 
-    @cached_property
+    # @cached_property
     def n_notes(self) -> int:
         """
         The number of Notes in the Arp.
         """
         return len(self.notes)
 
-    @cached_property
+    # @cached_property
     def n_segments(self) -> int:
         """
         The number of Segments in the Arp.

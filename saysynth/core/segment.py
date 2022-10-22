@@ -1,12 +1,12 @@
 """
 A `Segment` is the base unit text according to
 [Apple's Speech Synthesis Programming Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW1).
-A segment represents an individaul part-of-speech (phoneme) in `say` and can have
+A segment represents an individual part-of-speech (phoneme) in `say` and can have
 one or more phonemes, a duration, and a sequences of pitches.
 
 Segments are combined together throughout `saysynth` to create musical passages.
 """
-from functools import cached_property
+# from functools import cached_property
 from typing import Tuple, Union
 
 from midi_utils import midi_to_freq, note_to_midi
@@ -34,7 +34,7 @@ class Segment(object):
         An individual segment of speech in Apple's DSL
         Args:
             note: The note to map to a frequency, eg "A3"
-            velocity: The midi velocity value to use for the segment.
+            velocity: The midi velocity value to use for the segment (0-127).
             phoneme:  A valid combination of Phonemes documented in [Apple's Speech Synthesis guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1).
             duration: The duration of the segment in milliseconds.
             type: Either "note" or "silence"
@@ -59,7 +59,7 @@ class Segment(object):
     def phoneme(self):
         return self._phoneme
 
-    @cached_property
+    # @cached_property
     def phoneme_has_emphasis(self) -> bool:
         """
         Return True if the `phoneme` has an included
@@ -73,7 +73,7 @@ class Segment(object):
             return True
         return False
 
-    @cached_property
+    # @cached_property
     def frequency_envelope(self) -> str:
         """
         Translate a note name to a frequency.
@@ -82,7 +82,7 @@ class Segment(object):
         freq = midi_to_freq(note_to_midi(self.note))
         return f"P {freq}:0"
 
-    @cached_property
+    # @cached_property
     def duration(self) -> float:
         """
         Clamp segment duration at `SAY_SEGMENT_MAX_DURATION`
@@ -92,7 +92,7 @@ class Segment(object):
             min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
         )
 
-    @cached_property
+    # @cached_property
     def volume(self) -> str:
         """
         Translate a midi velocity value (0-127) into a pair

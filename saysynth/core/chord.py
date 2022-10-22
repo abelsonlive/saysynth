@@ -2,7 +2,7 @@
 The Chord class creates a list of `Note` which can
 be played in parallel, producing polyphonic sounds.
 """
-from functools import cached_property
+# from functools import cached_property
 from typing import Any, Dict, List
 
 from midi_utils import midi_chord, note_to_midi
@@ -39,14 +39,14 @@ class Chord(object):
         d.update(kwargs)
         return d
 
-    @cached_property
+    # @cached_property
     def midi_notes(self) -> List[int]:
         # check for arbitrary notes
         if len(self.chord_notes):
             return [self.root_midi + n for n in self.chord_notes]
         return midi_chord(root=self.root, **self.note_options)
 
-    @cached_property
+    # @cached_property
     def notes(self) -> List[Note]:
         """
         The generated list of `Note` in the Chord.
@@ -56,7 +56,7 @@ class Chord(object):
             _notes.append(Note(**self._get_kwargs(note=n)))
         return _notes
 
-    @cached_property
+    # @cached_property
     def n_notes(self) -> int:
         """
         The number of Notes in the Chord.
@@ -92,7 +92,7 @@ class Chord(object):
             )
         return cmd
 
-    @cached_property
+    # @cached_property
     def commands(self) -> List[Dict[str, Any]]:
         """
         A list of note commands to spawn.
