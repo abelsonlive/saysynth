@@ -55,41 +55,46 @@ class Note(SayObject):
         randomize_start: Optional[Tuple[int, int]] = None,
         **segment_options,
     ):
-        """
+        f"""
         Generate say text for a collection of phonemes with adsr, pitch modulation, and more.
         Args:
-            note: TODO: see CLI docs via sy note --help
-            phoneme: TODO: see CLI docs via sy note --help
-            text: TODO: see CLI docs via sy note --help
-            # start position
-            start: TODO: see CLI docs via sy note --help
-            start_bpm: TODO: see CLI docs via sy note --help
-            start_count: TODO: see CLI docs via sy note --help
-            start_time_sig: TODO: see CLI docs via sy note --help
-            # envelope
-            velocity: TODO: see CLI docs via sy note --help
-            show_volume_per_segment: TODO: see CLI docs via sy note --help
-            show_volume: TODO: see CLI docs via sy note --help
-            attack: TODO: see CLI docs via sy note --help
-            decay: TODO: see CLI docs via sy note --help
-            sustain: TODO: see CLI docs via sy note --help
-            release: TODO: see CLI docs via sy note --help
-            # length
-            duration: TODO: see CLI docs via sy note --help
-            duration_bpm: TODO: see CLI docs via sy note --help
-            duration_count: TODO: see CLI docs via sy note --help
-            duration_time_sig: TODO: see CLI docs via sy note --help
-            # segmentation
-            segment_duration: TODO: see CLI docs via sy note --help
-            segment_bpm: TODO: see CLI docs via sy note --help
-            segment_count: TODO: see CLI docs via sy note --help
-            segment_time_sig: TODO: see CLI docs via sy note --help
-            # randomization
-            randomize_phoneme: TODO: see CLI docs via sy note --help
-            randomize_velocity: TODO: see CLI docs via sy note --help
-            randomize_octave: TODO: see CLI docs via sy note --help
-            randomize_segments: TODO: see CLI docs via sy note --help
-            randomize_start: TODO: see CLI docs via sy note --help
+            note: The note to play, eg "A3"
+            phoneme: A valid combination of Phonemes documented in [Apple's Speech Synthesis guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1).
+            text: The text to "sing". If provided, this will override phoneme.
+            start: The number of milliseconds of silence to add to the beginning of the track.
+            start_bpm: A BPM to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            start_count: A count to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            start_time_sig: A time signature to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            velocity: The midi velocity value to use for this note (0-127).
+            show_volume_per_segment: The number of segments after which volume settings will be rendered (eg: "3" would mean one segment would have volume settings and then the next two would not, etc.))
+            show_volume: Whether or not to the render the volume settings for this note.
+                         Over-rendering these settings can lead to audio drop-outs.
+            attack: A value between 0 and 1 representing the ratio of the note's total length during which the note will increase to it's amplitude.
+                    A lower number is a faster attack while a larger number is a slow attack. (see `midi_utils.ADSR`).
+            decay:  A value between 0 and 1 representing the ratio of note's total length during which the note will decrease in amplitude from the max amplitude to the sustain level. (see `midi_utils.ADSR`).
+            sustain: A value between 0 and 1 representing the relative volume level of the sustain phase (0 is the min volume_range, 1 is the max).
+            release: A value between 0 and 1 representing the ratio of the note's total length during which the note will decrease in amplitude from the sustain level to zero.
+            duration: The duration of this note in number of milliseconds.
+            duration_bpm: A BPM to use when calculating the note's duration.
+            duration_count: A count to use when calculating the note's duration.
+            duration_time_sig: A time signature to use when calculating the note's duration.
+            segment_duration: The duration of each `Segment` of this note in number of milliseconds.
+            segment_bpm: A BPM to use when calculating the duration of each `Segment` in this note.
+            segment_count: A count to use when calculating duration of each `Segment` of this note
+            segment_time_sig: A time signature to use when calculating the duration of each `Segment` in this note.
+            randomize_phoneme: Randomize the phoneme for every note. "
+                If "all" is passed, all valid phonemes will be used.
+                Alternatively pass a list of phonemes (eg 'm,l,n') or a voice and style, eg: Fred:drone.
+                Valid voices include: {', '.join(SAY_TUNED_VOICES)}.
+                Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}.
+            randomize_velocity: Randomize a note's velocity by supplying a min and max midi velocity (eg: -rv [40, 120])
+            randomize_octave: A list of octaves to randomly vary between.
+                              You can weight certain octaves by providing them multiple times
+                              (eg: [0,0-1,-1,2] would prefer the root octave first, one octave down second, and two octaves up third).
+            randomize_segments: Randomize the 'phoneme', 'octave', and/or 'velocity' according to each respective randomization setting.
+            randomize_start: Randomize the number of milliseconds to silence to add before the say text.
+                             The first number passed in is the minimum of the range, the second is the max (eg: [4000, 12000] would set a range for four to twelve seconds).
+            **segment_options: Additional options to pass to each `Segment`.
         """
 
         self.segment_options = segment_options
@@ -194,20 +199,26 @@ class Note(SayObject):
         opts.update(kwargs)
         return opts
 
-    def _get_segment(
-        self,
-        index=0,
-        note=None,
-        velocity=0,
-        duration=None,
-        **kwargs,
-    ) -> Segment:
+    def _randomize_segment(self, note, velocity):
         # optionally randomize every segment.
-        if "note" in self.randomize_segments and self.randomize_velocity:
+        if "octave" in self.randomize_segments and self.randomize_octave:
             note = self._get_note()
         if "velocity" in self.randomize_segments and self.randomize_velocity:
             velocity = self._get_velocity()
+        return note, velocity
 
+    def _get_segment(
+        self,
+        index: int = 0,
+        note: str = None,
+        velocity: int = 0,
+        duration: Optional[float] = None,
+        **kwargs,
+    ) -> Segment:
+        """
+        Generate each segment of the Note, applying randomization, ADSR settings, phoneme generation, and other Segment parameters.
+        """
+        note, velocity = self._randomize_segment(note, velocity)
         return Segment(
             note=note,
             velocity=velocity * self.adsr.get_value(index),
@@ -220,7 +231,7 @@ class Note(SayObject):
     @cached_property
     def segments(self) -> List[Segment]:
         """
-        The generated list of `Segment` within the Note.
+        The generated list of `Segment` within the note.
         """
         _segments = []
         # get initial value of note + velocity + phoneme

@@ -104,6 +104,14 @@ randomize_phoneme_opt = click.option(
         f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
     ),
 )
+randomize_octave_opt = click.option(
+    "-ro",
+    "--randomize-octave",
+    type=lambda x: [int(s) for s in x.split(",")] if len(x) else [],
+    required=False,
+    default=[],
+    help="A comma-separate list of octaves to randomly vary between. You can weight certain octaves by providing them multiple times (eg: 0,0,0-1,-1,2 would prefer the root octave first, one octave down second, and two octaves up third.)",
+)
 
 """
 CLI options for controlling phonemes.
@@ -111,6 +119,7 @@ CLI options for controlling phonemes.
 phoneme_opts = group_options(
     phoneme_opt,
     randomize_phoneme_opt,
+    randomize_octave_opt
 )
 
 
@@ -176,8 +185,9 @@ randomize_segments_opt = click.option(
     type=lambda x: [str(s) for s in x.split(",")] if len(x) else [],
     required=False,
     default=[],
-    help="Randomize every segment's 'phoneme', 'note', and/or 'velocity'. Use commas to separate multiple randomization strategies",
+    help="Randomize every segment's 'phoneme', 'octave', and/or 'velocity'. Use commas to separate multiple randomization strategies",
 )
+
 
 segment_duration_opt = click.option(
     "-sd",

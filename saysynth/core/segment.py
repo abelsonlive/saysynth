@@ -31,17 +31,19 @@ class Segment(object):
         **kwargs,
     ):
         """
-        An individual segment of a note:
+        An individual segment of speech in Apple's DSL
         Args:
-            note: TODO
-            velocity: TODO
-            phoneme: TODO
-            duration: TODO
-            type: TODO
-            emphasis: TODO
-            volume_range: TODO
-            show_volume: TODO
-            duration_sig_digits: TODO
+            note: The note to map to a frequency, eg "A3"
+            velocity: The midi velocity value to use for the segment.
+            phoneme:  A valid combination of Phonemes documented in [Apple's Speech Synthesis guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1).
+            duration: The duration of the segment in milliseconds.
+            type: Either "note" or "silence"
+            emphasis: A level of emphasis to place on this segment (0,1, or 2)
+            volume_range: A range between 0 and 127 representing the minimum and maximum velocity values to render.
+            show_volume: Whether or not to the render the volume settings for this segment.
+                         Over-rendering these settings can lead to audio drop-outs.
+            duration_sig_digits: The number of significant digits to use when rendering the duration value.
+                                 A higher value should yield more rhythmically precise results.
         """
         self._phoneme = phoneme
         self._duration = duration

@@ -30,15 +30,17 @@ class MidiTrack(SayObject):
         """
         Generate a melody from a monophonic midifile
         Args:
-            midi_file:
-            loops:
+            midi_file: A path to the midi file
+            loops: the number of times to loop the pattern in the midi file.
             # start position
-            start:
-            start_bpm:
-            start_count:
-            start_time_sig:
-            text:
-            **kwargs,
+            start: The number of milliseconds of silence to add to the beginning of the track.
+            start_bpm: A BPM to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            start_count: A count to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            start_time_sig: A time signature to use when calculating the number of milliseconds of silence to add to the beginning of the track.
+            text: The text to to "sing"
+            **note_options: Additional options to pass to `Note`.
+                            These will affect how each note of the
+                            arpeggiator sounds.
         """
         self.midi_file = midi_file
         self.loops = loops
