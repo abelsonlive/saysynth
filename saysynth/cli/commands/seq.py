@@ -32,7 +32,8 @@ def run(**kwargs):
         base_config = yaml.safe_load(config_path)
     else:
         base_config = {"name": "*"}
-    config_overrides = kwargs.get("config_overrides", {})
+
+    config_overrides = yaml.safe_load(kwargs.get("config_overrides", "{}"))
     globals = base_config.pop("globals", {})
     seq = base_config.pop("name", None)
     if seq is None:
@@ -153,5 +154,20 @@ def cli(**kwargs):
     """
     Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks
     via yaml configuration.
+
+    BASE_CONFIG is a path to a yaml file.
+
+    COMMAND can be:
+
+        play: Plays the sequence as specified in the config file
+
+        start Starts all tracks in the sequence, irregardless of their "start" times.
+
+        stop: Stop tracks in the sequence.
+
+        render: Writes out individual aiff/wav files for each track in the sequence.
+
+        echo: Pretty print the sequence config to the console.
+
     """
     run(**kwargs)

@@ -1,12 +1,11 @@
 """
-The `saysynth.cli.options` module inlcudes shared `click.option` instances
+The `saysynth.cli.options` module includes shared `click.option` instances
 for use throughout all commands.
 
-**NOTE**: This documentation for this moduleis not rendered properly
+**NOTE**: This documentation for this module is not rendered properly
 by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
 import click
-import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
@@ -714,7 +713,7 @@ seq_output_dir_opt = click.option(
 seq_config_overrides_opt = click.option(
     "-c",
     "--config-overrides",
-    type=lambda x: yaml.safe_load(x),
+    type=str,
     default="{}",
     help="""
     Override global and track-level configurations at runtime
