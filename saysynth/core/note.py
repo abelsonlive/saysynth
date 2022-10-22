@@ -4,7 +4,6 @@ duration, pitch, phonemes, and volume envelope.
 """
 import copy
 import random
-# from functools import cached_property
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from midi_utils import ADSR, midi_to_note, note_to_midi
@@ -200,6 +199,7 @@ class Note(SayObject):
         return opts
 
     def _randomize_segment(self, note, velocity):
+
         # optionally randomize every segment.
         if "octave" in self.randomize_segments and self.randomize_octave:
             note = self._get_note()
@@ -228,7 +228,7 @@ class Note(SayObject):
             **self._get_segment_kwargs(**kwargs),
         )
 
-    # @cached_property
+    @property
     def segments(self) -> List[Segment]:
         """
         The generated list of `Segment` within the note.

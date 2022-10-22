@@ -3,7 +3,7 @@ The Lyric class enables "singing"-like speech synthesis
 by translating input text into a list of phonemes which can
 mapped onto musical passages through other `saysynth` functions.
 """
-# from functools import cached_property
+from functools import cached_property
 from typing import List
 
 from ..lib import nlp
@@ -37,35 +37,35 @@ class Lyrics(object):
         """
         return self.phonemes[start_at:end_at]
 
-    # @cached_property
+    @cached_property
     def words(self) -> List[Word]:
         """
         A list of `Word` objects in the text.
         """
         return [Word(*word) for word in nlp.process_text_for_say(self.text)]
 
-    # @cached_property
+    @cached_property
     def n_words(self) -> int:
         """
         The number of syllables in the text.
         """
         return len(self.words)
 
-    # @cached_property
+    @cached_property
     def n_syllables(self) -> int:
         """
         The number of syllables in the text.
         """
         return sum([word.syllables for word in self.words])
 
-    # @cached_property
+    @cached_property
     def phonemes(self) -> List[str]:
         """
         The list of phonemes in the text.
         """
         return [p for word in self.words for p in word.phonemes]
 
-    # @cached_property
+    @cached_property
     def n_phonemes(self) -> int:
         """
         The number of phonemes in the text.

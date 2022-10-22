@@ -6,7 +6,6 @@ one or more phonemes, a duration, and a sequences of pitches.
 
 Segments are combined together throughout `saysynth` to create musical passages.
 """
-# from functools import cached_property
 from typing import Tuple, Union
 
 from midi_utils import midi_to_freq, note_to_midi
@@ -59,7 +58,7 @@ class Segment(object):
     def phoneme(self):
         return self._phoneme
 
-    # @cached_property
+    @property
     def phoneme_has_emphasis(self) -> bool:
         """
         Return True if the `phoneme` has an included
@@ -73,7 +72,7 @@ class Segment(object):
             return True
         return False
 
-    # @cached_property
+    @property
     def frequency_envelope(self) -> str:
         """
         Translate a note name to a frequency.
@@ -82,7 +81,7 @@ class Segment(object):
         freq = midi_to_freq(note_to_midi(self.note))
         return f"P {freq}:0"
 
-    # @cached_property
+    @property
     def duration(self) -> float:
         """
         Clamp segment duration at `SAY_SEGMENT_MAX_DURATION`
@@ -92,7 +91,7 @@ class Segment(object):
             min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
         )
 
-    # @cached_property
+    @property
     def volume(self) -> str:
         """
         Translate a midi velocity value (0-127) into a pair
