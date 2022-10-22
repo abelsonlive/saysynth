@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from setuptools import find_packages, setup
 
 from saysynth.version import VERSION
@@ -7,7 +9,7 @@ config = {
     "version": VERSION,
     "packages": find_packages(),
     "package_data": {
-        "": ["*.yml"],
+        "": ["*.yml", "*.md"],
     },
     "install_requires": [
         "charset-normalizer",
@@ -21,6 +23,7 @@ config = {
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
     "description": "A synthesizer built on say",
+    "long_description": (Path(__file__).parent / "README.md").read_text(),
     "url": "http://globally.ltd",
     "entry_points": {
         "console_scripts": ["saysynth=saysynth.cli:main", "sy=saysynth.cli:main"]
