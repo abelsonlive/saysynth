@@ -82,7 +82,8 @@ tracks:
             chord_notes: [-12, 5, 7, 8, 9, 12]
             octaves: [0, 1]
             beat_count: 1/4
-            note_count: 1/4
+            note_count: 1/3.7
+            show_volume_per_segment: 1
             styles:
                 - downup
                 - random_silence
@@ -92,7 +93,6 @@ tracks:
             phoneme: UW
             voice: Fred
             volume_range: [0.05, 0.3]
-            loops: 80
 
     beep_arp_1_2:
         type: arp
@@ -111,6 +111,7 @@ tracks:
                 - random_silence
             phoneme: UW
             voice: Fred
+
             volume_range: [0.05, 0.3]
 
     beep_arp_2:
@@ -131,4 +132,3 @@ tracks:
             phoneme: UW
             voice: Fred
             volume_range: [0.05, 0.3]
-            loops: 180
