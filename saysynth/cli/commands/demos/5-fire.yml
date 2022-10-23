@@ -49,7 +49,7 @@ tracks:
             duration_count: 88
             segment_count: 1/6
             randomize_segments: octaves,velocity
-            volume_range: [0.00, 0.22]
+            volume_range: [0.00, 0.17]
 
     sky:
         type: note
@@ -62,7 +62,7 @@ tracks:
             duration_count: 64
             segment_count: 1/6
             randomize_segments: octaves,velocity
-            volume_range: [0.02, 0.1]
+            volume_range: [0.02, 0.15]
 
     sky2:
         type: note
@@ -75,7 +75,7 @@ tracks:
             duration_count: 56
             segment_count: 1/6
             randomize_segments: octaves,velocity
-            volume_range: [0.02, 0.1]
+            volume_range: [0.02, 0.15]
 
     sky3:
         type: note
@@ -88,4 +88,4 @@ tracks:
             duration_count: 48
             segment_count: 1/6
             randomize_segments: octaves,velocity
-            volume_range: [0.02, 0.1]
+            volume_range: [0.02, 0.15]

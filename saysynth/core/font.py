@@ -57,10 +57,6 @@ class Font(object):
         return self.generate(**kwargs)
 
     def generate(self, **kwargs) -> None:
-        try:
-            os.makedirs(kwargs["output_dir"])
-        except FileExistsError:
-            pass
         # generate files for each note in the scale
         for midi in self.scale:
             kwargs = self._get_kwargs(midi, kwargs)

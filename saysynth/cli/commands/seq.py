@@ -78,7 +78,10 @@ def run(**kwargs):
 
             # optionally render tracks
             if command == "render":
-                os.makedirs(output_dir)
+                try:
+                    os.makedirs(output_dir)
+                except FileExistsError:
+                    pass
                 track_options["audio_output_file"] = os.path.join(
                     output_dir, f"{seq}-{track}-{base_track_config['type']}.aiff"
                 )

@@ -16,8 +16,10 @@ tracks:
             octaves: [1]
             start_count: 0
             beat_count: 1/16
+            note_count: 1/16
             styles:
                 - down
+                - random_octaves
                 - random_octaves
                 - random_silence
                 - random_silence
@@ -29,21 +31,22 @@ tracks:
                 - random_silence
             randomize_phoneme: m,UW,n
             randomize_segments: octaves,velocity
-            velocities: [60, 70, 90, 25, 20, 0, 33]
-            volume_range: [0.0, 0.09]
+            velocities: [0, 60, 70, 90, 25, 20, 0, 33]
+            volume_range: [0.243, 0.56]
+            show_volume_per_segment: 1
             duration_count: 108
 
     noise_arp:
         type: arp
         options:
-            roote: F#2
+            root: F#2
             start_count: 8
             chord_notes: [0, 3, 7, 14]
             octaves: [1]
             beat_count: 3
             randomize_phoneme: s,t,c,k
             velocities: [60, 70, 90]
-            volume_range: [0.6, 0.8]
+            volume_range: [0.4, 0.5]
             duration_count: 102
 
     noise_arp2:
@@ -56,7 +59,7 @@ tracks:
             beat_count: 2.50
             randomize_phoneme: s,t,c,k
             velocities: [60, 70, 90]
-            volume_range: [0.3, 0.7]
+            volume_range: [0.23, 0.369]
             duration_count: 82
 
 
@@ -72,7 +75,7 @@ tracks:
             randomize_phoneme: m,n
             randomize_segments: octaves,velocity
             velocities: [69, 70, 90]
-            volume_range: [0.3, 0.7]
+            volume_range: [0.23, 0.369]
             duration_count: 82
 
 
@@ -88,7 +91,7 @@ tracks:
             randomize_phoneme: m,n
             randomize_segments: octaves,velocity
             velocities: [60, 70, 90]
-            volume_range: [0.3, 0.7]
+            volume_range: [0.23, 0.369]
             duration_count: 60
 
 
@@ -101,9 +104,13 @@ tracks:
             duration_count: 64
             beat_count: 1/6
             attack: 0.03
-            styles: [random_shuffle, random_silence]
+            styles:
+                - random_shuffle
+                - random_silence
+                - random_silence
+                - random_silence
             segment_duration: 144
             randomize_phoneme: Victoria:note
             rate: 160
             velocities: [60, 70, 90]
-            volume_range: [0.4, 0.7]
+            volume_range: [0.2, 0.4]
