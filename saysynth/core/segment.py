@@ -25,7 +25,7 @@ class Segment(object):
         type: str = "note",
         emphasis: Tuple[int, int] = SAY_EMPHASIS,
         volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
-        show_volume: bool = True,
+        include_volume_level: bool = True,
         duration_sig_digits: int = 4,
         **kwargs,
     ):
@@ -39,7 +39,7 @@ class Segment(object):
             type: Either "note" or "silence"
             emphasis: A level of emphasis to place on this segment (0,1, or 2)
             volume_range: A range between 0 and 127 representing the minimum and maximum velocity values to render.
-            show_volume: Whether or not to the render the volume settings for this segment.
+            include_volume_level: Whether or not to the render the volume settings for this segment.
                          Over-rendering these settings can lead to audio drop-outs.
             duration_sig_digits: The number of significant digits to use when rendering the duration value.
                                  A higher value should yield more rhythmically precise results.
@@ -51,7 +51,7 @@ class Segment(object):
         self.note = note
         self.is_silence = type == "silence"
         self.volume_range = volume_range
-        self.show_volume = show_volume
+        self.include_volume_level = include_volume_level
         self.duration_sig_digits = duration_sig_digits
 
     @property
@@ -97,7 +97,7 @@ class Segment(object):
         Translate a midi velocity value (0-127) into a pair
         of say volume tags, eg: "[[ volm +0.1 ]]"
         """
-        if self.show_volume:
+        if self.include_volume_level:
             volume = rescale(self.velocity, [0, 127], self.volume_range)
             return f"[[ volm {volume} ]]"
         return ""

@@ -268,7 +268,6 @@ To install via `git` for local development:
 <hr/>
 
 ### v1.0.0
-- [ ] (3) Change name of "show_volume_per_segment" argument + add better documentation.
 - [ ] (6) Mix/sequence demo tracks
 - [ ] (5) Write "How to make music with saysynth" blog post.
 - [ ] (6) Make logo
@@ -280,6 +279,7 @@ To install via `git` for local development:
 - [ ] (2) Refactor Sequence into a class.
 
 ### archive
+- [x] (3) Change name of "show_volume_per_segment" argument + add better documentation.
 - [x] (3) Edit demos to have sane durations.
 - [x] (3) Render demo tracks to aiff
 - [x] (3) Load demo tracks into Ableton projects

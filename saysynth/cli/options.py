@@ -12,9 +12,8 @@ from midi_utils.constants import CHORDS
 from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
                                 DEFAULT_BPM_TIME_SIG, SAY_EMPHASIS,
                                 SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
-                                SAY_SHOW_VOLUME_PER_NOTE,
-                                SAY_SHOW_VOLUME_PER_SEGMENT, SAY_TUNED_VOICES,
-                                SAY_VOLUME_RANGE)
+                                SAY_TUNED_VOICES, SAY_VOLUME_LEVEL_PER_NOTE,
+                                SAY_VOLUME_LEVEL_PER_SEGMENT, SAY_VOLUME_RANGE)
 
 
 def group_options(*options):
@@ -282,28 +281,28 @@ velocity_opts = group_options(
 )
 
 
-show_volume_per_segment_opt = click.option(
+volume_level_per_segment_opt = click.option(
     "-vps",
-    "--show-volume-per-segment",
-    default=SAY_SHOW_VOLUME_PER_SEGMENT,
+    "--volume-level-per-segment",
+    default=SAY_VOLUME_LEVEL_PER_SEGMENT,
     type=int,
     show_default=True,
-    help="The number of segments per note to show volume tags. showing too many can cause random drop-outs",
+    help="The number of segments per note to render volume tags. Rendering too many can cause random drop-outs, while too few decreases the granularity of ADSR settings.",
 )
 
-show_volume_per_note_opt = click.option(
+volume_level_per_note_opt = click.option(
     "-vpn",
-    "--show-volume-per-note",
-    default=SAY_SHOW_VOLUME_PER_NOTE,
+    "--volume-level-per-note",
+    default=SAY_VOLUME_LEVEL_PER_NOTE,
     type=int,
     show_default=True,
-    help="The number of notes per sequence to show volume tags. showing too many can cause random drop-outs",
+    help="The number of notes per sequence to show volume tags. Rendering too many can cause random drop-outs, while too few decreases the granularity of ADSR settings.",
 )
 
 """
 CLI options for adjusting the granularity of volume envelopes.
 """
-show_volume_opts = group_options(show_volume_per_note_opt, show_volume_per_segment_opt)
+volume_level_opts = group_options(volume_level_per_note_opt, volume_level_per_segment_opt)
 
 
 attack_opt = click.option(

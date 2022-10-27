@@ -30,8 +30,8 @@ class Note(SayObject):
         start_time_sig: str = "4/4",
         # envelope
         velocity: int = 127,
-        show_volume_per_segment: int = 3,
-        show_volume: bool = True,
+        volume_level_per_segment: int = 3,
+        include_volume_level: bool = True,
         attack: Union[float, int] = 0,
         decay: Union[float, int] = 0,
         sustain: Union[float, int] = 1,
@@ -65,8 +65,8 @@ class Note(SayObject):
             start_count: A count to use when calculating the number of milliseconds of silence to add to the beginning of the track.
             start_time_sig: A time signature to use when calculating the number of milliseconds of silence to add to the beginning of the track.
             velocity: The midi velocity value to use for this note (0-127).
-            show_volume_per_segment: The number of segments after which volume settings will be rendered (eg: "3" would mean one segment would have volume settings and then the next two would not, etc.))
-            show_volume: Whether or not to the render the volume settings for this note.
+            volume_level_per_segment: The number of segments after which volume settings will be rendered (eg: "3" would mean one segment would have volume settings and then the next two would not, etc.))
+            include_volume_level: Whether or not to the render the volume settings for this note.
                          Over-rendering these settings can lead to audio drop-outs.
             attack: A value between 0 and 1 representing the ratio of the note's total length during which the note will increase to it's amplitude.
                     A lower number is a faster attack while a larger number is a slow attack. (see `midi_utils.ADSR`).
@@ -132,8 +132,8 @@ class Note(SayObject):
 
         # velocity
         self.velocity = velocity
-        self.show_volume_per_segment = show_volume_per_segment
-        self.show_volume = show_volume
+        self.volume_level_per_segment = volume_level_per_segment
+        self.include_volume_level = include_volume_level
 
         # segmentation
         self.segment_duration = segment_duration
@@ -224,7 +224,7 @@ class Note(SayObject):
             velocity=velocity * self.adsr.get_value(index),
             phoneme=self._get_phoneme(index),
             duration=duration or self.segment_duration,
-            show_volume=self.show_volume and index % self.show_volume_per_segment == 0,
+            include_volume_level=self.include_volume_level and index % self.volume_level_per_segment == 0,
             **self._get_segment_kwargs(**kwargs),
         )
 

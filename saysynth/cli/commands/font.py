@@ -7,8 +7,8 @@ from midi_utils import ROOT_TO_MIDI, SCALES
 
 from saysynth import Font
 from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
-                                  say_opts, segment_opts, show_volume_opts,
-                                  text_opt, velocity_opts)
+                                  say_opts, segment_opts, text_opt,
+                                  velocity_opts, volume_level_opts)
 
 
 def run(**kwargs):
@@ -68,7 +68,7 @@ def run(**kwargs):
 @phoneme_opts
 @text_opt
 @velocity_opts
-@show_volume_opts
+@volume_level_opts
 @adsr_opts
 @segment_opts
 @say_opts

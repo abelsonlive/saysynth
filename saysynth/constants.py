@@ -303,13 +303,13 @@ SAY_VOLUME_RANGE = [0.0, 1.0]
 The min and max range of volume levels to map to from midi velocities.
 """
 
-SAY_SHOW_VOLUME_PER_NOTE = 2
+SAY_VOLUME_LEVEL_PER_NOTE = 2
 """
 The number of notes per sequence to show volume tags.
 Including too many volume tags in a single command can cause random drop-outs.
 """
 
-SAY_SHOW_VOLUME_PER_SEGMENT = 4
+SAY_VOLUME_LEVEL_PER_SEGMENT = 4
 """
 The number of segments per note to show volume tags.
 Including too many volume tags in a single command can cause random drop-outs.

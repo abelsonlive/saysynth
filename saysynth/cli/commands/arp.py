@@ -8,8 +8,8 @@ from saysynth import Arp, controller
 from saysynth.cli.options import (adsr_opts, arp_opts, chord_opts,
                                   duration_opts, output_file_opt, phoneme_opts,
                                   randomize_velocity_opt, say_opts,
-                                  segment_opts, show_volume_opts, start_opts,
-                                  text_opt, velocity_emphasis_opt,
+                                  segment_opts, start_opts, text_opt,
+                                  velocity_emphasis_opt, volume_level_opts,
                                   volume_range_opt)
 
 
@@ -28,7 +28,7 @@ def run(**kwargs):
 @velocity_emphasis_opt
 @volume_range_opt
 @randomize_velocity_opt
-@show_volume_opts
+@volume_level_opts
 @start_opts
 @duration_opts
 @phoneme_opts

@@ -83,7 +83,7 @@ tracks:
             octaves: [0, 1]
             beat_count: 1/4
             note_count: 1/3.7
-            show_volume_per_segment: 1
+            volume_level_per_segment: 1
             styles:
                 - downup
                 - random_silence

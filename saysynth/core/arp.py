@@ -24,7 +24,7 @@ class Arp(SayObject):
         styles: List[str] = ["down"],
         octaves: List[int] = [0],
         velocities: List[int] = [100],
-        show_volume_per_note: int = 3,
+        volume_level_per_note: int = 3,
         beat_bpm: float = 131.0,
         beat_count: Union[float, int, str] = "1/16",
         beat_time_sig: str = "4/4",
@@ -65,7 +65,7 @@ class Arp(SayObject):
             velocities: A list of velocities for each note of the arpeggiator.
                         If this list is shorter than the list of notes, a modulo
                         operator is user.
-            show_volume_per_note: How many notes it takes to re-adjust the volume/velocity.
+            volume_level_per_note: How many notes it takes to re-adjust the volume/velocity.
                                   This parameter exists because too many volume changes
                                   can cause sporadically audio to dropout.
             beat_bpm: The bpm to use when calculating the duration of each beat of the arp.
@@ -132,7 +132,7 @@ class Arp(SayObject):
             duration=duration,
             loops=loops,
         )
-        self.show_volume_per_note = show_volume_per_note
+        self.volume_level_per_note = volume_level_per_note
         self._note_options = note_options
         self.lyrics = None
         if text:
@@ -147,7 +147,7 @@ class Arp(SayObject):
         """
         d = dict(self._note_options.items())
         d.update(kwargs)
-        d["show_volume"] = index % self.show_volume_per_note == 0
+        d["include_volume_level"] = index % self.volume_level_per_note == 0
         return d
 
     @cached_property
