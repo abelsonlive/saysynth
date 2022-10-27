@@ -269,7 +269,9 @@ To install via `git` for local development:
 
 ### v1.0.0
 - [ ] (6) Mix/sequence demo tracks
-- [ ] (5) Write "How to make music with saysynth" blog post.
+- [ ] (6) Live mix demo tracks
+- [ ] (4) Master demo tracks
+- [ ] (5) Write "How to make music with saysynth" guide in docs.
 - [ ] (6) Make logo
 - [ ] (5) Make record
 
