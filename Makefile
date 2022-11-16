@@ -16,6 +16,10 @@ docs-view: ## view docs in a local server
 
 	cd docs/build/html && python -m http.server 3030
 
+lint:
+
+	find . -name "*.py" -not -path "./.venv/*" | xargs black --line-length 79
+
 install:
 	pip install -r requirements-dev.txt -r requirements.txt
 	pip install -e .
