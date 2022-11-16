@@ -13,6 +13,7 @@ test:
 pages:
     stage: deploy
     script:
+        - make install
         - make docs-html
     artifacts:
         paths:
