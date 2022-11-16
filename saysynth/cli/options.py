@@ -230,6 +230,7 @@ randomize_phoneme_opt = click.option(
     "-rp",
     "--randomize-phoneme",
     show_default=True,
+    type=str,
     help=(
         "Randomize the phoneme for every note. "
         "If `all` is passed, all phonemes will be used. "
