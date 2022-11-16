@@ -10,6 +10,7 @@ docs-api: ## automatically generate API documentation via sphinx
 
 
 docs-html: ## access sphinx commans
+	pandoc --from=markdown --to=rst --output=docs/source/readme.rst README.md
 	$(MAKE) -C docs html
 
 docs-view: ## view docs in a local server

@@ -1,3 +1,4 @@
+saysynth
 ----------------------------
 
 Generate music with Apple's `say` command.

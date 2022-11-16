@@ -1,5 +1,5 @@
 black==22.3.0
 pytest==7.1.2
 twine==4.0.0
-pdoc3==0.10.0
 sphinx==5.3.0
+pandoc==2.2
