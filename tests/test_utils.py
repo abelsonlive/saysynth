@@ -1,4 +1,5 @@
-from saysynth.utils import bpm_to_time, calculate_total_duration
+from saysynth.utils import (bpm_to_time, calculate_total_duration,
+                            random_track_name)
 
 
 def test_bpm_to_time_str_count():
@@ -18,8 +19,7 @@ def test_bpm_to_time_float_count():
 
 def test_calculate_total_duration_without_bpm():
     total_duration = calculate_total_duration(
-        start_duration=60000,
-        duration=60000
+        start_duration=60000, duration=60000
     )
     assert total_duration == "2:00"
 
@@ -48,9 +48,12 @@ def test_calculate_total_duration_with_duration_bpm_and_without_start_bpm():
 
 def test_calculate_total_duration_without_duration_bpm_and_with_start_bpm():
     total_duration = calculate_total_duration(
-        start_bpm=120,
-        start_count=15,
-        start_time_sig="4/4",
-        duration=30000
+        start_bpm=120, start_count=15, start_time_sig="4/4", duration=30000
     )
     assert total_duration == "1:00"
+
+
+def test_random_track_name():
+    track, hash = random_track_name("test", foo="123").split("-")
+    assert track == "test"
+    assert len(hash) > 3

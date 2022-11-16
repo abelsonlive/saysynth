@@ -5,18 +5,22 @@ for use throughout all commands.
 **NOTE**: This documentation for this module is not rendered properly
 by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
-from typing import List
+import types
+from collections import defaultdict
+from typing import Any, Dict, List, Union
 
 import click
+import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
 from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
                                 DEFAULT_BPM_TIME_SIG, SAY_ALL_PHONEMES,
-                                SAY_EMPHASIS, SAY_PHONEME_CLASSES,
-                                SAY_SEGMENT_MAX_DURATION, SAY_TUNED_VOICES,
-                                SAY_VOLUME_LEVEL_PER_NOTE,
+                                SAY_EMPHASIS, SAY_EXTRA_OPTION_DELIMITER,
+                                SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
+                                SAY_TUNED_VOICES, SAY_VOLUME_LEVEL_PER_NOTE,
                                 SAY_VOLUME_LEVEL_PER_SEGMENT, SAY_VOLUME_RANGE)
+from saysynth.utils import random_track_name, update_dict
 
 
 def group_options(*options):
@@ -56,7 +60,118 @@ def prepare_options_for_say(input_text: str, **kwargs):
     return kwargs
 
 
+def format_opt_value(name: str, value: Any) -> Any:
+    """
+    Format an option value given its name and value.
+    If the name is part of the common `OPTS`
+    set, the click-configured type function will
+    be applied, otherwise the value will be returned
+    as a string.
+    """
+    global OPTS
+    name = expand_opt_name(name)
+    if name in OPTS:
+        return OPTS[name]["obj"].type(value)
+    return str(value).strip()
+
+
+def _standardize_opt_name(opt_name: str) -> str:
+    """
+    Strip leading dashes from a cli option.
+    """
+    opt_name = opt_name.strip()
+    while True:
+        if opt_name[0] == "-":
+            opt_name = opt_name[1:]
+        else:
+            break
+    return opt_name.lower().replace("-", "_")
+
+
+def shorten_opt_name(opt_name: str) -> str:
+    """
+    If an option is present in in `OPTS`,
+    return its short_name,
+    otherwise standardize it.
+    """
+    o = _standardize_opt_name(opt_name)
+    return OPTS.get(o, {}).get("short_name", o)
+
+
+def expand_opt_name(opt_name: str) -> str:
+    """
+    Strip leading dashes from an option name, lower case and strip.
+    and then expand any shortened / non-canonical opts with the
+    global `OPTS` set.
+    """
+    o = _standardize_opt_name(opt_name)
+    return OPTS.get(o, {}).get("full_name", o)
+
+
+def get_unspecified_opts(
+    context: click.Context,
+) -> Dict[str, Union[Dict[str, Any], Any]]:
+    """
+    Get unspecified options from the click.Context and parse their
+    accompanying values using the global `OPTS` set.
+    """
+    opts = {}
+    try:
+        for i in range(0, len(context.args), 2):
+            raw_cli_opt_name = context.args[i]
+            raw_cli_opt_val = context.args[i + 1]
+            if SAY_EXTRA_OPTION_DELIMITER in raw_cli_opt_name:
+                # handle options which are designed to be nested (eg: tracks in a sequence for config_overrides)
+                parent_opt_name, child_opt_name = raw_cli_opt_val.split(
+                    SAY_EXTRA_OPTION_DELIMITER
+                )
+                parent_opt_name = _standardize_opt_name(parent_opt_name)
+                child_opt_name = expand_opt_name(child_opt_name)
+                if parent_opt_name not in opts:
+                    opts[parent_opt_name] = {}
+                opts[parent_opt_name][child_opt_name] = format_opt_value(
+                    child_opt_name, raw_cli_opt_val
+                )
+            else:
+                cli_opt_name = expand_opt_name(raw_cli_opt_name)
+                opts[cli_opt_name] = format_opt_value(
+                    cli_opt_name, raw_cli_opt_val
+                )
+    except IndexError:
+        pass
+    return opts
+
+
+def set_config_overrides_opt(
+    context: click.Context, **kwargs
+) -> Dict[str, Any]:
+    """
+    Combine the config overrides option and additional, unspecified cli options
+    """
+    cli_config_overrides = get_unspecified_opts(context)
+    yaml_config_overrides = yaml.safe_load(
+        kwargs.get("config_overrides", "{}")
+    )
+    kwargs["config_overrides"] = update_dict(
+        cli_config_overrides, yaml_config_overrides
+    )
+    return kwargs
+
+
+def log_configurations(track_type, **options):
+    """
+    Log configurations as yaml and exit
+    """
+    track_name = random_track_name(track_type, **options)
+    config = yaml.safe_dump(
+        {"tracks": [{track_name: {"type": track_type, "options": options}}]},
+        indent=4,
+    )
+    click.echo(config)
+
+
 # Duration Options
+
 
 duration_opt = click.option(
     "-d",
@@ -128,7 +243,7 @@ randomize_octave_opt = click.option(
     "--randomize-octave",
     type=csv_int_list,
     required=False,
-    default=[],
+    default="",
     help="A comma-separate list of octaves to randomly vary between. You can weight certain octaves by providing them multiple times (eg: 0,0,0-1,-1,2 would prefer the root octave first, one octave down second, and two octaves up third.)",
 )
 
@@ -136,9 +251,7 @@ randomize_octave_opt = click.option(
 CLI options for controlling phonemes.
 """
 phoneme_opts = group_options(
-    phoneme_opt,
-    randomize_phoneme_opt,
-    randomize_octave_opt
+    phoneme_opt, randomize_phoneme_opt, randomize_octave_opt
 )
 
 
@@ -203,7 +316,7 @@ randomize_segments_opt = click.option(
     "--randomize-segments",
     type=csv_list,
     required=False,
-    default=[],
+    default="",
     help="Randomize every segment's 'phoneme', 'octave', and/or 'velocity'. Use commas to separate multiple randomization strategies",
 )
 
@@ -324,7 +437,9 @@ volume_level_per_note_opt = click.option(
 """
 CLI options for adjusting the granularity of volume envelopes.
 """
-volume_level_opts = group_options(volume_level_per_note_opt, volume_level_per_segment_opt)
+volume_level_opts = group_options(
+    volume_level_per_note_opt, volume_level_per_segment_opt
+)
 
 
 attack_opt = click.option(
@@ -422,7 +537,10 @@ audio_device_opt = click.option(
     help="Name of the audio device to send the signal to",
 )
 networks_send_opt = click.option(
-    "-ns", "--network-send", type=str, help="Network address to send the signal to"
+    "-ns",
+    "--network-send",
+    type=str,
+    help="Network address to send the signal to",
 )
 stereo_opt = click.option(
     "-st",
@@ -461,6 +579,13 @@ wait_opt = click.option(
     is_flag=True,
     default=False,
     help="Whether or not to wait for the process to complete.",
+)
+yaml_opt = click.option(
+    "-y",
+    "--yaml",
+    is_flag=True,
+    default=False,
+    help="Optionally print these configurations to the console as yaml. This is useful when constructing a sequence.",
 )
 # progress_bar_opt = click.option(
 #     "-pg",
@@ -513,6 +638,7 @@ say_opts = group_options(
     sample_size_opt,
     sample_rate_opt,
     quality_opt,
+    yaml_opt,
     # progress_bar_opt,
     # interactive_opt,
     # text_color_opt,
@@ -534,7 +660,7 @@ chord_notes_opt = click.option(
     "-cn",
     "--chord-notes",
     required=False,
-    default=[],
+    default="",
     type=csv_int_list,
     help="An optional list of midi numbers to build a chord from based off of the root. For example, the notes '0,3,7' with the root of 'C1' would create a C-minor chord.",
 )
@@ -549,7 +675,7 @@ chord_inversions_opt = click.option(
     "-ci",
     "--chord-inversions",
     "inversions",
-    default=[],
+    default="",
     required=False,
     type=csv_int_list,
     help="A comma-separated list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord (post-stack).",
@@ -581,7 +707,7 @@ notes_opt = click.option(
     "-ns",
     "--notes",
     required=False,
-    default=[],
+    default="",
     type=csv_list,
     help="A comma-separated list of note names / midi note numbers to argpeggiate",
 )
@@ -590,19 +716,10 @@ octaves_opt = click.option(
     "-oc",
     "--octaves",
     required=False,
-    default=[],
+    default="0",
     type=csv_int_list,
     help="A comma-separated list of octaves to add to the notes",
 )
-
-
-def _handle_styles_opt(x):
-    if "," in x:
-        return [str(i.strip().lower()) for i in x.split(",")]
-    if x:
-        return [x]
-    return []
-
 
 styles_opt = click.option(
     "-sl",
@@ -753,6 +870,12 @@ seq_config_overrides_opt = click.option(
     These configurations can be specified at the track-level
     by nesting them under the track name,
     eg: `-c '{"track":{"foo":"bar"}}'`.
+
+    You can also override configurations by providing extra command line arguments
+    available to `midi`, `note`, `chord`, rand/or `arp` tracks, eg: `-sd 10` or `--segment-duration 10`.
+    These can be similarly nested by using a `__` separator, eg: `--track__segment-duration 10`.
+    Parameters specified via the --config-overrides option will
+    take precedence over any extra CLI arguments.
     """,
 )
 seq_command_arg = click.argument(
@@ -781,3 +904,42 @@ text_opt = click.option(
     default=None,
     help="Text to to use when selecting phonemes; the text to 'sing'",
 )
+
+
+def _build_option_set(locals) -> Dict[str, click.Parameter]:
+    """
+    Meta-programming HACK to build an option set we can use to dynamically
+    parse extra cli options.
+    """
+    click_params = defaultdict(dict)
+    for _, object in locals.items():
+        if not (
+            isinstance(object, types.FunctionType)
+            and object.__module__.startswith("click")
+        ):
+            continue
+        # instantiate this option and fetch its param object
+        param: click.Parameter = object(lambda x: x).__click_params__[0]
+        full_name = _standardize_opt_name(param.name)
+        option = {"obj": param, "full_name": full_name}
+        click_params[param.name] = option
+
+        # also add lookup for short name flags
+        short_cli_opt = [
+            o
+            for o in param.opts
+            if o.startswith("-") and not o.startswith("--")
+        ]
+        if not len(short_cli_opt):
+            continue
+
+        # add lookup to short name
+        short_name = _standardize_opt_name(short_cli_opt[0])
+        click_params[param.name]["short_name"] = short_name
+        # also add reverse lookup
+        click_params[short_name] = option
+        click_params[short_name]["short_name"] = short_name
+    return click_params
+
+
+OPTS: Dict[str, click.Parameter] = _build_option_set(locals())

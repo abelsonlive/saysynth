@@ -48,7 +48,10 @@ def word_to_say_phonemes(text: str) -> List[str]:
     Args:
         text: A text to extract phonemes from
     """
-    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
+    return [
+        G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "")
+        for p in word_to_g2p_phonemes(text)
+    ]
 
 
 @lru_cache(maxsize=1024)
@@ -64,9 +67,10 @@ def word_to_syllable_count(word: str) -> int:
     if not CMU:
         CMU = cmudict.dict()
     try:
-        return [len(list(y for y in x if y[-1].isdigit())) for x in CMU[word.lower()]][
-            0
-        ]
+        return [
+            len(list(y for y in x if y[-1].isdigit()))
+            for x in CMU[word.lower()]
+        ][0]
     except KeyError:
         # if word not found in cmudict
         # referred from stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word

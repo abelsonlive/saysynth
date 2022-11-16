@@ -6,21 +6,21 @@ import os
 import subprocess
 from typing import Any, Dict, List, Optional
 
-from ..constants import (SAY_COLORS, SAY_DATA_TYPES, SAY_ENDIANESS,
+from ..constants import (SAY_COLORS, SAY_DATA_TYPES, SAY_ENDIANNESS,
                          SAY_EXECUTABLE, SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES)
 from ..core import controller
 from ..utils import make_tempfile
 
 
 def _gen_data_format_arg(
-    endianess: str, data_type: str, sample_size: int, sample_rate: int
+    endianness: str, data_type: str, sample_size: int, sample_rate: int
 ):
     """
     Generate a string to pass to --data-format
     """
-    if endianess not in SAY_ENDIANESS:
+    if endianness not in SAY_ENDIANNESS:
         raise ValueError(
-            "Invalid `endianess`. Choose from: LE (little endlian) or BE (big endian)"
+            "Invalid `endianess`. Choose from: LE (little endian) or BE (big endian)"
         )
     if data_type not in SAY_DATA_TYPES:
         raise ValueError(
@@ -39,7 +39,7 @@ def _gen_data_format_arg(
     if sample_rate > SAY_MAX_SAMPLE_RATE:
         sample_rate = SAY_MAX_SAMPLE_RATE
 
-    return f"{endianess}{data_type}{sample_size}@{int(sample_rate)}"
+    return f"{endianness}{data_type}{sample_size}@{int(sample_rate)}"
 
 
 def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
@@ -47,11 +47,17 @@ def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
     Generate a string to pass to --interactive
     """
     if bg_color and not text_color:
-        text_color = "white"  # default text color if only background is supplied
+        text_color = (
+            "white"  # default text color if only background is supplied
+        )
     if text_color not in SAY_COLORS:
-        raise ValueError(f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}')
+        raise ValueError(
+            f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}'
+        )
     if bg_color not in SAY_COLORS:
-        raise ValueError(f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}')
+        raise ValueError(
+            f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}'
+        )
     return f"--interactive={text_color}/{bg_color}"
 
 
@@ -143,7 +149,9 @@ def cmd(
         is_wave = audio_output_file.lower().endswith(".wav")
         is_aiff = audio_output_file.lower().endswith(".aiff")
         if not (is_wave or is_aiff):
-            raise ValueError("`audio_output_file` must be of type .wav or .aiff")
+            raise ValueError(
+                "`audio_output_file` must be of type .wav or .aiff"
+            )
         cmd.extend(["--file-format", f'{"WAVE" if is_wave else "AIFF"}'])
         cmd.extend(["-o", audio_output_file])
         # # # always specify data format with output file

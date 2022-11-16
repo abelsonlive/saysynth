@@ -10,6 +10,7 @@ import click
 
 from saysynth.cli.colors import blue, green, yellow
 from saysynth.constants import DEFAULT_SEQUENCE_NAME
+from saysynth.utils import random_track_name
 
 SEQUENCE_PID_LOG = os.path.expanduser("~/.saysynth/pid")
 """
@@ -240,11 +241,10 @@ def handle_cli_options(command, **kwargs) -> dict:
         command: The name of the cli command (eg: `chord`)
     """
     parent_pid = os.getpid()
-    add_parent_pid(
-        DEFAULT_SEQUENCE_NAME, command, kwargs.get("audio_device"), parent_pid
-    )
+    track_name = random_track_name(command, **kwargs)
+    add_parent_pid(track_name, command, kwargs.get("audio_device"), parent_pid)
     click.echo(
-        f"▶️ {green('starting')} {blue(command)} with {yellow('pid')}: {blue(parent_pid)}",
+        f"▶️ {green('starting')} {blue(track_name)} with {yellow('pid')}: {blue(parent_pid)}",
         err=True,
     )
     kwargs["parent_pid"] = parent_pid

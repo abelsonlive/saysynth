@@ -290,6 +290,9 @@ To install via `git` for local development:
   - [ ] (5) Add homebrew package: https://til.simonwillison.net/homebrew/packaging-python-cli-for-homebrew
 
 ### archive
+- [x] (5) Add command to render cli command as yaml
+- [x] (5) Add cli-opt expansion to sequences configuration files
+- [x] (5) Allow unspecified cli-opts as configuration overrides in `demo` and `seq`
 - [x] (6) Mix/sequence demo tracks
 - [x] (6) Live mix demo tracks
 - [x] (3) Change name of "show_volume_per_segment" argument + add better documentation.

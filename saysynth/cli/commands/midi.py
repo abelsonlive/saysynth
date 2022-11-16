@@ -6,9 +6,9 @@ import os
 
 import click
 
-from saysynth.cli.options import (adsr_opts, group_options, phoneme_opts,
-                                  randomize_velocity_opt, say_opts,
-                                  segment_opts, start_opts, text_opt,
+from saysynth.cli.options import (adsr_opts, group_options, log_configurations,
+                                  phoneme_opts, randomize_velocity_opt,
+                                  say_opts, segment_opts, start_opts, text_opt,
                                   velocity_emphasis_opt, volume_level_opts,
                                   volume_range_opt)
 from saysynth.constants import DEFAULT_SEQUENCE_NAME
@@ -48,6 +48,8 @@ def cli(**kwargs):
     """
     Synthesize a melody from a fully-monophonic midi file.
     """
+    if kwargs["yaml"]:
+        return log_configurations("midi", **kwargs)
     parent_pid = os.getpid()
     ad = kwargs.get("audio_device", "")
     controller.add_parent_pid(DEFAULT_SEQUENCE_NAME, "midi", ad, parent_pid)

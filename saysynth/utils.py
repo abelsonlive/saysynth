@@ -2,13 +2,18 @@
 Assorted utilities for use throughout `saysynth`
 """
 
+import collections
 import math
 import os
 import tempfile
-from typing import List, Union
+from typing import Any, Dict, List, Union
+
+from hashids import Hashids
 
 from .constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
                         DEFAULT_BPM_TIME_SIG)
+
+hashids = Hashids(salt="saysynth", min_length=3, alphabet="42069iacabplurwtf")
 
 
 def frange(start: float, stop: float, by: float, sig_digits: int = 5):
@@ -53,11 +58,11 @@ def bpm_to_time(
     time_sig: str = DEFAULT_BPM_TIME_SIG,
 ) -> float:
     """
-    Take a bpm, note count, and timesig and return a length in milliseconds
+    Take a bpm, note count, and time_sig and return a length in milliseconds
     Args:
         bpm: The bpm as a float
         count: the count as a string, int, or float (eg: '2/1', 2, 2.0 )
-        timesig: The time signature as a string (eg: '4/4')
+        time_sig: The time signature as a string (eg: '4/4')
 
     """
     if isinstance(count, str):
@@ -65,7 +70,9 @@ def bpm_to_time(
             numerator, denominator = count.split("/")
             count = float(numerator) / float(denominator)
     time_segments = time_sig.split("/")
-    return (60.00 / float(bpm)) * float(time_segments[0]) * float(count) * 1000.0
+    return (
+        (60.00 / float(bpm)) * float(time_segments[0]) * float(count) * 1000.0
+    )
 
 
 def rescale(
@@ -81,7 +88,7 @@ def rescale(
         x: An value to rescale
         range_x: The range ([min, max]) of the origin scale
         range_y: The range ([min, max]) of the target scale
-        sig_digitis: The number of significant digits to use when rounding.
+        sig_digits: The number of significant digits to use when rounding.
 
     """
     # Figure out how 'wide' each range is
@@ -126,3 +133,29 @@ def calculate_total_duration(**kwargs) -> str:
     minutes = math.floor(seconds / 60.0)
     remainder_seconds = seconds - (minutes * 60.0)
     return f"{minutes}:{int(math.floor(remainder_seconds)):02}"
+
+
+def update_dict(d: Dict[Any, Any], u: Dict[Any, Any]) -> Dict[Any, Any]:
+    """
+    Recursively update a dictionary.
+    Args:
+        d: the dictionary to be updated
+        u: the dictionary to use in update
+    Returns: dict
+    """
+    for k, v in u.items():
+        if isinstance(v, collections.Mapping):
+            d[k] = update_dict(d.get(k, {}), v)
+        else:
+            d[k] = v
+    return d
+
+
+def random_track_name(track_type: str, **options) -> str:
+    """
+    Generate a unique track name given a type and a dict of options
+    """
+    hash_id = hashids.encode(
+        int.from_bytes((track_type + str(options)).encode(), "little")
+    )[:5]
+    return f"{track_type}-{str(hash_id)}"

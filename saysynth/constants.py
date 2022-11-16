@@ -15,11 +15,20 @@ SAY_TUNED_VOICES = ["Alex", "Fred", "Victoria"]
 SAY_TUNE_TAG = "[[inpt TUNE]]"
 """Opening tag for tuned input to `say`"""
 
-SAY_COLORS = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+SAY_COLORS = [
+    "black",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "magenta",
+    "cyan",
+    "white",
+]
 """Colors which can used to style the interactive output of `say`"""
 
-SAY_ENDIANESS = ["BE", "LE"]
-"""Values for --data-format to determine the endianess"""
+SAY_ENDIANNESS = ["BE", "LE"]
+"""Values for --data-format to determine the endianness"""
 
 SAY_DATA_TYPES = ["F", "I", "UI"]
 """Values for --data-format to determine the data type"""
@@ -31,7 +40,7 @@ SAY_SAMPLE_SIZES = [8, 16, 24, 32, 64]
 SAY_MAX_SAMPLE_RATE = 22050
 """
 This is the max sample rate,
-anything above this [will generate upsampled audio](https://stackoverflow.com/questions/9729153/error-on-say-when-output-format-is-wave)
+anything above this [will generate up-sampled audio](https://stackoverflow.com/questions/9729153/error-on-say-when-output-format-is-wave)
 """
 
 SAY_ALL_PHONEMES = [
@@ -106,7 +115,22 @@ SAY_PHONEME_VOICE_CLASSES = {
             "r",
             "Z",
         ],
-        "noise": ["C", "d", "D", "f", "J", "k", "p", "s", "S", "t", "T", "v", "z", "Z"],
+        "noise": [
+            "C",
+            "d",
+            "D",
+            "f",
+            "J",
+            "k",
+            "p",
+            "s",
+            "S",
+            "t",
+            "T",
+            "v",
+            "z",
+            "Z",
+        ],
         "note": ["AA", "UH", "UX", "AW", "b", "g", "w", "y", "Z"],
     },
     "Fred": {
@@ -168,7 +192,21 @@ SAY_PHONEME_VOICE_CLASSES = {
             "z",
             "Z",
         ],
-        "noise": ["b", "C", "d", "f", "g", "h", "J", "k", "p", "s", "S", "t", "T"],
+        "noise": [
+            "b",
+            "C",
+            "d",
+            "f",
+            "g",
+            "h",
+            "J",
+            "k",
+            "p",
+            "s",
+            "S",
+            "t",
+            "T",
+        ],
     },
     "Victoria": {
         "drone": [
@@ -196,7 +234,21 @@ SAY_PHONEME_VOICE_CLASSES = {
             "w",
             "y",
         ],
-        "noise": ["C", "d", "D", "f", "h", "k", "p", "s", "S", "t", "T", "z", "Z"],
+        "noise": [
+            "C",
+            "d",
+            "D",
+            "f",
+            "h",
+            "k",
+            "p",
+            "s",
+            "S",
+            "t",
+            "T",
+            "z",
+            "Z",
+        ],
         "note": ["OW", "b", "g", "J"],
     },
 }
@@ -324,3 +376,5 @@ of a sequence.
 DEFAULT_BPM_TIME_SIG = "4/4"
 DEFAULT_BPM_TIME_BPM = 120
 DEFAULT_BPM_TIME_COUNT = 1
+
+SAY_EXTRA_OPTION_DELIMITER = "__"

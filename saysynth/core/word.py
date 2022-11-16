@@ -20,4 +20,6 @@ class Word(object):
         self.syllables = syllables
         self.phonemes = phonemes
         self.n_phonemes = len(self.phonemes)
-        self.max_phonemes_per_syllable = math.floor(self.n_phonemes / self.syllables)
+        self.max_phonemes_per_syllable = math.floor(
+            self.n_phonemes / self.syllables
+        )

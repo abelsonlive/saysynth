@@ -30,18 +30,14 @@ class Arp(SayObject):
         beat_time_sig: str = "4/4",
         beat_duration: Optional[float] = None,
         note_bpm: float = 131.0,
-        note_count: Union[
-            float, int, str
-        ] = "3/64",
+        note_count: Union[float, int, str] = "3/64",
         note_time_sig: str = "4/4",
         note_duration: Optional[float] = None,
         randomize_start: Optional[List[int]] = None,
         start_bpm: float = 131.0,
         start_count: Union[float, int, str] = 0,
         start_time_sig: str = "4/4",
-        start_duration: Optional[
-            float
-        ] = None,
+        start_duration: Optional[float] = None,
         duration_bpm: float = 131.0,
         duration_count: Union[float, int, str] = "16",
         duration_time_sig: str = "4/4",
@@ -165,7 +161,9 @@ class Arp(SayObject):
                 if len(phonemes) == 0:
                     # TODO: Fix this hack.
                     start_at_phoneme = 0
-                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
+                    phonemes = self.lyrics.get_phonemes(
+                        start_at=start_at_phoneme
+                    )
                 note_kwargs["phoneme"] = phonemes
             note = Note(**note_kwargs)
             last_note_length = note.n_segments

@@ -26,7 +26,10 @@ config = {
     "long_description": (Path(__file__).parent / "README.md").read_text(),
     "url": "http://saysynth.globally.ltd",
     "entry_points": {
-        "console_scripts": ["saysynth=saysynth.cli:main", "sy=saysynth.cli:main"]
+        "console_scripts": [
+            "saysynth=saysynth.cli:main",
+            "sy=saysynth.cli:main",
+        ]
     },
 }
 

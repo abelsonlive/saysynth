@@ -88,7 +88,8 @@ class Segment(object):
         and round it to `self.duration_sig_digits`
         """
         return round(
-            min(self._duration, SAY_SEGMENT_MAX_DURATION), self.duration_sig_digits
+            min(self._duration, SAY_SEGMENT_MAX_DURATION),
+            self.duration_sig_digits,
         )
 
     @property

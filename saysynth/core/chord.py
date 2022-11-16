@@ -68,7 +68,9 @@ class Chord(object):
         """
         for note in self.notes:
             fn = ".".join(output_file.split(".")[:-1])
-            ext = "txt" if "." not in output_file else output_file.split(".")[-1]
+            ext = (
+                "txt" if "." not in output_file else output_file.split(".")[-1]
+            )
             note_output_file = f"{fn}-{note.note}.{ext}"
             with open(note_output_file, "w") as f:
                 f.write(note.to_say_text())

@@ -6,13 +6,15 @@ import copy
 import os
 from argparse import ArgumentError
 from multiprocessing.pool import ThreadPool as Pool
+from typing import Dict
 
 import click
 import yaml
 
 from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.cli.commands import arp, chord, midi, note
-from saysynth.cli.options import seq_command_arg, seq_opts
+from saysynth.cli.options import (expand_opt_name, seq_command_arg, seq_opts,
+                                  set_config_overrides_opt)
 from saysynth.core import controller
 from saysynth.utils import calculate_total_duration
 
@@ -33,7 +35,6 @@ def run(**kwargs):
     else:
         base_config = {"name": "*"}
 
-    config_overrides = yaml.safe_load(kwargs.get("config_overrides", "{}"))
     globals = base_config.pop("globals", {})
     seq = base_config.pop("name", None)
     if seq is None:
@@ -57,14 +58,17 @@ def run(**kwargs):
                 continue
 
             # allow for track-specific overrides
+            config_overrides = kwargs.get("config_overrides", {})
             track_overrides = config_overrides.pop(track, {})
             config_overrides.update(track_overrides)
 
             # create track config
             track_options = copy.copy(globals)  # start with globals
-            track_options.update(
-                base_track_config.get("options", {})
-            )  # override with base track configs
+            base_track_options = {
+                expand_opt_name(k): v
+                for k, v in base_track_config.get("options", {}).items()
+            }  # expand the names of shortened sequence options
+            track_options.update(base_track_options)
             track_options.update(config_overrides)
 
             # optionally filter by audio device
@@ -83,7 +87,8 @@ def run(**kwargs):
                 except FileExistsError:
                     pass
                 track_options["audio_output_file"] = os.path.join(
-                    output_dir, f"{seq}-{track}-{base_track_config['type']}.aiff"
+                    output_dir,
+                    f"{seq}-{track}-{base_track_config['type']}.aiff",
                 )
 
             # construct track configs
@@ -115,6 +120,14 @@ def run(**kwargs):
                 controller.stop_child_pids(seq, track)
 
 
+TRACK_FUNCS: Dict[str, callable] = {
+    "chord": chord.run,
+    "midi": midi.run,
+    "note": note.run,
+    "arp": arp.run,
+}
+
+
 def run_track_func(item):
     seq_name, track, ad, kwargs, command = item
     pid = os.getpid()
@@ -123,13 +136,6 @@ def run_track_func(item):
     options = kwargs.get("options", {})
     options["parent_pid"] = pid  # pass parent id to child process.
     options["parent_pid_file"] = parent_pid_file
-
-    TRACK_FUNCS = {
-        "chord": chord.run,
-        "midi": midi.run,
-        "note": note.run,
-        "arp": arp.run,
-    }
 
     if type not in TRACK_FUNCS:
         raise ValueError(
@@ -149,11 +155,17 @@ def run_track_func(item):
     return TRACK_FUNCS.get(type)(**options)
 
 
-@click.command()
+@click.command(
+    context_settings=dict(
+        ignore_unknown_options=True,
+        allow_extra_args=True,
+    )
+)
 @seq_command_arg
 @click.argument("base_config", type=click.File(), required=False)
 @seq_opts
-def cli(**kwargs):
+@click.pass_context
+def cli(context, **kwargs):
     """
     Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks
     via yaml configuration.
@@ -173,4 +185,4 @@ def cli(**kwargs):
         echo: Pretty print the sequence config to the console.
 
     """
-    run(**kwargs)
+    run(**set_config_overrides_opt(context, **kwargs))
