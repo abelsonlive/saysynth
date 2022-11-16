@@ -4,11 +4,11 @@ Synthesize a polyphonic chord.
 import click
 from midi_utils import note_to_midi
 
-from saysynth import Chord, controller
 from saysynth.cli.options import (adsr_opts, chord_opts, duration_opts,
                                   phoneme_opts, say_opts, segment_opts,
                                   start_opts, text_opt, velocity_opts,
                                   volume_level_opts)
+from saysynth.core import Chord, controller
 
 
 def run(**kwargs):

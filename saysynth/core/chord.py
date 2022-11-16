@@ -15,12 +15,11 @@ class Chord(object):
     """
     The Chord class creates a list of `Note` objects which can
     be played in parallel, producing polyphonic sounds.
+
     Args:
         note/root: The base root of the chord
         chord_notes: An optional list of midi numbers to build a chord from based off of the root. For example, the notes '[0,3,7]' with the root of 'C1' would create a C-minor chord.
-        **note_options: Additional options to pass to `Note`.
-                        These will affect how each note of the
-                        arpeggiator sounds.
+        **note_options: Additional options to pass to `Note`. These will affect how each note of the arpeggiator sounds.
     """
 
     def __init__(self, note=None, root=None, chord_notes=[], **note_options):

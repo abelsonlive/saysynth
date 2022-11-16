@@ -3,8 +3,8 @@ List all currently running `saysynth` processes.
 """
 import click
 
-from saysynth import controller
 from saysynth.cli.colors import blue, green, red, yellow
+from saysynth.core import controller
 
 
 def run(**kwargs):

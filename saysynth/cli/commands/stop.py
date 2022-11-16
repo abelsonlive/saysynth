@@ -3,8 +3,8 @@ Stop currently running `saysynth` processes by `sequences`, `tracks`, `audio_dev
 """
 import click
 
-from saysynth import controller
 from saysynth.cli.colors import blue, red, yellow
+from saysynth.core import controller
 
 
 @click.command()

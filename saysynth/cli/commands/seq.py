@@ -10,10 +10,10 @@ from multiprocessing.pool import ThreadPool as Pool
 import click
 import yaml
 
-from saysynth import controller
 from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.cli.commands import arp, chord, midi, note
 from saysynth.cli.options import seq_command_arg, seq_opts
+from saysynth.core import controller
 from saysynth.utils import calculate_total_duration
 
 

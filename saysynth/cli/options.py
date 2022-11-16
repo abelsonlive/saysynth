@@ -5,14 +5,17 @@ for use throughout all commands.
 **NOTE**: This documentation for this module is not rendered properly
 by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
+from typing import List
+
 import click
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
 from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
-                                DEFAULT_BPM_TIME_SIG, SAY_EMPHASIS,
-                                SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
-                                SAY_TUNED_VOICES, SAY_VOLUME_LEVEL_PER_NOTE,
+                                DEFAULT_BPM_TIME_SIG, SAY_ALL_PHONEMES,
+                                SAY_EMPHASIS, SAY_PHONEME_CLASSES,
+                                SAY_SEGMENT_MAX_DURATION, SAY_TUNED_VOICES,
+                                SAY_VOLUME_LEVEL_PER_NOTE,
                                 SAY_VOLUME_LEVEL_PER_SEGMENT, SAY_VOLUME_RANGE)
 
 
@@ -23,6 +26,20 @@ def group_options(*options):
         return function
 
     return wrapper
+
+
+def csv_list(csv: str) -> List[str]:
+    """
+    A parser for a csv option
+    """
+    return [v.strip() for v in csv.split(",") if v.strip()]
+
+
+def csv_int_list(csv: str) -> List[int]:
+    """
+    A parser for an integer-typed csv option
+    """
+    return [int(v) for v in csv_list(csv)]
 
 
 def prepare_options_for_say(input_text: str, **kwargs):
@@ -84,12 +101,15 @@ duration_opts = group_options(duration_opt, bpm_opt, count_opt, time_sig_opt)
 
 
 phoneme_opt = click.option(
-    "-p",
+    "-ph",
     "--phoneme",
     default="m",
-    help="The phoneme to use.",
+    help=(
+        f"One or more valid phoneme to use. Choose from {', '.join(SAY_ALL_PHONEMES)}. "
+        "Multiple phonemes can be combined together into one option eg: ''"
+    ),
     show_default=True,
-    type=lambda x: [p.strip() for p in x.split(",")],
+    type=csv_list,
 )
 randomize_phoneme_opt = click.option(
     "-rp",
@@ -98,7 +118,7 @@ randomize_phoneme_opt = click.option(
     help=(
         "Randomize the phoneme for every note. "
         "If `all` is passed, all phonemes will be used. "
-        "Alternatively pass a list of phonemes (eg 'm,l,n') or a voice and style, eg: Fred:drone. "
+        "Alternatively pass a comma-separated list of phonemes (eg 'm,l,n') or a voice and style, eg: Fred:drone. "
         f"Valid voices include: {', '.join(SAY_TUNED_VOICES)}. "
         f"Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}."
     ),
@@ -106,7 +126,7 @@ randomize_phoneme_opt = click.option(
 randomize_octave_opt = click.option(
     "-ro",
     "--randomize-octave",
-    type=lambda x: [int(s) for s in x.split(",")] if len(x) else [],
+    type=csv_int_list,
     required=False,
     default=[],
     help="A comma-separate list of octaves to randomly vary between. You can weight certain octaves by providing them multiple times (eg: 0,0,0-1,-1,2 would prefer the root octave first, one octave down second, and two octaves up third.)",
@@ -181,7 +201,7 @@ start_opts = group_options(
 randomize_segments_opt = click.option(
     "-rs",
     "--randomize-segments",
-    type=lambda x: [str(s) for s in x.split(",")] if len(x) else [],
+    type=csv_list,
     required=False,
     default=[],
     help="Randomize every segment's 'phoneme', 'octave', and/or 'velocity'. Use commas to separate multiple randomization strategies",
@@ -193,7 +213,7 @@ segment_duration_opt = click.option(
     "--segment-duration",
     default=SAY_SEGMENT_MAX_DURATION,
     show_default=True,
-    type=lambda x: float(x) if x else None,
+    type=float,
     help="The duration an individual phoneme",
 )
 segment_bpm_opt = click.option(
@@ -207,7 +227,7 @@ segment_bpm_opt = click.option(
 segment_count_opt = click.option(
     "-sc",
     "--segment-count",
-    default=1 / 16,
+    default="1/16",
     type=str,
     show_default=True,
     help="The note length to use when calculating phoneme duration (eg: 1/8 or 0.123 or 3)",
@@ -283,7 +303,8 @@ velocity_opts = group_options(
 
 volume_level_per_segment_opt = click.option(
     "-vps",
-    "--volume-level-per-segment",
+    "--render-volume-level-per-segment",
+    "volume_level_per_segment",
     default=SAY_VOLUME_LEVEL_PER_SEGMENT,
     type=int,
     show_default=True,
@@ -292,11 +313,12 @@ volume_level_per_segment_opt = click.option(
 
 volume_level_per_note_opt = click.option(
     "-vpn",
-    "--volume-level-per-note",
+    "--render-volume-level-per-note",
+    "volume_level_per_note",
     default=SAY_VOLUME_LEVEL_PER_NOTE,
     type=int,
     show_default=True,
-    help="The number of notes per sequence to show volume tags. Rendering too many can cause random drop-outs, while too few decreases the granularity of ADSR settings.",
+    help="The number of notes per sequence to render volume tags. Rendering too many can cause random drop-outs, while too few decreases the granularity of ADSR settings.",
 )
 
 """
@@ -351,8 +373,8 @@ adsr_opts = group_options(
 
 # Say Options
 exec_opt = click.option(
-    "-x",
-    "--no-exec",
+    "-p",
+    "--pipe",
     is_flag=True,
     default=False,
     help=(
@@ -513,15 +535,15 @@ chord_notes_opt = click.option(
     "--chord-notes",
     required=False,
     default=[],
-    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="An optional list of midi numbers to build a chord from based off of the root. For example, the notes '[0,3,7]' with the root of 'C1' would create a C-minor chord.",
+    type=csv_int_list,
+    help="An optional list of midi numbers to build a chord from based off of the root. For example, the notes '0,3,7' with the root of 'C1' would create a C-minor chord.",
 )
 chord_velocities_opt = click.option(
     "-cv",
     "--chord-velocities",
     required=False,
-    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="A list of integers (eg: '50,100,127') specifying the midi velocity each note i the chord. The length of this list much match the number of notes in the chord. --volume-range anyd --velocity-steps also modify this parameter",
+    type=csv_int_list,
+    help="A comma-separated list of integers (eg: '50,100,127') specifying the midi velocity each note i the chord. The length of this list much match the number of notes in the chord. --volume-range and --velocity-steps also modify this parameter",
 )
 chord_inversions_opt = click.option(
     "-ci",
@@ -529,8 +551,8 @@ chord_inversions_opt = click.option(
     "inversions",
     default=[],
     required=False,
-    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="A list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord (post-stack).",
+    type=csv_int_list,
+    help="A comma-separated list of integers (eg: '0,1,-1') specifying the direction and amplitude to invert each note. The length of this list much match the number of notes in the chord (post-stack).",
 )
 chord_stack_opt = click.option(
     "-cs",
@@ -560,8 +582,8 @@ notes_opt = click.option(
     "--notes",
     required=False,
     default=[],
-    type=lambda x: [i.strip() for i in x.split(",")] if x else [],
-    help="A list of note names / midi note numbers to argpeggiate",
+    type=csv_list,
+    help="A comma-separated list of note names / midi note numbers to argpeggiate",
 )
 
 octaves_opt = click.option(
@@ -569,8 +591,8 @@ octaves_opt = click.option(
     "--octaves",
     required=False,
     default=[],
-    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="a list of octaves to add to the notes",
+    type=csv_int_list,
+    help="A comma-separated list of octaves to add to the notes",
 )
 
 
@@ -587,8 +609,8 @@ styles_opt = click.option(
     "--styles",
     required=False,
     default="down",
-    type=_handle_styles_opt,
-    help=f"A list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
+    type=csv_list,
+    help=f"A comma-separated list of styles/sorting algorithms to apply to the notes. This occurs after octaves are added. \nchoose from:\n {', '.join([str(k) for k in STYLES.keys()])}",
 )
 
 velocities_opt = click.option(
@@ -597,8 +619,8 @@ velocities_opt = click.option(
     required=False,
     default="100",
     show_default=True,
-    type=lambda x: [int(i.strip()) for i in x.split(",")] if x else [],
-    help="A list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo lookup is performed.",
+    type=csv_int_list,
+    help="A comma-separated list of velocities to apply to the notes, if this list is shorter than the list of notes, a modulo lookup is performed.",
 )
 
 loops_opt = click.option(
@@ -607,7 +629,7 @@ loops_opt = click.option(
     default=None,
     show_default=True,
     type=int,
-    help="The number of times to loop the notes",
+    help="The number of times to loop the notes in the pattern. If this is set, it will override the '--duration' option.",
 )
 
 ## beat duration
@@ -703,13 +725,13 @@ arp_opts = group_options(
 seq_tracks_opt = click.option(
     "-t",
     "--tracks",
-    type=lambda x: [track for track in x.split(",") if track],
+    type=csv_list,
     help="A comma-separated list of track names to `play`, `start`, `stop`, or `render`",
 )
 seq_audio_devices_opt = click.option(
     "-ad",
     "--audio-devices",
-    type=lambda x: [ad for ad in x.split(",") if ad],
+    type=csv_list,
     help="A comma-separated list of audio-devices  to `play`, `start`, `stop`, or `render`",
 )
 seq_output_dir_opt = click.option(

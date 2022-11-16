@@ -22,9 +22,9 @@ config = {
     ],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
-    "description": "A synthesizer built on say",
+    "description": "A synthesizer built on Mac's say command",
     "long_description": (Path(__file__).parent / "README.md").read_text(),
-    "url": "http://globally.ltd",
+    "url": "http://saysynth.globally.ltd",
     "entry_points": {
         "console_scripts": ["saysynth=saysynth.cli:main", "sy=saysynth.cli:main"]
     },

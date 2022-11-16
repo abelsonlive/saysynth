@@ -2,17 +2,19 @@
 # clean:
 # 	find . | grep -E "(__pycache__|\.pyc|\.pyo|\.egg-info|dist)" | xargs rm -rf
 
-test:
+test: ## run tests via pytest
 	pytest -vv
 
-doc:
-	rm -rf public/ || true
-	pdoc --html saysynth/ --force --template-dir pdoc/ -o public/
-	mv public/saysynth/* public/
-	rm -rf html/saysynth
+docs-api: ## automatically generate API documentation via sphinx
+	sphinx-apidoc -f -o docs/source saysynth
 
-viewdoc:
-	cd public/ && python -m http.server 3030
+
+docs-html: ## access sphinx commans
+	$(MAKE) -C docs html
+
+docs-view: ## view docs in a local server
+
+	cd docs/build/html && python -m http.server 3030
 
 install:
 	pip install -r requirements-dev.txt -r requirements.txt
@@ -28,3 +30,7 @@ pypi:
 
 classify_phonemes:
 	./scripts/classify_phonemes.py
+
+
+brew: ## update the homebrew formula
+	poet -f saysynth > Formula/saysynth.rb

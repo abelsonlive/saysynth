@@ -1,21 +1,22 @@
+---
 image: python:3.9
 
 before_script:
-  - make install
+    - make install
 
 test:
-  stage: test
-  script:
-    - make test
-    - sy --help
+    stage: test
+    script:
+        - make test
+        - sy --help
 
 pages:
-  stage: deploy
-  script:
-    -  make doc
-  artifacts:
-    paths:
-      - public
-  only:
-    variables:
-      - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    stage: deploy
+    script:
+        - make docs-html
+    artifacts:
+        paths:
+            - docs/build/html
+    only:
+        variables:
+            - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

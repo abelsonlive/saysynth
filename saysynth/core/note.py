@@ -182,7 +182,7 @@ class Note(SayObject):
         return self.phoneme[index % len(self.phoneme)]
 
     def _get_note(self) -> int:
-        if self.randomize_octave:
+        if len(self.randomize_octave):
             return (random.choice(self.randomize_octave) * 12) + note_to_midi(self.note)
         return self.note
 

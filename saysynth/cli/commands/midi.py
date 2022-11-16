@@ -6,13 +6,13 @@ import os
 
 import click
 
-from saysynth import MidiTrack, controller
 from saysynth.cli.options import (adsr_opts, group_options, phoneme_opts,
                                   randomize_velocity_opt, say_opts,
                                   segment_opts, start_opts, text_opt,
                                   velocity_emphasis_opt, volume_level_opts,
                                   volume_range_opt)
 from saysynth.constants import DEFAULT_SEQUENCE_NAME
+from saysynth.core import MidiTrack, controller
 
 
 def run(**kwargs):

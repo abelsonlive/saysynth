@@ -78,7 +78,17 @@ Commands:
 _example_:
 
 ```shell
-sy arp E0 -cn 0,3,5,7,9,12,14  -bb 160 -bc 1/16 -nb 160 -sl 'random_shuffle,random_octaves' -p m -vl 127 -l 300 -vpn 5 -vps 5 -x --text '. EY SEE EY BEE .' -sb 160 -sc 1/32
+sy arp \
+  E-1 \ # set the root of the arpeggiator to E-1
+  -cn 0,3,5,7,9,12,14,25,31 \ # set the notes of the arpeggiator (the "chord_notes")
+  --text '. TEE BEE THREE OH THREE  .' \ #
+  --styles 'random_shuffle,random_octaves' \
+  --beat-bpm 160 \
+  --beat-count 1/16 \
+  --note-bpm 160 \
+  --velocities 60,90,127
+  --duration 15000.0
+  -l 300 -vpn 5 -vps 5 -sb 160 -sc 1/32
 ```
 
 You can see the full list of options for this command via `sy arp --help`.
@@ -277,6 +287,7 @@ To install via `git` for local development:
 - [ ] (2) detect and enumerate multiple sequences of the same name in controller store
 - [ ] (5) controls for intra-phoneme pitch modulation, eg: glide or portamento?
 - [ ] (2) Refactor Sequence into a class.
+  - [ ] (5) Add homebrew package: https://til.simonwillison.net/homebrew/packaging-python-cli-for-homebrew
 
 ### archive
 - [x] (6) Mix/sequence demo tracks
@@ -316,3 +327,7 @@ To install via `git` for local development:
 - [x] (2) Add syllable counting.
 - [x] (4) arpeggiation via `midi-utils` ?
 - [x] (1) custom note list for a chord
+- [x] (4) Go through logo / font examples:
+  - [x] https://fontsinuse.com/
+  - [x] https://www.underconsideration.com/brandnew/
+  - [x]

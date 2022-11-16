@@ -1,4 +1,4 @@
-from saysynth import Arp, Chord, Lyrics, MidiTrack, Note, Segment, Word
+from saysynth.core import Arp, Chord, Lyrics, MidiTrack, Note, Segment, Word
 from saysynth.utils import here
 
 
