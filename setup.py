@@ -19,6 +19,7 @@ config = {
         "pyyaml",
         "g2p_en",
         "nltk",
+        "hashids"
     ],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",

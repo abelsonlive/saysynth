@@ -4,3 +4,4 @@ midi-utils==1.0.1
 PyYAML==6.0
 g2p-en==2.1.0
 nltk==3.7
+hashids==1.3.1
