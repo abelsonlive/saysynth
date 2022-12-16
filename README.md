@@ -281,7 +281,6 @@ To install via `git` for local development:
 ### v1.0.0
 - [ ] (4) Master demo tracks
 - [ ] (5) Write "How to make music with saysynth" guide in docs.
-- [ ] (6) Make logo
 - [ ] (5) Make record
 
 ### stretch
@@ -291,6 +290,7 @@ To install via `git` for local development:
   - [ ] (5) Add homebrew package: https://til.simonwillison.net/homebrew/packaging-python-cli-for-homebrew
 
 ### archive
+- [x] (6) Make logo
 - [x] (5) Add command to render cli command as yaml
 - [x] (5) Add cli-opt expansion to sequences configuration files
 - [x] (5) Allow unspecified cli-opts as configuration overrides in `demo` and `seq`
