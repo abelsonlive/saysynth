@@ -1,6 +1,6 @@
 click==8.1.3
 mido==1.2.10
-midi-utils>=1.1.0
+midi-utils>=1.2.0
 PyYAML==6.0
 g2p-en==2.1.0
 nltk==3.7
