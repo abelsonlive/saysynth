@@ -15,7 +15,7 @@ tracks:
         type: arp
         options:
             root: E1
-            chord: sus
+            chord: sus4
             start_count: 0
             note_count: 3/64
             styles: [down]
