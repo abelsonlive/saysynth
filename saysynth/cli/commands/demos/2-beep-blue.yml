@@ -9,7 +9,7 @@ globals:
     stereo: true
 
 tracks:
-    drone_bmaj69:
+    drone_bmaj_69:
         type: chord
         options:
             start_count: 0
@@ -26,7 +26,7 @@ tracks:
             voice: Fred
             volume_range: [0.05, 0.10]
 
-    drone_bmaj7:
+    drone_bmaj_7:
         type: chord
         options:
             start_count: 48
@@ -41,7 +41,7 @@ tracks:
             randomize_phoneme: AA
             volume_range: [0.03, 0.07]
 
-    drone_bmaj6:
+    drone_bmaj_6:
         type: chord
         options:
             start_count: 53
@@ -57,8 +57,7 @@ tracks:
             randomize_phonemes: EW
             volume_range: [0.03, 0.09]
 
-
-    drone_bmaj72:
+    drone_bmaj_72:
         type: chord
         options:
             start_count: 64
