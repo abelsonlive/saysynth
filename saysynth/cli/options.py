@@ -646,7 +646,7 @@ chord_opt = click.option(
     "-c",
     "--chord",
     required=False,
-    default="min6_9",
+    default="min69",
     type=click.Choice([c.lower() for c in CHORDS.keys()]),
     help="An optional name of a chord to build using the note as root.",
 )
