@@ -18,7 +18,7 @@ class Arp(SayObject):
         text: Optional[str] = None,
         notes: List[int] = [],
         root: str = "C2",
-        chord: str = "min6_9",
+        chord: str = "min69",
         inversions: List[int] = [],
         stack: int = 0,
         styles: List[str] = ["down"],

@@ -111,7 +111,7 @@ tracks:
         type: chord
         options:
             root: A#1
-            chord: maj6_9
+            chord: maj69
             start_count: 72
             attack: 0.5
             sustain: 0.8
@@ -127,7 +127,7 @@ tracks:
         type: chord
         options:
             root: A#2
-            chord: maj6_9
+            chord: maj69
             start_count: 96
             attack: 0.5
             sustain: 0.8
