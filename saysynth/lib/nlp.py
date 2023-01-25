@@ -25,6 +25,7 @@ from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
 
 G2P = None
 CMU = None
+VOWELS = "aeiouy"
 
 
 @lru_cache(maxsize=1024)
@@ -58,7 +59,7 @@ def word_to_say_phonemes(text: str) -> List[str]:
 def word_to_syllable_count(word: str) -> int:
     """
     Compute the syllable count of a word, using CMU if the word is present in the
-    corpus, otherwise [folow this implementation](https://stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word).
+    corpus, otherwise [follow this implementation](https://stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word).
 
     Args:
         word: A word to compute syllables for.
@@ -75,12 +76,11 @@ def word_to_syllable_count(word: str) -> int:
         # if word not found in cmudict
         # referred from stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word
         count = 0
-        vowels = "aeiouy"
         word = word.lower()
-        if word[0] in vowels:
+        if word[0] in VOWELS:
             count += 1
         for index in range(1, len(word)):
-            if word[index] in vowels and word[index - 1] not in vowels:
+            if word[index] in VOWELS and word[index - 1] not in VOWELS:
                 count += 1
         if word.endswith("e"):
             count -= 1
