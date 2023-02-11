@@ -367,7 +367,7 @@ The number of segments per note to show volume tags.
 Including too many volume tags in a single command can cause random drop-outs.
 """
 
-DEFAULT_SEQUENCE_NAME = "__sy__"
+DEFAULT_SEQUENCE_NAME = "sy"
 """
 The sequence name to assign to a process when launched outside the context
 of a sequence.
