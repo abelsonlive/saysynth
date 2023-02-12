@@ -8,6 +8,7 @@ config = {
     "name": "saysynth",
     "version": VERSION,
     "packages": find_packages(),
+    "include_package_data": True,
     "package_data": {
         "": ["cli/commands/demos/.*.yml", "*.md"],
     },
