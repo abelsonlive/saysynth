@@ -5,13 +5,56 @@
     --red: #ff0020;
     --blue: #009fe3;
     --yellow: #ffb600;
+    --light-yellow: #FFE933;
     --green: #33bf2a;
     --purple: #922d8dff;
-  }
+}
+
+.red {
+    color: var(--red);
+}
+
+.purple {
+    color: var(--purple);
+}
+
+.green {
+    color: var(--green);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.orange {
+    color: var(--orange);
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+
 
 body {
-    font-family: "Courier";
+    font-family: "Arial";
     background-color: #eee;
+}
+
+.pdoc h1:target {
+    background-color: var(--light-yellow);
+    box-shadow: -1rem 0 0 0 var(--light-yellow);
+    color: var(--purple);
+}
+
+.pdoc h2:target {
+    background-color: var(--light-yellow);
+    box-shadow: -1rem 0 0 0 var(--light-yellow);
+    color: var(--purple);
+}
+
+.pdoc nav {
+    background-color: #DCDCDC;
 }
 
 .pdoc .modulename {
