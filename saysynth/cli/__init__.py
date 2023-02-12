@@ -39,7 +39,7 @@ class SaySynthCLI(click.MultiCommand):
         return ns[COMMAND_METHOD]
 
 
-main = SaySynthCLI(help="Make music with mac's `say` command.")
+main = SaySynthCLI(help="Make music with Mac's say command.")
 
 if __name__ == "__main__":
     main()

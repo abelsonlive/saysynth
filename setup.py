@@ -23,7 +23,7 @@ config = {
     ],
     "author": "Brian Abelson",
     "author_email": "hey@gltd.email",
-    "description": "A synthesizer built on Mac's say command",
+    "description": "Make music with Mac's say command",
     "long_description": (Path(__file__).parent / "README.md").read_text(),
     "url": "http://saysynth.org",
     "entry_points": {
