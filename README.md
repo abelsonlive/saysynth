@@ -2,12 +2,10 @@
   <a href="/"><img src="/assets/img/logo-color.png"></img></a>
   <p class="logo-caption">
     <span class="red">Make</span> <span class="orange"> music</span> <span class="yellow"> with </span>
-    <span class="green"> Mac's</span> <code><span class="blue">say</span></code></span> <span class="purple">command</span>
+    <span class="green"> Mac's</span> <code><span class="blue">say</span></code></span> <span class="purple">command</span>.
   </p>
 </center>
 <hr></hr>
-
-
 
 Sounds like this:
 
