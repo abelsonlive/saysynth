@@ -88,17 +88,14 @@ def cmd(
 
     Args:
         input_text: The text to speak
-        voice: Specify the voice to be used. Default is the voice selected in System Preferences.
-               To obtain a list of voices installed in the system, specify "?" as the voice name.
+        voice: Specify the voice to be used. Default is the voice selected in System Preferences. To obtain a list of voices installed in the system, specify "?" as the voice name.
         rate:  Speech rate to be used, in words per minute.
         input_file:  Specify a file to be spoken. If file is - or neither this parameter nor a message is specified, read from standard input.
-        audio_output_file: Specify the path for an audio file to be written.
-                           AIFF is the default and should be supported for most voices, but some
+        audio_output_file: Specify the path for an audio file to be written. AIFF is the default and should be supported for most voices, but some
         voices support many more file formats.
         service_name:  Specify a service name (default "AUNetSend")
         network_send: Specify an IP and port to be used for redirecting the speech output through AUNetSend.
-        audio_device: Specify, by ID or name prefix, an audio device to be used to play the audio.
-                      To obtain a list of audio output devices, specify "?" as the device name.
+        audio_device: Specify, by ID or name prefix, an audio device to be used to play the audio. To obtain a list of audio output devices, specify "?" as the device name.
         stereo: Whether or not to output a stereo signal
         endianness: str = "LE",  # LE/BE
         data_type: str = "F",  # F/I/U
@@ -106,18 +103,15 @@ def cmd(
         sample_rate: Optional[int] = 22050,
         quality: The audio converter quality level between 0 (lowest) and 127 (highest).
         progress: Display a progress meter during synthesis.
-        interactive: Print the text line by line during synthesis, highlighting words as they are spoken.
-                     Markup can be one of
-                     * A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.
-                     * A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
-                     * A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color
-                       is omitted, only the background color is set.
-                     * If markup is not specified, it defaults to smso, i.e. reverse video.
-                     * If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line
-                       of the input.  Otherwise, text is spoken all at once.
+        interactive: Print the text line by line during synthesis, highlighting words as they are spoken. Markup can be one of:
+            * A terminfo capability as described in terminfo(5), e.g. bold, smul, setaf 1.:
+            * A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.:
+            * A foreground and background color from the above list, separated by a slash, e.g. green/black. If the foreground color is omitted, only the background color is set.:
+            * If markup is not specified, it defaults to smso, i.e. reverse video.:
+            * If the input is a TTY, text is spoken line by line, and the output file, if specified, will only contain audio for the last line of the input.  Otherwise, text is spoken all at once.
         text_color: A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
         bg_color: A color name, one of black, red, green, yellow, blue, magenta, cyan, or white.
-        executable: The path to the `say` executable (default '/usr/bin/say'
+        executable: The path to the `say` executable (default '/usr/bin/say')
 
     """  # noqa: E501
     if not input_text and not input_file:

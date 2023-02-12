@@ -5,17 +5,14 @@
 test: ## run tests via pytest
 	pytest -vv
 
-docs-api: ## automatically generate API documentation via sphinx
-	sphinx-apidoc -f -o docs/source saysynth
-
 
 docs-html: ## access sphinx commans
-	pandoc --from=markdown --to=rst --output=docs/source/readme.rst README.md
-	$(MAKE) -C docs html
+	pdoc --search -t docs/template -d google --logo /assets/img/logo-color.png --favicon /assets/img/sun.svg  saysynth -o docs/html
+	cp -R assets/ docs/html/assets
 
 docs-view: ## view docs in a local server
 
-	cd docs/build/html && python -m http.server 3030
+	cd docs/html && python -m http.server 3030
 
 install:
 	pip install -r requirements-dev.txt -r requirements.txt

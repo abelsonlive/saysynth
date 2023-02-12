@@ -17,7 +17,7 @@ pages:
         - make docs-html
     artifacts:
         paths:
-            - docs/build/html
+            - docs/html
     only:
         variables:
             - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

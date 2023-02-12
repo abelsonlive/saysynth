@@ -1,5 +1,5 @@
-saysynth
-----------------------------
+<center><img src="/assets/img/logo-color.png"></img></center>
+<hr></hr>
 
 Generate music with Apple's `say` command.
 
@@ -76,7 +76,7 @@ Commands:
 
 `sy arp` accepts a chord root (eg: C3), chord name, and list of styles to generate a melodic, arpeggiated sequence of speech synthesis.
 
-_example_:
+*example*:
 
 ```shell
 sy arp \
@@ -99,7 +99,7 @@ You can see the full list of options for this command via `sy arp --help`.
 
 `sy chord` accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other parameters to spawn multiple `say` commands that generate a polyphonic chord.
 
-_example_:
+*example*:
 
 ```shell
 sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
@@ -112,7 +112,7 @@ You can see the full list of options for this command via `sy chord --help`.
 
 `sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [basecamp](https://buy.globally.ltd).
 
-_example_:
+*example*:
 
 ```shell
 sy demo play fire
@@ -125,7 +125,7 @@ You can see the full list of options for this command via `sy demo --help`.
 
 `sy font` enables the generation of ["soundfonts"](https://www.maniactools.com/soft/midi_converter/soundfonts.shtml) or directories of individual sound files, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from `sy note` can be modified in `sy font`.
 
-_example_:
+*example*:
 
 ```shell
 sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v Fred -od tmp/ -f aiff --phoneme=m -d 1000 -rv 40 120
@@ -139,7 +139,7 @@ You can see the full list of options for this command via `sy font --help`.
 `sy midi` accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. (In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.) `sy midi` then maps the notes in the midi file onto pitched phonemes
 
 
-_example_:
+*example*:
 
 **NOTE**: you must clone this repository and run this example from the root directory.
 
@@ -154,7 +154,7 @@ You can see the full list of options for this command via `sy midi --help`.
 
 `sy note` accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the `say` command which makes a monophonic note.
 
-_example_:
+*example*:
 
 ```shell
 sy note D#3 -rp Fred:drone | say -v Fred &
@@ -205,7 +205,7 @@ Each of these subcommands accepts command line flags, as well. For instance, `--
 `play`, `start`, `stop`, or `render` only certain tracks in the sequence. Similarly `--audio-devices` allows
 you to filter tracks which are configured to play on certain audio outputs. `--config-overrides` provides the ability to override global and track-level configurations at runtime by passing in yaml-formatted configurations, eg: `-c '{"foo":"bar"}'`. These configurations can be specified at the track-level by nesting them under the track name, eg: `-c '{"track":{"foo":"bar"}}'`. Finally, `--output-dir` allows you to specify the directory to write audio files into as a part of the `render` command.
 
-_examples_:
+*example*:
 
 ```shell
 sy seq play examples/hello-world.yml
@@ -223,7 +223,7 @@ You can see the full list of options for this command via `sy seq --help`.
 `sy stop` allows you to stop currently running <code>saysynth</code> processes by `sequences`, `tracks`, `audio_devices`, and/or `parent_pids`.
 Omit all the flags to stop all running processes.
 
-_example_:
+*example*:
 
 ```shell
 sy note D#3 -rp Fred:drone  -x
@@ -238,7 +238,7 @@ sy stop -t note
 
 <code>sy version</code> prints the current version of <code>saysynth</code>
 
-_example_:
+*example*:
 
 ```
 sy version

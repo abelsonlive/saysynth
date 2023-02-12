@@ -1,0 +1,102 @@
+/* You can add additional CSS rules in custom.css. */
+
+:root {
+    --orange: #ff7b00;
+    --red: #ff0020;
+    --blue: #009fe3;
+    --yellow: #ffb600;
+    --green: #33bf2a;
+    --purple: #922d8dff;
+  }
+
+body {
+    font-family: "Courier";
+    background-color: #eee;
+}
+
+.pdoc .modulename {
+    color: var(--orange);
+}
+
+.pdoc .modulename a {
+    color: var(--blue);
+}
+
+/* pdoc overrides  */
+
+.pdoc a {
+    color: var(--blue);
+}
+
+.pdoc a:hover {
+    color: var(--purple);
+}
+
+.pdoc .k {
+    color: var(--blue);
+}
+
+.pdoc .ow {
+    color: var(--purple);
+}
+
+.pdoc .se {
+    color: var(--purple);
+}
+
+.pdoc .p {
+    color: var(--purple);
+}
+
+.pdoc .s2 {
+    color: var(--red);
+}
+
+.pdoc .sd {
+    color: var(--red);
+}
+
+.pdoc .s1 {
+    color: var(--red);
+}
+
+
+.pdoc .ne {
+    color: var(--red);
+}
+
+
+
+.pdoc .kc {
+    color: var(--green);
+}
+
+.pdoc .nb {
+    color: var(--green);
+}
+
+.pdoc .nt {
+    color: var(--green);
+}
+
+.pdoc .bp {
+    color: var(--green);
+}
+
+
+
+.pdoc .name {
+    color: var(--purple);
+}
+
+.pdoc .nf {
+    color: var(--purple);
+}
+
+.pdoc .c1 {
+    color: var(--blue);
+}
+
+.pdoc .def {
+    color: var(--blue);
+}
