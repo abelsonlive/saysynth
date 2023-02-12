@@ -11,7 +11,7 @@ docs-html: ## access sphinx commans
 	cp -R assets/ public/assets
 
 docs-view: ## view docs in a local server
-	cd docs/html && python -m http.server 3030
+	cd public && python -m http.server 3030
 
 pypi:  ## push code to pypi
 	rm -rf dist || true
