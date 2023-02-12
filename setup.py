@@ -9,7 +9,7 @@ config = {
     "version": VERSION,
     "packages": find_packages(),
     "package_data": {
-        "": ["*.yml", "*.md"],
+        "saysynth": ["*.yml", "*.md"],
     },
     "install_requires": [
         "charset-normalizer",
