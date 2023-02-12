@@ -38,7 +38,7 @@ class Font(object):
             min_note=note_to_midi(scale_start_at),
             max_note=note_to_midi(scale_end_at),
         )
-        note_options.set_default("type", "note")
+        note_options.setdefault("type", "note")
         self.note_options = note_options
 
     def _get_kwargs(self, midi, kwargs) -> dict:

@@ -74,10 +74,12 @@ Below are basic details on each command's functionality. For a detailed overview
 
 `sy note` accepts a note name (eg: `C3`) or midi note number (eg: `69`) and generates input to the `say` command which makes a monophonic note.
 
-##### <span class="orange"> example </span>
+##### <span class="orange"> examples </span>
+
+Play the note `D#2` randomizing the phoneme each segment by choosing from the `drone`-like phonemes for `Fred`s voice.
 
 ```shell
-sy note D#3 --randomize-phoneme Fred:drone | say -v Fred &
+sy note D#2 --randomize-phoneme Fred:drone --randomize-segments phoneme
 ```
 
 You can see the full list of options for this command via `sy note --help`.
@@ -90,7 +92,7 @@ You can see the full list of options for this command via `sy note --help`.
 
 ##### <span class="orange"> example </span>
 
-<div class="audio-example" data-name="sy-arp">
+Play an acid-like sequence:
 
 ```shell
 sy arp E0 `# set the root of the arpeggiator to E-1` \
@@ -109,8 +111,6 @@ sy arp E0 `# set the root of the arpeggiator to E-1` \
   --render-volume-level-per-segment 5 `# see docs`
 ```
 
-</div>
-
 You can see the full list of options for this command via `sy arp --help`.
 
 ## <span class="blue"> **☞ sy chord** </span>
@@ -120,8 +120,19 @@ You can see the full list of options for this command via `sy arp --help`.
 
 ##### <span class="orange"> example </span>
 
+Play a slowly-evolving minor 6th chord:
+
 ```shell
-sy chord C1 -c min6 -db 155 -dc 64 -sb 155 -sc 1/2 -at 0.3 -de 0.3 -su 0.9 -re 0.4 -rs phoneme -rp Fred:drone -vr 0.1 0.50 -x
+sy chord C2 `# the root of the chord` \
+  --chord min6 `# the name of the chord (comes from midi-utils)` \
+  --duration 60000 `# the duration in ms` \
+  --segment-bpm 155 `# the bpm to use when using --segment-count` \
+  --segment-count 1/16 `# the duration of each segment in the note` \
+  --attack 0.5 --decay 0 --sustain 0.5 --release 0.5 `# ADSR settings` \
+  --randomize-segments phoneme `# phoneme-level randomization settings` \
+  --voice Alex `# the voice to use, either Fred, Victoria, or Alex` \
+  --phoneme m,OW,EW `# list of phonemes to randomly pick from` \
+  --volume-range 0.03 0.33 `# min and mix of volume range`
 ```
 
 You can see the full list of options for this command via `sy chord --help`.
@@ -134,8 +145,18 @@ You can see the full list of options for this command via `sy chord --help`.
 
 ##### <span class="orange"> example </span>
 
+Create a directory of audio files, one per pitch in a specified scale. These can be used to create instruments in a DAW / livecoding environment of your choice:
+
 ```shell
-sy font --scale-start-at C2 --scale-end-at C5 --scale=octatonic_whole --key C -v Fred -od tmp/ -f aiff --phoneme=m -d 1000 -rv 40 120
+mkdir -p tmp `# create an output directory`
+sy font \
+  --scale-start-at C2 `# the lowest note of the scale to generate` \
+  --scale-end-at C5 `# the highest note of the scale to generate` \
+  --key C `# the key of the --scale` \
+  --scale=octatonic_whole `# the scale to use when selecting the notes to generate. (from midi_utils)` \
+  --output-dir tmp/ `# the directory to write each file to` \
+  --format aiff `# the format of each file` \
+  --duration 1000 `# the duration of each file`
 ```
 
 You can see the full list of options for this command via `sy font --help`.
@@ -150,12 +171,13 @@ You can see the full list of options for this command via `sy font --help`.
 
 To run this example, clone this repository and execute the following command from the root directory. Alternatively, generate your own midi file and replace it's path with `examples/arp.mid`.
 
+Play a high-pitched sequence from a a midi file.
+
 ```shell
-sy midi examples/arp.mid --phoneme m | say -v Fred
+sy midi examples/arp.mid --phoneme m
 ```
 
 You can see the full list of options for this command via `sy midi --help`.
-
 
 ## <span class="blue"> **☞ sy seq** </span>
 <hr/>
@@ -204,6 +226,8 @@ you to filter tracks which are configured to play on certain audio outputs. `--c
 
 To run this example, clone this repository and execute the following command from the root directory. Alternatively, generate your own yaml file and replace it's path with `examples/hello-world.yml`.
 
+Launch a multi-track sequence from a yaml file and stop it after 10 seconds:
+
 ```shell
 sy seq play examples/hello-world.yml
 sleep 10
@@ -222,10 +246,12 @@ Omit all the flags to stop all running processes.
 
 ##### <span class="orange"> example </span>
 
+Launch a couple notes, wait 10 seconds, and then stop them:
+
 ```shell
-sy note D#3 -rp Fred:drone  -x
-sy note G#3 -rp Fred:drone  -x
-sleep 1
+sy note D#3 -rp Fred:drone
+sy note G#3 -rp Fred:drone
+sleep 10
 echo "stopping all notes now!"
 sy stop -t note
 ```
@@ -238,11 +264,13 @@ sy stop -t note
 
 ##### <span class="orange"> example </span>
 
+Play the built-in demo <code><span class="rainbow-text">fire</span></code>:
+
 ```shell
 sy demo play fire
 ```
 
-You can see the full list of options for this command via `sy demo --help`.
+You can see the full list of built-in demos. for this command via `sy demo --help`.
 
 ## <span class="blue"> **☞ sy version** </span>
 <hr/>
@@ -251,11 +279,11 @@ You can see the full list of options for this command via `sy demo --help`.
 
 ##### <span class="orange"> example </span>
 
+Print the currently-installed version of saysynth:
+
 ```
 sy version
 ```
-
-You can see the full list of options for this command via `sy version --help`.
 
 # <span class="purple">🤝🏽 **Development / Contributing** </span>
 <hr/>
@@ -264,17 +292,12 @@ If you're interested in contributing to <code><span class="rainbow-text">saysynt
 
 To install via `git` for local development:
 
-  * clone this repo:
-    - `git clone https://gitlab.com/gltd/saysynth.git`
-  * create a virtualenv with Python 3.9 or higher:
-    - `cd saysynth && python -m venv .venv`
-  * activate it:
-    - `source .venv/bin/activate`
-  * install the lib:
-    - `make install`
-  * check if it worked:
-    - `saysynth --help`
-  * run the tests:
-    - `make test`
-  * compile and view the docs:
-    - `make docs-html && make docs-view`
+```shell
+git clone https://gitlab.com/gltd/saysynth.git # clone this repo
+cd saysynth && python -m venv .venv            # create a virtualenv with Python 3.9 or higher
+source .venv/bin/activate                      # activate it
+make install                                   # install the library
+saysynth --help                                # check if it worked
+make test                                      # run the tests
+make docs-html && make docs-view               # compile and view the docs (via: pdoc)
+```
