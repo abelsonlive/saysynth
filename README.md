@@ -1,7 +1,7 @@
 <center><a href="/"><img src="/assets/img/logo-color.png"></img></a></center>
 <hr></hr>
 
-Generate music with Apple's `say` command.
+Make music with Apple's `say` command.
 
 Sounds like this:
 
@@ -33,7 +33,7 @@ To install via `pypi` run:
 pip install saysynth
 ```
 
-# Command-Line Interface (`sy`)
+# <span class="purple"> Command-Line Interface (`sy`)
 <hr/>
 
 `saysynth` is primarily designed to be used via it's command-line interface (`sy` for short).
@@ -43,7 +43,7 @@ You can view all commands (and their corresponding docs) by runnings `sy --help`
 ```shell
 Usage: sy [OPTIONS] COMMAND [ARGS]...
 
-  Generate music with the `say` command.
+  Make music with the `say` command.
 
 Options:
   --help  Show this message and exit.

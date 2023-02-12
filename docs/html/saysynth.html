@@ -25,11 +25,10 @@
 
         <h2>Contents</h2>
         <ul>
-  <li><a href="#span-classpurple-about-span"><span class="purple"> About </span></a></li>
-  <li><a href="#span-classpurple-installation-span"><span class="purple"> Installation </span></a></li>
-  <li><a href="#usage">Usage</a>
+  <li><a href="#span-classpurple-about-span"><span class="purple"> <strong>About</strong> </span></a></li>
+  <li><a href="#span-classpurple-installation-span"><span class="purple"> <strong>Installation</strong> </span></a></li>
+  <li><a href="#span-classpurple-command-line-interface-sy-span"><span class="purple"> Command-Line Interface (<code>sy</code>) </span></a>
   <ul>
-    <li><a href="#command-line-interface-sy">Command-Line Interface (<code>sy</code>)</a></li>
     <li><a href="#span-classpurple-sy-note"><span class="purple"> <strong>sy note</strong></a></li>
     <li><a href="#span-classpurple-sy-arp-span"><span class="purple"> <strong>sy arp</strong> </span></a></li>
     <li><a href="#span-classpurple-sy-chord-span"><span class="purple"> <strong>sy chord</strong> </span></a></li>
@@ -37,7 +36,7 @@
     <li><a href="#span-classpurple-sy-midi"><span class="purple"> <strong>sy midi</strong></a></li>
     <li><a href="#span-classpurple-sy-seq"><span class="purple"> <strong>sy seq</strong></a></li>
     <li><a href="#span-classpurple-sy-stop-span"><span class="purple"> <strong>sy stop</strong>  </span></a></li>
-    <li><a href="#span-classpurple-sy-chord-span-2"><span class="purple"> <strong>sy chord</strong> </span></a></li>
+    <li><a href="#span-classpurple-sy-demo-span"><span class="purple"> <strong>sy demo</strong> </span></a></li>
     <li><a href="#span-classpurple-sy-version-span"><span class="purple"> <strong>sy version</strong> </span></a></li>
     <li><a href="#python-api">Python API</a></li>
   </ul></li>
@@ -71,7 +70,7 @@
 
 <p><iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1519081741%3Fsecret_token%3Ds-VO1a2l6AiiT&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/abelsonlive" title="brian abelson" target="_blank" style="color: #cccccc; text-decoration: none;">brian abelson</a> · <a href="https://soundcloud.com/abelsonlive/sets/saysynth-demos-v100/s-VO1a2l6AiiT" title="saysynth demos v1.0.0" target="_blank" style="color: #cccccc; text-decoration: none;">saysynth demos v1.0.0</a></div></p>
 
-<h1 id="span-classpurple-about-span"><span class="purple"> About </span></h1>
+<h1 id="span-classpurple-about-span"><span class="purple"> <strong>About</strong> </span></h1>
 
 <hr/>
 
@@ -86,12 +85,11 @@
 
 <p><code><a href="">saysynth</a></code> works by harnessing this DSL to create musical passages with the <code>say</code> command, mapping notes onto their associated frequencies via <a href="https://gitlab.com/gltd/midi-utils/"><code>midi-utils</code></a>, generating phonemes with pitch contours (as described in <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7">Apple's Speech Synthesis Programming Guide</a>), and spawning multiple subprocesses in Python to create polyphonic, mostly drone-oriented music. Rudimentary text-to-speech capabilities are provided by <a href="https://pypi.org/project/g2p-en/"><code>g2p-en</code></a>, a library for extracting phonemes from words, though, as of now, some trial and error is necessary to get this sounding intelligible.</p>
 
-<h1 id="span-classpurple-installation-span"><span class="purple"> Installation </span></h1>
+<h1 id="span-classpurple-installation-span"><span class="purple"> <strong>Installation</strong> </span></h1>
 
 <hr/>
 
-<p><code><a href="">saysynth</a></code> only works on Mac OS X machines with a working <code>say</code> installation. By default, the path to the executable is set to <code>/usr/bin/say</code>. You can override
-that path by setting the environment variable <code>SAYSYNTH_SAY_EXECUTABLE</code>.</p>
+<p><code><a href="">saysynth</a></code> only works on Mac OS X machines with a working <code>say</code> installation. By default, the path to the executable is set to <code>/usr/bin/say</code>. You can override that path by setting the environment variable <code>SAYSYNTH_SAY_EXECUTABLE</code>.</p>
 
 <p>To install via <code>pypi</code> run:</p>
 
@@ -100,13 +98,7 @@ that path by setting the environment variable <code>SAYSYNTH_SAY_EXECUTABLE</cod
 </code></pre>
 </div>
 
-<p><strong>NOTE</strong>: <code><a href="">saysynth</a></code> is in active development, so the API is likely to change. I'll follow <a href="https://semver.org/">semantic versioning standards</a>.</p>
-
-<h1 id="usage">Usage</h1>
-
-<hr/>
-
-<h2 id="command-line-interface-sy">Command-Line Interface (<code>sy</code>)</h2>
+<h1 id="span-classpurple-command-line-interface-sy-span"><span class="purple"> Command-Line Interface (<code>sy</code>) </span></h1>
 
 <hr/>
 
@@ -306,7 +298,7 @@ sy<span class="w"> </span>stop<span class="w"> </span>-t<span class="w"> </span>
 </code></pre>
 </div>
 
-<h2 id="span-classpurple-sy-chord-span-2"><span class="purple"> <strong>sy chord</strong> </span></h2>
+<h2 id="span-classpurple-sy-demo-span"><span class="purple"> <strong>sy demo</strong> </span></h2>
 
 <hr/>
 
