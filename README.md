@@ -1,7 +1,11 @@
-<center><a href="/"><img src="/assets/img/logo-color.png"></img></a></center>
+<center>
+  <a href="/"><img src="/assets/img/logo-color.png"></img></a>
+  <br/>
+  <span class="logo-caption"> Make music with Mac's `say` command. </span>
+</center>
 <hr></hr>
 
-Make music with Apple's `say` command.
+
 
 Sounds like this:
 
