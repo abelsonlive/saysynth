@@ -7,7 +7,7 @@ test: ## run tests via pytest
 	pytest -vv
 
 docs-html: ## access sphinx commans
-	pdoc --search -t docs/template -d google --logo /assets/img/logo-color.png --logo-link / --favicon /assets/img/sun.svg  saysynth -o ./public
+	pdoc --search -t docs/template -d google --logo /assets/img/logo-color.png --logo-link / --favicon /assets/img/spiral.png  saysynth -o ./public
 	cp -R assets/ public/assets
 
 docs-view: ## view docs in a local server
