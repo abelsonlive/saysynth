@@ -5,6 +5,9 @@ A segment represents an individual part-of-speech (phoneme) in `say` and can hav
 one or more phonemes, a duration, and a sequences of pitches.
 
 Segments are combined together throughout `saysynth` to create musical passages.
+
+<center><img src="/assets/img/cell.png"></img></center>
+
 """
 from typing import Tuple, Union
 

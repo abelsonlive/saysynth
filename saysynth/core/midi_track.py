@@ -1,6 +1,7 @@
 """
 The MidiTrack class enables the translation notes in
-a midi file into Apple's SpeechSynthesis DSL
+a midi file into Apple's SpeechSynthesis DSL.
+<center><img src="/assets/img/sun-wavy.png"></img></center>
 """
 from typing import List, Optional, Union
 

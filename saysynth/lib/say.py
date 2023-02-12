@@ -4,16 +4,24 @@ A Python-wrapper for Apple's [`say`](https://ss64.com/osx/say.html) command.
 
 import os
 import subprocess
+import warnings
 from typing import Any, Dict, List, Optional
 
-from ..constants import (SAY_COLORS, SAY_DATA_TYPES, SAY_ENDIANNESS,
-                         SAY_EXECUTABLE, SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES)
+from ..constants import (SAY_BIG_ENDIAN_ONLY_FILE_FORMATS, SAY_COLORS,
+                         SAY_DATA_TYPES, SAY_DEFAULT_FLOAT_SAMPLE_SIZE,
+                         SAY_ENDIANNESS, SAY_EXECUTABLE, SAY_FILE_FORMATS,
+                         SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES,
+                         SAY_VALID_FLOAT_SAMPLE_SIZES)
 from ..core import controller
 from ..utils import make_tempfile
 
 
 def _gen_data_format_arg(
-    endianness: str, data_type: str, sample_size: int, sample_rate: int
+    file_format: str,
+    endianness: str,
+    data_type: str,
+    sample_size: int,
+    sample_rate: int,
 ):
     """
     Generate a string to pass to --data-format
@@ -38,6 +46,20 @@ def _gen_data_format_arg(
     # don't allow a sample rate greater than the maximum
     if sample_rate > SAY_MAX_SAMPLE_RATE:
         sample_rate = SAY_MAX_SAMPLE_RATE
+
+    # big endian-only formats:
+    if file_format in SAY_BIG_ENDIAN_ONLY_FILE_FORMATS and file_format != "BE":
+        msg = (
+            f"file_format '{file_format}' only accepts and endianness of 'BE'"
+        )
+        warnings.warn(msg, SyntaxWarning)
+        endianness = "BE"
+
+    # check sample size by data_type
+    if data_type == "F" and sample_size not in SAY_VALID_FLOAT_SAMPLE_SIZES:
+        msg = f"data_type 'F' only accepts sample_sizes of '32' and '64', setting '{sample_size}' to '{SAY_DEFAULT_FLOAT_SAMPLE_SIZE}'"
+        warnings.warn(msg, SyntaxWarning)
+        sample_size = SAY_DEFAULT_FLOAT_SAMPLE_SIZE
 
     return f"{endianness}{data_type}{sample_size}@{int(sample_rate)}"
 
@@ -72,8 +94,8 @@ def cmd(
     audio_device: Optional[str] = None,
     stereo: bool = False,  # whether or not
     endianness: str = "LE",  # LE/BE
-    data_type: str = "F",  # F/I/U
-    sample_size: Optional[int] = 32,
+    data_type: str = "I",  # F/I/UI
+    sample_size: Optional[int] = 8,
     sample_rate: Optional[int] = 22050,
     quality: int = 127,
     progress: bool = False,
@@ -140,21 +162,19 @@ def cmd(
 
     if audio_output_file:
         # verify file_format:
-        is_wave = audio_output_file.lower().endswith(".wav")
-        is_aiff = audio_output_file.lower().endswith(".aiff")
-        if not (is_wave or is_aiff):
+        extension = audio_output_file.lower().split(".")[-1]
+        if extension not in SAY_FILE_FORMATS:
             raise ValueError(
-                "`audio_output_file` must be of type .wav or .aiff"
+                f"Invalid extension: '.{extension}'. Choose from: {', '.join(SAY_FILE_FORMATS.keys())}"
             )
-        cmd.extend(["--file-format", f'{"WAVE" if is_wave else "AIFF"}'])
+        file_format = SAY_FILE_FORMATS.get(extension)
+        cmd.extend(["--file-format", file_format])
         cmd.extend(["-o", audio_output_file])
-        # # # always specify data format with output file
-        # data_format = _gen_data_format_arg(
-        #   endianness, data_type, sample_size, sample_rate
-        # )
-        # cmd.append(
-        #     f"--data-format={data_format}"
-        # )
+        data_format = _gen_data_format_arg(
+            file_format, endianness, data_type, sample_size, sample_rate
+        )
+        cmd.extend(["--data-format", data_format])
+
         if stereo:
             cmd.append("--channels=2")
     else:
@@ -174,6 +194,9 @@ def cmd(
     # interactivity
     if interactive:
         cmd.append(_gen_interactive_arg(text_color, bg_color))
+    # TODO: setup debug logging
+    # msg = f"Executing say command:\n$ {' '.join([str(a) for a in cmd])}"
+    # print(msg)
     return [str(a) for a in cmd]
 
 

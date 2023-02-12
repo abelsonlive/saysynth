@@ -1,6 +1,7 @@
 """
-The `saysynth.cli` module contains submodules containing the logic for
-all `saysynth` subcommands, inlcuding any shared `options`.
+The `saysynth.cli` module contains submodules for all `saysynth` subcommands, including any shared `options`.
+
+<center><img src="/assets/img/sun-wavy.png"></img></center>
 """
 
 import os
@@ -38,7 +39,7 @@ class SaySynthCLI(click.MultiCommand):
         return ns[COMMAND_METHOD]
 
 
-main = SaySynthCLI(help="Generate music with the `say` command.")
+main = SaySynthCLI(help="Make music with mac's `say` command.")
 
 if __name__ == "__main__":
     main()

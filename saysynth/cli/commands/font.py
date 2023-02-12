@@ -1,6 +1,5 @@
 """
-Given a scale and other parameters, generate a sound-font
-of each note as an .aiff or .wav file.
+Given a scale and other parameters, generate a sound-font of each note as an .aiff or .wav file.
 """
 import click
 from midi_utils import ROOT_TO_MIDI, SCALES

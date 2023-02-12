@@ -1,7 +1,6 @@
 """
-The `SayObject` class provides standard runtime
-functionality to monotonic features like `arp`,
-`note`, and `midi_track`.
+The `SayObject` class provides standard runtime functionality to monotonic features like `arp`, `note`, and `midi_track`.
+<center><img src="/assets/img/nuclear.png"></img></center>
 """
 import sys
 

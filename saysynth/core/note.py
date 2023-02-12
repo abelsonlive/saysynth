@@ -1,6 +1,7 @@
 """
 The Note class creates a list of `Segment` with configurable
 duration, pitch, phonemes, and volume envelope.
+<center><img src="/assets/img/coffee.png"></img></center>
 """
 import copy
 import random

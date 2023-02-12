@@ -1,5 +1,6 @@
 """
 Utilities for registering processes as files under `~/.saysynth/pid` so they can be dynamically stopped.
+<center><img src="/assets/img/spiral.png"></img></center>
 """
 import os
 import signal

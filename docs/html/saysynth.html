@@ -12,7 +12,7 @@
     <style>/*! theme.css */:root{--pdoc-background:#fff;}.pdoc{--text:#212529;--muted:#6c757d;--link:#3660a5;--link-hover:#1659c5;--code:#f8f8f8;--active:#fff598;--accent:#eee;--accent2:#c1c1c1;--nav-hover:rgba(255, 255, 255, 0.5);--name:#0066BB;--def:#008800;--annotation:#007020;}</style>
     <style>/*! layout.css */html, body{width:100%;height:100%;}html, main{scroll-behavior:smooth;}body{background-color:var(--pdoc-background);}@media (max-width:769px){#navtoggle{cursor:pointer;position:absolute;width:50px;height:40px;top:1rem;right:1rem;border-color:var(--text);color:var(--text);display:flex;opacity:0.8;}#navtoggle:hover{opacity:1;}#togglestate + div{display:none;}#togglestate:checked + div{display:inherit;}main, header{padding:2rem 3vw;}header + main{margin-top:-3rem;}.git-button{display:none !important;}nav input[type="search"]{max-width:77%;}nav input[type="search"]:first-child{margin-top:-6px;}nav input[type="search"]:valid ~ *{display:none !important;}}@media (min-width:770px){:root{--sidebar-width:clamp(12.5rem, 28vw, 22rem);}nav{position:fixed;overflow:auto;height:100vh;width:var(--sidebar-width);}main, header{padding:3rem 2rem 3rem calc(var(--sidebar-width) + 3rem);width:calc(54rem + var(--sidebar-width));max-width:100%;}header + main{margin-top:-4rem;}#navtoggle{display:none;}}#togglestate{position:absolute;height:0;opacity:0;}nav.pdoc{--pad:clamp(0.5rem, 2vw, 1.75rem);--indent:1.5rem;background-color:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50, 50, 50, .2) inset;padding:0 0 0 var(--pad);overflow-wrap:anywhere;scrollbar-width:thin; scrollbar-color:var(--accent2) transparent }nav.pdoc::-webkit-scrollbar{width:.4rem; }nav.pdoc::-webkit-scrollbar-thumb{background-color:var(--accent2); }nav.pdoc > div{padding:var(--pad) 0;}nav.pdoc .module-list-button{display:inline-flex;align-items:center;color:var(--text);border-color:var(--muted);margin-bottom:1rem;}nav.pdoc .module-list-button:hover{border-color:var(--text);}nav.pdoc input[type=search]{display:block;outline-offset:0;width:calc(100% - var(--pad));}nav.pdoc .logo{max-width:calc(100% - var(--pad));max-height:35vh;display:block;margin:0 auto 1rem;transform:translate(calc(-.5 * var(--pad)), 0);}nav.pdoc ul{list-style:none;padding-left:0;}nav.pdoc > div > ul{margin-left:calc(0px - var(--pad));}nav.pdoc li a{padding:.2rem 0 .2rem calc(var(--pad) + var(--indent));}nav.pdoc > div > ul > li > a{padding-left:var(--pad);}nav.pdoc li{transition:all 100ms;}nav.pdoc li:hover{background-color:var(--nav-hover);}nav.pdoc a, nav.pdoc a:hover{color:var(--text);}nav.pdoc a{display:block;}nav.pdoc > h2:first-of-type{margin-top:1.5rem;}nav.pdoc .class:before{content:"class ";color:var(--muted);}nav.pdoc .function:after{content:"()";color:var(--muted);}nav.pdoc footer:before{content:"";display:block;width:calc(100% - var(--pad));border-top:solid var(--accent2) 1px;margin-top:1.5rem;padding-top:.5rem;}nav.pdoc footer{font-size:small;}</style>
     <style>/*! content.css */.pdoc{color:var(--text);box-sizing:border-box;line-height:1.5;background:none;}.pdoc .pdoc-button{display:inline-block;border:solid black 1px;border-radius:2px;font-size:.75rem;padding:calc(0.5em - 1px) 1em;transition:100ms all;}.pdoc .pdoc-alert{padding:1rem 1rem 1rem calc(1.5rem + 24px);border:1px solid transparent;border-radius:.25rem;background-repeat:no-repeat;background-position:1rem center;margin-bottom:1rem;}.pdoc .pdoc-alert > *:last-child{margin-bottom:0;}.pdoc .pdoc-alert-note {color:#084298;background-color:#cfe2ff;border-color:#b6d4fe;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23084298%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2016A8%208%200%201%200%208%200a8%208%200%200%200%200%2016zm.93-9.412-1%204.705c-.07.34.029.533.304.533.194%200%20.487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703%200-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381%202.29-.287zM8%205.5a1%201%200%201%201%200-2%201%201%200%200%201%200%202z%22/%3E%3C/svg%3E");}.pdoc .pdoc-alert-warning{color:#664d03;background-color:#fff3cd;border-color:#ffecb5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23664d03%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.982%201.566a1.13%201.13%200%200%200-1.96%200L.165%2013.233c-.457.778.091%201.767.98%201.767h13.713c.889%200%201.438-.99.98-1.767L8.982%201.566zM8%205c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%205.995A.905.905%200%200%201%208%205zm.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2z%22/%3E%3C/svg%3E");}.pdoc .pdoc-alert-danger{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.52.359A.5.5%200%200%201%206%200h4a.5.5%200%200%201%20.474.658L8.694%206H12.5a.5.5%200%200%201%20.395.807l-7%209a.5.5%200%200%201-.873-.454L6.823%209.5H3.5a.5.5%200%200%201-.48-.641l2.5-8.5z%22/%3E%3C/svg%3E");}.pdoc .visually-hidden{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0, 0, 0, 0) !important;white-space:nowrap !important;border:0 !important;}.pdoc h1, .pdoc h2, .pdoc h3{font-weight:300;margin:.3em 0;padding:.2em 0;}.pdoc > section:not(.module-info) h1{font-size:1.5rem;font-weight:500;}.pdoc > section:not(.module-info) h2{font-size:1.4rem;font-weight:500;}.pdoc > section:not(.module-info) h3{font-size:1.3rem;font-weight:500;}.pdoc > section:not(.module-info) h4{font-size:1.2rem;}.pdoc > section:not(.module-info) h5{font-size:1.1rem;}.pdoc a{text-decoration:none;color:var(--link);}.pdoc a:hover{color:var(--link-hover);}.pdoc blockquote{margin-left:2rem;}.pdoc pre{border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2);margin-top:0;margin-bottom:1em;padding:.5rem 0 .5rem .5rem;overflow-x:auto;background-color:var(--code);}.pdoc code{color:var(--text);padding:.2em .4em;margin:0;font-size:85%;background-color:var(--code);border-radius:6px;}.pdoc a > code{color:inherit;}.pdoc pre > code{display:inline-block;font-size:inherit;background:none;border:none;padding:0;}.pdoc > section:not(.module-info){margin-bottom:1.5rem;}.pdoc .modulename{margin-top:0;font-weight:bold;}.pdoc .modulename a{color:var(--link);transition:100ms all;}.pdoc .git-button{float:right;border:solid var(--link) 1px;}.pdoc .git-button:hover{background-color:var(--link);color:var(--pdoc-background);}.view-source-toggle-state,.view-source-toggle-state ~ .pdoc-code{display:none;}.view-source-toggle-state:checked ~ .pdoc-code{display:block;}.view-source-button{display:inline-block;float:right;font-size:.75rem;line-height:1.5rem;color:var(--muted);padding:0 .4rem 0 1.3rem;cursor:pointer;text-indent:-2px;}.view-source-button > span{visibility:hidden;}.module-info .view-source-button{float:none;display:flex;justify-content:flex-end;margin:-1.2rem .4rem -.2rem 0;}.view-source-button::before{position:absolute;content:"View Source";display:list-item;list-style-type:disclosure-closed;}.view-source-toggle-state:checked ~ .attr .view-source-button::before,.view-source-toggle-state:checked ~ .view-source-button::before{list-style-type:disclosure-open;}.pdoc .docstring{margin-bottom:1.5rem;}.pdoc section:not(.module-info) .docstring{margin-left:clamp(0rem, 5vw - 2rem, 1rem);}.pdoc .docstring .pdoc-code{margin-left:1em;margin-right:1em;}.pdoc h1:target,.pdoc h2:target,.pdoc h3:target,.pdoc h4:target,.pdoc h5:target,.pdoc h6:target,.pdoc .pdoc-code > pre > span:target{background-color:var(--active);box-shadow:-1rem 0 0 0 var(--active);}.pdoc .pdoc-code > pre > span:target{display:block;}.pdoc div:target > .attr,.pdoc section:target > .attr,.pdoc dd:target > a{background-color:var(--active);}.pdoc *{scroll-margin:2rem;}.pdoc .pdoc-code .linenos{user-select:none;}.pdoc .attr:hover{filter:contrast(0.95);}.pdoc section, .pdoc .classattr{position:relative;}.pdoc .headerlink{--width:clamp(1rem, 3vw, 2rem);position:absolute;top:0;left:calc(0rem - var(--width));transition:all 100ms ease-in-out;opacity:0;}.pdoc .headerlink::before{content:"#";display:block;text-align:center;width:var(--width);height:2.3rem;line-height:2.3rem;font-size:1.5rem;}.pdoc .attr:hover ~ .headerlink,.pdoc *:target > .headerlink,.pdoc .headerlink:hover{opacity:1;}.pdoc .attr{display:block;margin:.5rem 0 .5rem;padding:.4rem .4rem .4rem 1rem;background-color:var(--accent);overflow-x:auto;}.pdoc .classattr{margin-left:2rem;}.pdoc .name{color:var(--name);font-weight:bold;}.pdoc .def{color:var(--def);font-weight:bold;}.pdoc .signature{background-color:transparent;}.pdoc .param, .pdoc .return-annotation{white-space:pre;}.pdoc .signature.multiline .param{display:block;}.pdoc .signature.condensed .param{display:inline-block;}.pdoc .annotation{color:var(--annotation);}.pdoc .inherited{margin-left:2rem;}.pdoc .inherited dt{font-weight:700;}.pdoc .inherited dt, .pdoc .inherited dd{display:inline;margin-left:0;margin-bottom:.5rem;}.pdoc .inherited dd:not(:last-child):after{content:", ";}.pdoc .inherited .class:before{content:"class ";}.pdoc .inherited .function a:after{content:"()";}.pdoc .search-result .docstring{overflow:auto;max-height:25vh;}.pdoc .search-result.focused > .attr{background-color:var(--active);}.pdoc .attribution{margin-top:2rem;display:block;opacity:0.5;transition:all 200ms;filter:grayscale(100%);}.pdoc .attribution:hover{opacity:1;filter:grayscale(0%);}.pdoc .attribution img{margin-left:5px;height:35px;vertical-align:middle;width:70px;transition:all 200ms;}.pdoc table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;}.pdoc table th{font-weight:600;}.pdoc table th, .pdoc table td{padding:6px 13px;border:1px solid var(--accent2);}</style>
-    <style>/*! custom.css */:root{--orange:#ff7b00;--red:#ff0020;--blue:#009fe3;--yellow:#ffb600;--light-yellow:#FFE933;--green:#33bf2a;--purple:#922d8dff;}.red{color:var(--red);}.purple{color:var(--purple);}.green{color:var(--green);}.blue{color:var(--blue);}.orange{color:var(--orange);}.yellow{color:var(--yellow);}body{font-family:"Arial";background-color:#eee;}.pdoc h1:target{background-color:var(--light-yellow);box-shadow:-1rem 0 0 0 var(--light-yellow);color:var(--purple);}.pdoc h2:target{background-color:var(--light-yellow);box-shadow:-1rem 0 0 0 var(--light-yellow);color:var(--purple);}.pdoc nav{background-color:#DCDCDC;}.pdoc .modulename{color:var(--orange);}.pdoc .modulename a{color:var(--blue);}.pdoc a{color:var(--blue);}.pdoc a:hover{color:var(--purple);}.pdoc .k{color:var(--blue);}.pdoc .ow{color:var(--purple);}.pdoc .se{color:var(--purple);}.pdoc .p{color:var(--purple);}.pdoc .s2{color:var(--red);}.pdoc .sd{color:var(--red);}.pdoc .s1{color:var(--red);}.pdoc .ne{color:var(--red);}.pdoc .kc{color:var(--green);}.pdoc .nb{color:var(--green);}.pdoc .nt{color:var(--green);}.pdoc .bp{color:var(--green);}.pdoc .name{color:var(--purple);}.pdoc .nf{color:var(--purple);}.pdoc .c1{color:var(--blue);}.pdoc .def{color:var(--blue);}</style></head>
+    <style>/*! custom.css */:root{--orange:#ff7b00;--red:#ff0020;--blue:#009fe3;--yellow:#ffb600;--light-yellow:#FFE933;--green:#33bf2a;--purple:#922d8dff;}.moduleheading{margin-top:-5px;margin-bottom:5px;}nav.pdoc .submodulename a{color:var(--blue);;}.logo-caption{font-size:2rem;}.rainbow-text{background:linear-gradient(to right, var(--purple),var(--blue), var(--green), var(--yellow), var(--orange), var(--red), var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rainbow-animation 6s ease-in-out infinite;background-size:400% 100%;}@keyframes rainbow-animation{0%,100%{background-position:0 0;}50%{background-position:100% 0;}}.red{color:var(--red);}.purple{color:var(--purple);}.green{color:var(--green);}.blue{color:var(--blue);}.orange{color:var(--orange);}.yellow{color:var(--yellow);}body{font-family:"Arial";background-color:#eee;}.pdoc h1:target{background-color:var(--light-yellow);box-shadow:-1rem 0 0 0 var(--light-yellow);color:var(--purple);}.pdoc h2:target{background-color:var(--light-yellow);box-shadow:-1rem 0 0 0 var(--light-yellow);color:var(--purple);}.pdoc nav{background-color:#DCDCDC;}.pdoc .modulename{color:var(--orange);}.pdoc .modulename a{color:var(--blue);}.pdoc a{color:var(--blue);}.pdoc a:hover{color:var(--purple);}.pdoc .k{color:var(--blue);}.pdoc .ow{color:var(--purple);}.pdoc .se{color:var(--purple);}.pdoc .p{color:var(--purple);}.pdoc .s2{color:var(--red);}.pdoc .sd{color:var(--red);}.pdoc .s1{color:var(--red);}.pdoc .ne{color:var(--red);}.pdoc .kc{color:var(--green);}.pdoc .nb{color:var(--green);}.pdoc .nt{color:var(--green);}.pdoc .bp{color:var(--green);}.pdoc .name{color:var(--purple);}.pdoc .nf{color:var(--purple);}.pdoc .c1{color:var(--blue);}.pdoc .def{color:var(--blue);}nav.pdoc .variable{color:var(--blue);}nav.pdoc .function{color:var(--blue);}nav.pdoc .class{color:var(--purple);}nav.pdoc a:hover{color:var(--orange);}.memberlist li{font-size:0.9rem;font-weight:bold;}.memberlist li .function::before{content:"☞ ";}.memberlist li .variable::before{content:"☞ ";}.memberlist li a.class{color:var(--purple);margin-left:2px;}.memberlist li .class::before{content:"   ☞ ";color:var(--purple);}</style></head>
 <body>
     <nav class="pdoc">
         <label id="navtoggle" for="togglestate" class="pdoc-button"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke-linecap='round' stroke="currentColor" stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg></label>
@@ -20,38 +20,43 @@
         <div>
 <a href="/">            <img src="/assets/img/logo-color.png" class="logo" alt="project logo"/>
 </a>
+        <hr/>
             <input type="search" placeholder="Search..." role="searchbox" aria-label="search"
                    pattern=".+" required>
+        <center>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+        </center>
 
-        <h2>Contents</h2>
         <ul>
-  <li><a href="#span-classpurple-about-span"><span class="purple"> <strong>About</strong> </span></a></li>
-  <li><a href="#span-classpurple-installation-span"><span class="purple"> <strong>Installation</strong> </span></a></li>
-  <li><a href="#span-classpurple-command-line-interface-sy"><span class="purple"> Command-Line Interface (<code>sy</code>)</a>
+  <li><a href="#span-classpurple-about-span"><span class="purple">🙋 <strong>About</strong> </span></a></li>
+  <li><a href="#span-classpurple-installation-span"><span class="purple">🛠️ <strong>Installation</strong> </span></a></li>
+  <li><a href="#span-classpurple-command-line-interface-sy-span"><span class="purple">💻 <strong>Command-Line Interface (<code>sy</code>)</strong> </span></a>
   <ul>
-    <li><a href="#span-classpurple-sy-note"><span class="purple"> <strong>sy note</strong></a></li>
-    <li><a href="#span-classpurple-sy-arp-span"><span class="purple"> <strong>sy arp</strong> </span></a></li>
-    <li><a href="#span-classpurple-sy-chord-span"><span class="purple"> <strong>sy chord</strong> </span></a></li>
-    <li><a href="#span-classpurple-sy-font"><span class="purple"> <strong>sy font</strong></a></li>
-    <li><a href="#span-classpurple-sy-midi"><span class="purple"> <strong>sy midi</strong></a></li>
-    <li><a href="#span-classpurple-sy-seq"><span class="purple"> <strong>sy seq</strong></a></li>
-    <li><a href="#span-classpurple-sy-stop-span"><span class="purple"> <strong>sy stop</strong>  </span></a></li>
-    <li><a href="#span-classpurple-sy-demo-span"><span class="purple"> <strong>sy demo</strong> </span></a></li>
-    <li><a href="#span-classpurple-sy-version-span"><span class="purple"> <strong>sy version</strong> </span></a></li>
-    <li><a href="#python-api">Python API</a></li>
+    <li><a href="#span-classblue-sy-note-span"><span class="blue"> <strong>☞ sy note</strong>  </span></a></li>
+    <li><a href="#span-classblue-sy-arp-span"><span class="blue"> <strong>☞ sy arp</strong> </span></a></li>
+    <li><a href="#span-classblue-sy-chord-span"><span class="blue"> <strong>☞ sy chord</strong> </span></a></li>
+    <li><a href="#span-classblue-sy-font-span"><span class="blue"> <strong>☞ sy font</strong>  </span></a></li>
+    <li><a href="#span-classblue-sy-midi-span"><span class="blue"> <strong>☞ sy midi</strong>  </span></a></li>
+    <li><a href="#span-classblue-sy-seq-span"><span class="blue"> <strong>☞ sy seq</strong> </span></a></li>
+    <li><a href="#span-classblue-sy-stop-span"><span class="blue"> <strong>☞ sy stop</strong>  </span></a></li>
+    <li><a href="#span-classblue-sy-demo-span"><span class="blue"> <strong>☞ sy demo</strong> </span></a></li>
+    <li><a href="#span-classblue-sy-version-span"><span class="blue"> <strong>☞ sy version</strong> </span></a></li>
   </ul></li>
-  <li><a href="#development-contributing">Development / Contributing</a></li>
+  <li><a href="#span-classpurple-development-contributing-span"><span class="purple">🤝🏽 <strong>Development / Contributing</strong> </span></a></li>
 </ul>
 
 
-        <h2>Submodules</h2>
+        <p class="moduleheading"><strong class="purple">🐍 Modules</strong></p>
         <ul>
-                <li><a href="saysynth/cli.html">cli</a></li>
-                <li><a href="saysynth/constants.html">constants</a></li>
-                <li><a href="saysynth/core.html">core</a></li>
-                <li><a href="saysynth/lib.html">lib</a></li>
-                <li><a href="saysynth/utils.html">utils</a></li>
-                <li><a href="saysynth/version.html">version</a></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/cli.html">☞ cli</a></span></strong></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/constants.html">☞ constants</a></span></strong></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/core.html">☞ core</a></span></strong></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/lib.html">☞ lib</a></span></strong></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/utils.html">☞ utils</a></span></strong></li>
+                <li> <strong><span class="submodulename"><a href="saysynth/version.html">☞ version</a></span></strong></li>
         </ul>
 
 
@@ -63,8 +68,10 @@
                 
                         <div class="docstring"><p><center>
   <a href="/"><img src="/assets/img/logo-color.png"></img></a>
-  <br/>
-  <span class="logo-caption"> Make music with Mac's <code>say</code> command. </span>
+  <p class="logo-caption">
+    <span class="red">Make</span> <span class="orange"> music</span> <span class="yellow"> with </span>
+    <span class="green"> Mac's</span> <code><span class="blue">say</span></code></span> <span class="purple">command</span>
+  </p>
 </center>
 <hr></hr></p>
 
@@ -72,11 +79,11 @@
 
 <p><iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1519081741%3Fsecret_token%3Ds-VO1a2l6AiiT&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/abelsonlive" title="brian abelson" target="_blank" style="color: #cccccc; text-decoration: none;">brian abelson</a> · <a href="https://soundcloud.com/abelsonlive/sets/saysynth-demos-v100/s-VO1a2l6AiiT" title="saysynth demos v1.0.0" target="_blank" style="color: #cccccc; text-decoration: none;">saysynth demos v1.0.0</a></div></p>
 
-<h1 id="span-classpurple-about-span"><span class="purple"> <strong>About</strong> </span></h1>
+<h1 id="span-classpurple-about-span"><span class="purple">🙋 <strong>About</strong> </span></h1>
 
 <hr/>
 
-<p><code><a href="">saysynth</a></code> is a a synthesizer built on top of Apple's built-in <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6">Speech Synthesis</a> framework, first introduced nearly 30 years ago, <a href="https://www.youtube.com/embed/NnsDFSXBWoM">when Steve Jobs demoed "Fred"</a>:</p>
+<p><code><span class="rainbow-text">saysynth</span></code> is a a synthesizer built on top of Apple's built-in <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/SpeechOverview/SpeechOverview.html#//apple_ref/doc/uid/TP40004365-CH3-SW6">Speech Synthesis</a> framework, first introduced nearly 30 years ago, <a href="https://www.youtube.com/embed/NnsDFSXBWoM">when Steve Jobs demoed "Fred"</a>:</p>
 
 <p>At some point in Fred's development, Apple decided they needed to give developers the ability to control the pitch and speaking rate of his voice. These capabilities were provided via a <a href="https://en.wikipedia.org/wiki/Domain-specific_language">domain-specific language</a> (DSL) Apple created to allow users to control the duration and pitch contours of individual <a href="https://en.wikipedia.org/wiki/Phoneme">phonemes</a>. Eventually, this DSL was expanded to support "Alex" and "Victoria", two other built-in voices. The syntax for this DSL looks like this:</p>
 
@@ -85,13 +92,13 @@
 
 <p>Where <code>AA</code> is a <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1">valid phoneme</a>, <code>D 120</code> is the duration of the phoneme in milliseconds, and <code>P 176.9:0 171.4:22 161.7:61</code> represents the pitch contour for the phoneme in colon-separated pairs of frequency and percentage duration.</p>
 
-<p><code><a href="">saysynth</a></code> works by harnessing this DSL to create musical passages with the <code>say</code> command, mapping notes onto their associated frequencies via <a href="https://gitlab.com/gltd/midi-utils/"><code>midi-utils</code></a>, generating phonemes with pitch contours (as described in <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7">Apple's Speech Synthesis Programming Guide</a>), and spawning multiple subprocesses in Python to create polyphonic, mostly drone-oriented music. Rudimentary text-to-speech capabilities are provided by <a href="https://pypi.org/project/g2p-en/"><code>g2p-en</code></a>, a library for extracting phonemes from words, though, as of now, some trial and error is necessary to get this sounding intelligible.</p>
+<p><code><span class="rainbow-text">saysynth</span></code> works by harnessing this DSL to create musical passages with the <code>say</code> command, mapping notes onto their associated frequencies via <a href="https://gitlab.com/gltd/midi-utils/"><code>midi-utils</code></a>, generating phonemes with pitch contours (as described in <a href="https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/FineTuning/FineTuning.html#//apple_ref/doc/uid/TP40004365-CH5-SW7">Apple's Speech Synthesis Programming Guide</a>), and spawning multiple subprocesses in Python to create polyphonic, mostly drone-oriented music. Rudimentary text-to-speech capabilities are provided by <a href="https://pypi.org/project/g2p-en/"><code>g2p-en</code></a>, a library for extracting phonemes from words, though, as of now, some trial and error is necessary to get this sounding intelligible.</p>
 
-<h1 id="span-classpurple-installation-span"><span class="purple"> <strong>Installation</strong> </span></h1>
+<h1 id="span-classpurple-installation-span"><span class="purple">🛠️ <strong>Installation</strong> </span></h1>
 
 <hr/>
 
-<p><code><a href="">saysynth</a></code> only works on Mac OS X machines with a working <code>say</code> installation. By default, the path to the executable is set to <code>/usr/bin/say</code>. You can override that path by setting the environment variable <code>SAYSYNTH_SAY_EXECUTABLE</code>.</p>
+<p><code><span class="rainbow-text">saysynth</span></code> only works on Mac OS X machines with a working <code>say</code> installation. By default, the path to the executable is set to <code>/usr/bin/say</code>. You can override that path by setting the environment variable <code>SAYSYNTH_SAY_EXECUTABLE</code>.</p>
 
 <p>To install via <code>pypi</code> run:</p>
 
@@ -100,11 +107,11 @@
 </code></pre>
 </div>
 
-<h1 id="span-classpurple-command-line-interface-sy"><span class="purple"> Command-Line Interface (<code>sy</code>)</h1>
+<h1 id="span-classpurple-command-line-interface-sy-span"><span class="purple">💻 <strong>Command-Line Interface (<code>sy</code>)</strong> </span></h1>
 
 <hr/>
 
-<p><code><a href="">saysynth</a></code> is primarily designed to be used via it's command-line interface (<code>sy</code> for short).</p>
+<p><code><span class="rainbow-text">saysynth</span></code> is primarily designed to be used via it's command-line interface (<code>sy</code> for short).</p>
 
 <p>You can view all commands (and their corresponding docs) by runnings <code>sy --help</code>:</p>
 
@@ -121,8 +128,8 @@
 
 <span class="c1">###### Commands:</span>
 &gt;<span class="w"> </span>chord<span class="w">    </span>Generate<span class="w"> </span>a<span class="w"> </span>polyphonic<span class="w"> </span>chord.
-&gt;<span class="w"> </span>version<span class="w">  </span>Print<span class="w"> </span>the<span class="w"> </span>current<span class="w"> </span>version<span class="w"> </span>of<span class="w"> </span><span class="sb">`</span>saysynth<span class="sb">`</span><span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>console.
-&gt;<span class="w"> </span>list<span class="w">     </span>List<span class="w"> </span>all<span class="w"> </span>currently<span class="w"> </span>running<span class="w"> </span><span class="sb">`</span>saysynth<span class="sb">`</span><span class="w"> </span>processes.
+&gt;<span class="w"> </span>version<span class="w">  </span>Print<span class="w"> </span>the<span class="w"> </span>current<span class="w"> </span>version<span class="w"> </span>of<span class="w"> </span>saysynth<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>console.
+&gt;<span class="w"> </span>list<span class="w">     </span>List<span class="w"> </span>all<span class="w"> </span>currently<span class="w"> </span>running<span class="w"> </span>saysynth<span class="w"> </span>processes.
 &gt;<span class="w"> </span>midi<span class="w">     </span>Synthesize<span class="w"> </span>a<span class="w"> </span>melody<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>fully-monophonic<span class="w"> </span>midi<span class="w"> </span>file.
 &gt;<span class="w"> </span>stop<span class="w">     </span>Stop<span class="w"> </span>currently<span class="w"> </span>running<span class="w"> </span><span class="sb">`</span>say<span class="sb">`</span><span class="w"> </span>processes<span class="w"> </span>by<span class="w"> </span><span class="sb">`</span>sequence<span class="sb">`</span>,<span class="w"> </span><span class="sb">`</span>track<span class="sb">`</span>,...
 &gt;<span class="w"> </span>font<span class="w">     </span>Given<span class="w"> </span>a<span class="w"> </span>scale<span class="w"> </span>and<span class="w"> </span>other<span class="w"> </span>parameters,<span class="w"> </span>generate<span class="w"> </span>a<span class="w"> </span>soundfont<span class="w"> </span>of...
@@ -135,53 +142,59 @@
 
 <p>Below are basic details on each command's functionality. For a detailed overview on how to make music with saysynth, refer to this <a href="https://brian./abelson.live/todo">blog post</a>.</p>
 
-<h2 id="span-classpurple-sy-note"><span class="purple"> <strong>sy note</strong></h2>
+<h2 id="span-classblue-sy-note-span"><span class="blue"> <strong>☞ sy note</strong>  </span></h2>
 
 <hr/>
 
-<p><code>sy note</code> accepts a note name (eg: C3) or midi note number (eg: 69) and generates input to the <code>say</code> command which makes a monophonic note.</p>
+<p><code>sy note</code> accepts a note name (eg: <code>C3</code>) or midi note number (eg: <code>69</code>) and generates input to the <code>say</code> command which makes a monophonic note.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
-<pre><span></span><code>sy<span class="w"> </span>note<span class="w"> </span>D#3<span class="w"> </span>-rp<span class="w"> </span>Fred:drone<span class="w"> </span><span class="p">|</span><span class="w"> </span>say<span class="w"> </span>-v<span class="w"> </span>Fred<span class="w"> </span><span class="p">&amp;</span>
+<pre><span></span><code>sy<span class="w"> </span>note<span class="w"> </span>D#3<span class="w"> </span>--randomize-phoneme<span class="w"> </span>Fred:drone<span class="w"> </span><span class="p">|</span><span class="w"> </span>say<span class="w"> </span>-v<span class="w"> </span>Fred<span class="w"> </span><span class="p">&amp;</span>
 </code></pre>
 </div>
 
 <p>You can see the full list of options for this command via <code>sy note --help</code>.</p>
 
-<h2 id="span-classpurple-sy-arp-span"><span class="purple"> <strong>sy arp</strong> </span></h2>
+<h2 id="span-classblue-sy-arp-span"><span class="blue"> <strong>☞ sy arp</strong> </span></h2>
 
 <hr/>
 
-<p><code>sy arp</code> accepts a chord root (eg: C3), chord name, and list of styles to generate a melodic, arpeggiated sequence of speech synthesis.</p>
+<p><code>sy arp</code> accepts a chord root (eg: <code>C3</code>), chord name, and list of styles to generate a melodic, arpeggiated sequence of speech synthesis.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-2"><span class="orange"> example </span></h5>
 
+<div class="audio-example" data-name="sy-arp">
 <div class="pdoc-code codehilite">
-<pre><span></span><code>sy<span class="w"> </span>arp<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>E-1<span class="w"> </span><span class="se">\ </span><span class="c1"># set the root of the arpeggiator to E-1</span>
-<span class="w">  </span>-cn<span class="w"> </span><span class="m">0</span>,3,5,7,9,12,14,25,31<span class="w"> </span><span class="se">\ </span><span class="c1"># set the notes of the arpeggiator (the &quot;chord_notes&quot;)</span>
-<span class="w">  </span>--text<span class="w"> </span><span class="s1">&#39;. TEE BEE THREE OH THREE  .&#39;</span><span class="w"> </span><span class="se">\ </span><span class="c1">#</span>
-<span class="w">  </span>--styles<span class="w"> </span><span class="s1">&#39;random_shuffle,random_octaves&#39;</span><span class="w"> </span><span class="se">\ </span><span class="c1"># arpeggiator style names come from the `midi-utils` module.</span>
-<span class="w">  </span>--beat-bpm<span class="w"> </span><span class="m">160</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--beat-count<span class="w"> </span><span class="m">1</span>/16<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--note-bpm<span class="w"> </span><span class="m">160</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--velocities<span class="w"> </span><span class="m">60</span>,90,127
-<span class="w">  </span>--duration<span class="w"> </span><span class="m">15000</span>.0
-<span class="w">  </span>-l<span class="w"> </span><span class="m">300</span><span class="w"> </span>-vpn<span class="w"> </span><span class="m">5</span><span class="w"> </span>-vps<span class="w"> </span><span class="m">5</span><span class="w"> </span>-sb<span class="w"> </span><span class="m">160</span><span class="w"> </span>-sc<span class="w"> </span><span class="m">1</span>/32
+<pre><span></span><code>sy<span class="w"> </span>arp<span class="w"> </span>E0<span class="w"> </span><span class="sb">`</span><span class="c1"># set the root of the arpeggiator to E-1` \</span>
+<span class="w">  </span>--chord-notes<span class="w"> </span><span class="m">0</span>,3,5,7,9,12,14,25,31<span class="w"> </span><span class="sb">`</span><span class="c1"># set the notes of the arpeggiator` \</span>
+<span class="w">  </span>--text<span class="w"> </span><span class="s1">&#39;. TEE BEE THREE OH THREE  .&#39;</span><span class="w"> </span><span class="sb">`</span><span class="c1"># text to sing` \</span>
+<span class="w">  </span>--styles<span class="w"> </span><span class="s1">&#39;down,random_shuffle,random_octaves&#39;</span><span class="w"> </span><span class="sb">`</span><span class="c1"># arpeggiator style names come from the midi-utils module.` \</span>
+<span class="w">  </span>--beat-bpm<span class="w"> </span><span class="m">160</span><span class="w"> </span><span class="sb">`</span><span class="c1"># the bpm to use when applying the note-count ` \</span>
+<span class="w">  </span>--beat-count<span class="w"> </span><span class="m">1</span>/16<span class="w"> </span><span class="sb">`</span><span class="c1"># the duration of each beat in the arpeggiator` \</span>
+<span class="w">  </span>--note-bpm<span class="w"> </span><span class="m">160</span><span class="w"> </span><span class="sb">`</span><span class="c1"># the bpm to use when applying the note-count` \</span>
+<span class="w">  </span>--note-count<span class="w"> </span><span class="m">1</span>/16<span class="w"> </span><span class="sb">`</span><span class="c1"># the duration of each note` \</span>
+<span class="w">  </span>--segment-bpm<span class="w"> </span><span class="m">160</span><span class="w"> </span><span class="sb">`</span><span class="c1"># the bpm to use when applying the segment-count` \</span>
+<span class="w">  </span>--segment-count<span class="w"> </span><span class="m">1</span>/32<span class="w"> </span><span class="sb">`</span><span class="c1"># the duration of each phoneme segment` \</span>
+<span class="w">  </span>--velocities<span class="w"> </span><span class="m">60</span>,90,127<span class="w"> </span><span class="sb">`</span><span class="c1"># a list of velocities to apply in order to the outputted notes` \</span>
+<span class="w">  </span>--duration<span class="w"> </span><span class="m">15000</span><span class="w"> </span><span class="sb">`</span><span class="c1"># the total duration of the arpeggiator in milliseconds` \</span>
+<span class="w">  </span>--render-volume-level-per-note<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="sb">`</span><span class="c1"># see docs` \</span>
+<span class="w">  </span>--render-volume-level-per-segment<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="sb">`</span><span class="c1"># see docs`</span>
 </code></pre>
 </div>
 
+<p></div></p>
+
 <p>You can see the full list of options for this command via <code>sy arp --help</code>.</p>
 
-<h2 id="span-classpurple-sy-chord-span"><span class="purple"> <strong>sy chord</strong> </span></h2>
+<h2 id="span-classblue-sy-chord-span"><span class="blue"> <strong>☞ sy chord</strong> </span></h2>
 
 <hr/>
 
-<p><code>sy chord</code> accepts a chord root (eg: C3) or midi note number (eg: 69), a chord name (eg: min6), and other parameters to spawn multiple <code>say</code> commands that generate a polyphonic chord.</p>
+<p><code>sy chord</code> accepts a chord root (eg: <code>C3</code>) or midi note number (eg: <code>69</code>), a chord name (eg: min6), and other parameters to spawn multiple <code>say</code> commands that generate a polyphonic chord.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-3"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>chord<span class="w"> </span>C1<span class="w"> </span>-c<span class="w"> </span>min6<span class="w"> </span>-db<span class="w"> </span><span class="m">155</span><span class="w"> </span>-dc<span class="w"> </span><span class="m">64</span><span class="w"> </span>-sb<span class="w"> </span><span class="m">155</span><span class="w"> </span>-sc<span class="w"> </span><span class="m">1</span>/2<span class="w"> </span>-at<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>-de<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>-su<span class="w"> </span><span class="m">0</span>.9<span class="w"> </span>-re<span class="w"> </span><span class="m">0</span>.4<span class="w"> </span>-rs<span class="w"> </span>phoneme<span class="w"> </span>-rp<span class="w"> </span>Fred:drone<span class="w"> </span>-vr<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span><span class="m">0</span>.50<span class="w"> </span>-x
@@ -190,13 +203,13 @@
 
 <p>You can see the full list of options for this command via <code>sy chord --help</code>.</p>
 
-<h2 id="span-classpurple-sy-font"><span class="purple"> <strong>sy font</strong></h2>
+<h2 id="span-classblue-sy-font-span"><span class="blue"> <strong>☞ sy font</strong>  </span></h2>
 
 <hr/>
 
 <p><code>sy font</code> enables the generation of <a href="https://www.maniactools.com/soft/midi_converter/soundfonts.shtml">"soundfonts"</a> or directories of individual sound files, which can be used in a sampler or DAW to create custom instruments. All synthesis parameters from <code>sy note</code> can be modified in <code>sy font</code>.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-4"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>font<span class="w"> </span>--scale-start-at<span class="w"> </span>C2<span class="w"> </span>--scale-end-at<span class="w"> </span>C5<span class="w"> </span>--scale<span class="o">=</span>octatonic_whole<span class="w"> </span>--key<span class="w"> </span>C<span class="w"> </span>-v<span class="w"> </span>Fred<span class="w"> </span>-od<span class="w"> </span>tmp/<span class="w"> </span>-f<span class="w"> </span>aiff<span class="w"> </span>--phoneme<span class="o">=</span>m<span class="w"> </span>-d<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-rv<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="m">120</span>
@@ -205,15 +218,15 @@
 
 <p>You can see the full list of options for this command via <code>sy font --help</code>.</p>
 
-<h2 id="span-classpurple-sy-midi"><span class="purple"> <strong>sy midi</strong></h2>
+<h2 id="span-classblue-sy-midi-span"><span class="blue"> <strong>☞ sy midi</strong>  </span></h2>
 
 <hr/>
 
 <p><code>sy midi</code> accepts a midi file and generates pitched phonemes. The midi files must be fully monophonic. (In other words there must not be any overlapping notes. Eventually I'll figure out this issue, but for now there is a helpful error message which indicates the name of an overlapping note and the time at which it occurs. You can then use this information to edit your midi file in whatever DAW you use. There is also no support for multi-track midi files, though that will be less challenging to implement.) <code>sy midi</code> then maps the notes in the midi file onto pitched phonemes</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-5"><span class="orange"> example </span></h5>
 
-<p><strong>NOTE</strong>: you must clone this repository and run this example from the root directory.</p>
+<p>To run this example, clone this repository and execute the following command from the root directory. Alternatively, generate your own midi file and replace it's path with <code>examples/arp.mid</code>.</p>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>midi<span class="w"> </span>examples/arp.mid<span class="w"> </span>--phoneme<span class="w"> </span>m<span class="w"> </span><span class="p">|</span><span class="w"> </span>say<span class="w"> </span>-v<span class="w"> </span>Fred
@@ -222,11 +235,11 @@
 
 <p>You can see the full list of options for this command via <code>sy midi --help</code>.</p>
 
-<h2 id="span-classpurple-sy-seq"><span class="purple"> <strong>sy seq</strong></h2>
+<h2 id="span-classblue-sy-seq-span"><span class="blue"> <strong>☞ sy seq</strong> </span></h2>
 
 <hr/>
 
-<p><code>sy seq</code> accepts a <code>yaml</code> filepath specifying multiple <code><a href="">saysynth</a></code> commands to be concurrently executed.</p>
+<p><code>sy seq</code> accepts a <code>yaml</code> filepath specifying multiple <code><span class="rainbow-text">saysynth</span></code> commands to be concurrently executed.</p>
 
 <p>The <code>yaml</code> file might look something like this:</p>
 
@@ -251,9 +264,9 @@
 </code></pre>
 </div>
 
-<p>Where <code>globals</code> define options shared between all <code>tracks</code>, each of which have a <code>type</code> which corresponds to a <code><a href="">saysynth</a></code> command (<code>chord</code>, <code>midi</code>, <code>note</code>, and/or <code>arp</code>) and a set of <code>options</code>.</p>
+<p>Where <code>globals</code> define options shared between all <code>tracks</code>, each of which have a <code>type</code> which corresponds to a <code><span class="rainbow-text">saysynth</span></code> command (<code>chord</code>, <code>midi</code>, <code>note</code>, and/or <code>arp</code>) and a set of <code>options</code>.</p>
 
-<p><span class="purple"> <strong>subcommands</strong> </span></p>
+<h5 id="span-classpurple-subcommands-span"><span class="purple"> <strong>subcommands</strong> </span></h5>
 
 <p><code>sy seq</code> provides multiple subcommands to control the behavior of your sequence. These include:</p>
 
@@ -269,7 +282,7 @@
 <code>play</code>, <code>start</code>, <code>stop</code>, or <code>render</code> only certain tracks in the sequence. Similarly <code>--audio-devices</code> allows
 you to filter tracks which are configured to play on certain audio outputs. <code>--config-overrides</code> provides the ability to override global and track-level configurations at runtime by passing in yaml-formatted configurations, eg: <code>-c '{"foo":"bar"}'</code>. These configurations can be specified at the track-level by nesting them under the track name, eg: <code>-c '{"track":{"foo":"bar"}}'</code>. Finally, <code>--output-dir</code> allows you to specify the directory to write audio files into as a part of the <code>render</code> command.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-6"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>seq<span class="w"> </span>play<span class="w"> </span>examples/hello-world.yml
@@ -278,18 +291,18 @@ sy<span class="w"> </span>seq<span class="w"> </span>stop<span class="w"> </span
 </code></pre>
 </div>
 
-<p>You can also see an archive of my past <code><a href="">saysynth</a></code> <a href="https://gitlab.com/gltd/saysynth/-/tree/main/performances">performances</a> for examples of sequences.</p>
+<p>You can also see an archive of my past <code><span class="rainbow-text">saysynth</span></code> <a href="https://gitlab.com/gltd/saysynth/-/tree/main/performances">performances</a> for examples of sequences.</p>
 
 <p>You can see the full list of options for this command via <code>sy seq --help</code>.</p>
 
-<h2 id="span-classpurple-sy-stop-span"><span class="purple"> <strong>sy stop</strong>  </span></h2>
+<h2 id="span-classblue-sy-stop-span"><span class="blue"> <strong>☞ sy stop</strong>  </span></h2>
 
 <hr/>
 
-<p><code>sy stop</code> allows you to stop currently running <code><a href="">saysynth</a></code> processes by <code>sequences</code>, <code>tracks</code>, <code>audio_devices</code>, and/or <code>parent_pids</code>.
+<p><code>sy stop</code> allows you to stop currently running <code><span class="rainbow-text">saysynth</span></code> processes by <code>sequences</code>, <code>tracks</code>, <code>audio_devices</code>, and/or <code>parent_pids</code>.
 Omit all the flags to stop all running processes.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-7"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>note<span class="w"> </span>D#3<span class="w"> </span>-rp<span class="w"> </span>Fred:drone<span class="w">  </span>-x
@@ -300,13 +313,13 @@ sy<span class="w"> </span>stop<span class="w"> </span>-t<span class="w"> </span>
 </code></pre>
 </div>
 
-<h2 id="span-classpurple-sy-demo-span"><span class="purple"> <strong>sy demo</strong> </span></h2>
+<h2 id="span-classblue-sy-demo-span"><span class="blue"> <strong>☞ sy demo</strong> </span></h2>
 
 <hr/>
 
 <p><code>sy demo</code> is a wrapper for <code>sy seq</code> and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on <a href="https://buy.globally.ltd">basecamp</a>.</p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-8"><span class="orange"> example </span></h5>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code>sy<span class="w"> </span>demo<span class="w"> </span>play<span class="w"> </span>fire
@@ -315,30 +328,24 @@ sy<span class="w"> </span>stop<span class="w"> </span>-t<span class="w"> </span>
 
 <p>You can see the full list of options for this command via <code>sy demo --help</code>.</p>
 
-<h2 id="span-classpurple-sy-version-span"><span class="purple"> <strong>sy version</strong> </span></h2>
+<h2 id="span-classblue-sy-version-span"><span class="blue"> <strong>☞ sy version</strong> </span></h2>
 
 <hr/>
 
-<p><code>sy version</code> prints the current version of <code><a href="">saysynth</a></code></p>
+<p><code>sy version</code> prints the current version of <code><span class="rainbow-text">saysynth</span></code></p>
 
-<p><em>example</em>:</p>
+<h5 id="span-classorange-example-span-9"><span class="orange"> example </span></h5>
 
 <pre><code>sy version
 </code></pre>
 
 <p>You can see the full list of options for this command via <code>sy version --help</code>.</p>
 
-<h2 id="python-api">Python API</h2>
+<h1 id="span-classpurple-development-contributing-span"><span class="purple">🤝🏽 <strong>Development / Contributing</strong> </span></h1>
 
 <hr/>
 
-<p>Full python API documentation can be found be here: <a href="https://saysynth.globally.ltd">saysynth.globally.ltd</a>.</p>
-
-<h1 id="development-contributing">Development / Contributing</h1>
-
-<hr/>
-
-<p>If you're interested in contributing to <code><a href="">saysynth</a></code> or would like to report <a href="https://gitlab.com/gltd/saysynth/-/issues">an issue</a>, all development is done on <a href="https://gitlab.com/gltd/saysynth">gitlab</a>.  You can also reach out to me via <code>hey [at] gltd [dot] email</code>.</p>
+<p>If you're interested in contributing to <code><span class="rainbow-text">saysynth</span></code> or would like to report <a href="https://gitlab.com/gltd/saysynth/-/issues">an issue</a>, all development is done on <a href="https://gitlab.com/gltd/saysynth">gitlab</a>.  You can also reach out to me via <code>hey [at] gltd [dot] email</code>. I'm particularly interested in working with interface designers to turn this into a free VST, or something similar.</p>
 
 <p>To install via <code>git</code> for local development:</p>
 
@@ -347,7 +354,7 @@ sy<span class="w"> </span>stop<span class="w"> </span>-t<span class="w"> </span>
 <ul>
 <li><code>git clone https://gitlab.com/gltd/saysynth.git</code></li>
 </ul></li>
-<li>create a virtualenv:
+<li>create a virtualenv with Python 3.9 or higher:
 <ul>
 <li><code>cd saysynth &amp;&amp; python -m venv .venv</code></li>
 </ul></li>

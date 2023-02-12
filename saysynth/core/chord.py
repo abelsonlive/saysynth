@@ -1,6 +1,6 @@
 """
-The Chord class creates a list of `Note` which can
-be played in parallel, producing polyphonic sounds.
+The Chord class creates a list of `Note` which can be played in parallel, producing polyphonic sounds.
+<center><img src="/assets/img/coffee.png"></img></center>
 """
 from typing import Any, Dict, List
 

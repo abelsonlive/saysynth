@@ -1,7 +1,72 @@
 {% extends "default/module.html.jinja2" %}
 
-{% block attribution %}
-{% endblock %}
+{% block nav %}
+    {% block module_list_link %}
+        {% set parentmodule = ".".join(module.modulename.split(".")[:-1]) %}
+        {% if parentmodule and parentmodule in all_modules %}
+            <a class="pdoc-button module-list-button" href="../{{ parentmodule.split(".")[-1] }}.html">
+                {% include "resources/box-arrow-in-left.svg" %}
+                &nbsp;
+                <span class="rainbow-text"> {{- parentmodule -}} </span>
+            </a>
+        {% elif not root_module_name %}
+            <a class="pdoc-button module-list-button rainbow-text" href="{{ "../" * module.modulename.count(".") }}index.html">
+                {% include "resources/box-arrow-in-left.svg" %}
+                &nbsp;
+                Module Index
+            </a>
+        {% endif %}
+    {% endblock %}
+
+    {% block nav_title %}
+        {% if logo %}
+            {% if logo_link %}<a href="{{ logo_link }}">{% endif %}
+            <img src="{{ logo }}" class="logo" alt="project logo"/>
+            {% if logo_link %}</a>{% endif %}
+        {% endif %}
+    {% endblock %}
+
+    {% block search_box %}
+        <hr/>
+        {% if search and all_modules|length > 1 %}
+            {# we set a pattern here so that we can use the :valid CSS selector #}
+            <input type="search" placeholder="Search..." role="searchbox" aria-label="search"
+                   pattern=".+" required>
+        {% endif %}
+        <center>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+            <img src="/assets/img/spiral.png" width="42px"></img>
+        </center>
+    {% endblock %}
+
+    {% set index = module.docstring | to_markdown | to_html | attr("toc_html") %}
+    {% if index %}
+        {{ index | safe }}
+    {% endif %}
+
+    {% if module.submodules %}
+        <p class="moduleheading"><strong class="purple">🐍 Modules</strong></p>
+        <ul>
+            {% for submodule in module.submodules if is_public(submodule) | trim %}
+                <li> <strong><span class="submodulename">{{ submodule.taken_from | link(text="☞ " + submodule.name) }}</span></strong></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if module.members %}
+        <p class="moduleheading"><strong class="purple">🐍 Source code</strong></p>
+        {{ nav_members(module.members.values()) }}
+    {% endif %}
+
+    {% block nav_footer %}
+        {% if footer_text %}
+            <footer>{{ footer_text }}</footer>
+        {% endif %}
+    {% endblock %}
+
+{% endblock nav %}
 
 {% defaultmacro module_name() %}
     {%- if module.modulename != 'saysynth' -%}

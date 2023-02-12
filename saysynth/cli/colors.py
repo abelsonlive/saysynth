@@ -1,5 +1,7 @@
 """
-Helpers for adding colored output to the CLI
+Helpers for adding colored log output to the CLI.
+<center><img src="/assets/img/spiral.png"></img></center>
+
 """
 from click import style
 

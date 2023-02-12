@@ -36,6 +36,24 @@ SAY_DATA_TYPES = ["F", "I", "UI"]
 SAY_SAMPLE_SIZES = [8, 16, 24, 32, 64]
 """Values for --data-format to determine the sample size"""
 
+SAY_FILE_FORMATS = {
+    "mp3": "mp4f",
+    "aiff": "AIFF",
+    "aif": "AIFF",
+    "flac": "FLAC",
+    "m4a": "m4af",
+    "wav": "WAVE",
+}
+"""Mapping of file extension to say's --file-format arguments"""
+
+SAY_BIG_ENDIAN_ONLY_FILE_FORMATS = ["AIFF", "m4af", "FLAC"]
+"""List of say's --file-format arguments which accept only BE endianness"""
+
+SAY_DEFAULT_FLOAT_SAMPLE_SIZE = 32
+"""The default sample size to use when the data_type is F"""
+
+SAY_VALID_FLOAT_SAMPLE_SIZES = [32, 64]
+"""A list of valid sample sizes when the data_type is F"""
 
 SAY_MAX_SAMPLE_RATE = 22050
 """

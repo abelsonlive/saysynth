@@ -1,8 +1,9 @@
 """
-The `saysynth.cli.options` module includes shared `click.option` instances
-for use throughout all commands.
+The `saysynth.cli.options` module includes shared `click.option` instances for use throughout all commands.
 
-**NOTE**: This documentation for this module is not rendered properly
+<center><img src="/assets/img/sun-wavy.png"></img></center>
+
+**NOTE**: The documentation for this module is not rendered properly
 by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
 """
 import types
@@ -16,7 +17,8 @@ from midi_utils.constants import CHORDS
 
 from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
                                 DEFAULT_BPM_TIME_SIG, SAY_ALL_PHONEMES,
-                                SAY_EMPHASIS, SAY_EXTRA_OPTION_DELIMITER,
+                                SAY_DATA_TYPES, SAY_EMPHASIS, SAY_ENDIANNESS,
+                                SAY_EXTRA_OPTION_DELIMITER,
                                 SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
                                 SAY_TUNED_VOICES, SAY_VOLUME_LEVEL_PER_NOTE,
                                 SAY_VOLUME_LEVEL_PER_SEGMENT, SAY_VOLUME_RANGE)
@@ -90,9 +92,7 @@ def _standardize_opt_name(opt_name: str) -> str:
 
 def shorten_opt_name(opt_name: str) -> str:
     """
-    If an option is present in in `OPTS`,
-    return its short_name,
-    otherwise standardize it.
+    If an option is present in `OPTS`, return its short_name, otherwise standardize it.
     """
     o = _standardize_opt_name(opt_name)
     return OPTS.get(o, {}).get("short_name", o)
@@ -101,8 +101,7 @@ def shorten_opt_name(opt_name: str) -> str:
 def expand_opt_name(opt_name: str) -> str:
     """
     Strip leading dashes from an option name, lower case and strip.
-    and then expand any shortened / non-canonical opts with the
-    global `OPTS` set.
+    and then expand any shortened / non-canonical opts with the global `OPTS` set.
     """
     o = _standardize_opt_name(opt_name)
     return OPTS.get(o, {}).get("full_name", o)
@@ -176,7 +175,7 @@ def log_configurations(track_type, **options):
 duration_opt = click.option(
     "-d",
     "--duration",
-    default=None,
+    default=10000,
     type=int,
     help="The duration of the note in milliseconds.",
 )
@@ -525,7 +524,7 @@ input_file_opt = click.option(
     help="Filepath to read text input for say from",
     default=None,
 )
-output_file_opt = click.option(
+audio_output_file_opt = click.option(
     "-ao",
     "--audio-output-file",
     type=str,
@@ -550,13 +549,27 @@ stereo_opt = click.option(
     default=False,
     help="Whether or not to generate a stereo signal",
 )
+endianness_opt = click.option(
+    "-en",
+    "--endianness",
+    type=click.Choice(SAY_ENDIANNESS),
+    default="BE",
+    help="Whether or not to generate a stereo signal. See say's documentation on data/file formats for more details.",
+)
+data_type_opt = click.option(
+    "-dt",
+    "--data-type",
+    type=click.Choice(SAY_DATA_TYPES),
+    default="I",
+    help="One of F (float), I (integer), or, rarely, UI (unsigned integer). See say's documentation on data/file formats for more details.",
+)
 sample_size_opt = click.option(
     "-ss",
     "--sample-size",
     type=int,
-    default=32,
+    default=16,
     show_default=True,
-    help="Sample size of the signal (1:32)",
+    help="Sample size of the signal. When --data-type is 'I', One of 8, 16, 24, 32, 64. When --data-type is 'F', either 32 or 64. See say's documentation on data/file formats for more details.",
 )
 sample_rate_opt = click.option(
     "-sr",
@@ -564,14 +577,14 @@ sample_rate_opt = click.option(
     type=int,
     default=22050,
     show_default=True,
-    help="Sample rate of the signal (0:22050)",
+    help="Sample rate of the signal (0:22050). See say's documentation on data/file formats for more details.",
 )
 quality_opt = click.option(
     "-qu",
     "--quality",
     type=int,
     default=127,
-    help="Quality of the signal (1:127)",
+    help="Quality of the signal (1:127). See say's documentation on data/file formats for more details.",
     show_default=True,
 )
 wait_opt = click.option(
@@ -632,10 +645,12 @@ say_opts = group_options(
     wait_opt,
     rate_opt,
     voice_opt,
-    output_file_opt,
+    audio_output_file_opt,
     audio_device_opt,
     networks_send_opt,
     stereo_opt,
+    endianness_opt,
+    data_type_opt,
     sample_size_opt,
     sample_rate_opt,
     quality_opt,

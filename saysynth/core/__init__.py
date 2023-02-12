@@ -1,6 +1,9 @@
 """
-`saysynth.core` contains Classes for generating musical passages
-in Apple SpeechSynthesis DSL.
+
+`saysynth.core` contains Classes for generating and musical passages in Apple's SpeechSynthesis DSL.
+
+<center><img src="/assets/img/coffee.png"></img></center>
+
 """
 from .arp import Arp  # noqa: F401
 from .chord import Chord  # noqa: F401

@@ -2,6 +2,7 @@
 The Lyric class enables "singing"-like speech synthesis
 by translating input text into a list of phonemes which can
 mapped onto musical passages through other `saysynth` functions.
+<center><img src="/assets/img/cell.png"></img></center>
 """
 from functools import cached_property
 from typing import List
