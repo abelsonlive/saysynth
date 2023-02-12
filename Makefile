@@ -1,5 +1,5 @@
 
-install:  ## install the library for local development
+install: ## install the library for local development
 	pip install -r requirements-dev.txt -r requirements.txt
 	pip install -e .
 
@@ -17,9 +17,6 @@ pypi:  ## push code to pypi
 	rm -rf dist || true
 	python setup.py sdist
 	twine upload dist/*
-
-brew: ## update the homebrew formula
-	poet -f saysynth > Formula/saysynth.rb
 
 classify_phonemes:  ## run the phoneme classification program
 	./scripts/classify_phonemes.py
