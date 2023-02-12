@@ -25,7 +25,7 @@ config = {
     "author_email": "hey@gltd.email",
     "description": "A synthesizer built on Mac's say command",
     "long_description": (Path(__file__).parent / "README.md").read_text(),
-    "url": "http://saysynth.globally.ltd",
+    "url": "http://saysynth.org",
     "entry_points": {
         "console_scripts": [
             "saysynth=saysynth.cli:main",
