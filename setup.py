@@ -25,6 +25,7 @@ config = {
     "author_email": "hey@gltd.email",
     "description": "Make music with Mac's say command",
     "long_description": (Path(__file__).parent / "README.md").read_text(),
+    "long_description_content_type": 'text/markdown',
     "url": "http://saysynth.org",
     "entry_points": {
         "console_scripts": [
