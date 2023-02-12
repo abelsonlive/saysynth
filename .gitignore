@@ -8,5 +8,5 @@ __pycache__
 *.pyc
 .vscode/
 .pytest_cache/
-public/
+docs/html/
 demo-stems/
