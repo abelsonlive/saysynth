@@ -79,6 +79,15 @@
         {% if footer_text %}
             <footer>{{ footer_text }}</footer>
         {% endif %}
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-J2F6B5TG3F"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-J2F6B5TG3F');
+        </script>
     {% endblock %}
 
 {% endblock nav %}
