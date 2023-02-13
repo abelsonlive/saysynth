@@ -3,8 +3,7 @@ The `saysynth.cli.options` module includes shared `click.option` instances for u
 
 <center><img src="/assets/img/sun-wavy.png"></img></center>
 
-**NOTE**: The documentation for this module is not rendered properly
-by `pdoc`, so its best to  click "Expand Source Code" to scan its contents.
+**NOTE**: The documentation for this module is not rendered properly by `pdoc`, so its best to  click "View Source" to scan its contents.
 """
 import types
 from collections import defaultdict
