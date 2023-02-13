@@ -194,10 +194,11 @@ def cmd(
     # interactivity
     if interactive:
         cmd.append(_gen_interactive_arg(text_color, bg_color))
+    args = [str(a) for a in cmd]
     # TODO: setup debug logging
-    # msg = f"Executing say command:\n$ {' '.join([str(a) for a in cmd])}"
+    # msg = f"Executing say command:\n$ {' '.join(args)}"
     # print(msg)
-    return [str(a) for a in cmd]
+    return args
 
 
 def run(args: Optional[List] = None, **kwargs) -> None:

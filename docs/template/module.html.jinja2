@@ -1,5 +1,20 @@
 {% extends "default/module.html.jinja2" %}
 
+{% block head %}
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saysynth.org/">
+<meta property="og:title" content="saysynth">
+<meta property="og:description" content="Make music with Mac's say command">
+<meta property="og:image" content="https://saysynth.org/assets/img/logo-square.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://saysynth.org/">
+<meta property="twitter:title" content="saysynth">
+<meta property="twitter:description" content="Make music with Mac's say command">
+<meta property="twitter:image" content="https://saysynth.org/assets/img/logo-square.png">
+{% endblock %}
+
 {% block nav %}
     {% block module_list_link %}
         {% set parentmodule = ".".join(module.modulename.split(".")[:-1]) %}

@@ -131,7 +131,7 @@ Play a slowly-evolving minor 6th chord:
 
 ```bash
 sy chord 'C2' `# the root of the chord` \
-  --chord 'min6' `# the name of the chord (comes from midi-utils)` \
+  --chord 'min6' `# the name of the chord which comes from midi-utils` \
   --duration '45000' `# the duration in ms` \
   --segment-bpm '155' `# the bpm to use when using --segment-count` \
   --segment-count '1/16' `# the duration of each segment in the note` \
