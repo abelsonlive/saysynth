@@ -157,16 +157,15 @@ def set_config_overrides_opt(
     return kwargs
 
 
-def log_configurations(track_type, **options):
+def log_configurations(track_type, **options) -> Dict[str, Any]:
     """
     Log configurations as yaml and exit
     """
     track_name = random_track_name(track_type, **options)
-    config = yaml.safe_dump(
-        {"tracks": [{track_name: {"type": track_type, "options": options}}]},
-        indent=4,
-    )
-    click.echo(config)
+    options.pop("yaml", None)  # remove yaml option
+    configs = {"tracks": [{track_name: {"type": track_type, "options": options}}]}
+    click.echo(yaml.safe_dump(configs, indent=4))
+    return configs
 
 
 # Duration Options

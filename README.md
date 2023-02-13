@@ -40,7 +40,7 @@ First, install `python` via [homebrew](https://brew.sh/) (eg: `brew install pyth
 
 Next, run:
 
-```shell
+```bash
 pip install --user --upgrade saysynth
 ```
 
@@ -53,7 +53,7 @@ You should now be able to run `sy --help`. This command will also update a curre
 
 You can view all commands (and their corresponding docs) by runnings `sy --help`:
 
-```shell
+```bash
 Usage: sy [OPTIONS] COMMAND [ARGS]...
 
   Make music with the `say` command.
@@ -85,8 +85,8 @@ Below are basic details on each command's functionality. For a detailed overview
 
 Play the note `D#2` randomizing the phoneme each segment by choosing from the `drone`-like phonemes for `Fred`s voice.
 
-```shell
-sy note D#2 --randomize-phoneme Fred:drone --randomize-segments phoneme
+```bash
+sy note 'D#2' --randomize-phoneme 'Fred:drone' --randomize-segments 'phoneme'
 ```
 
 You can see the full list of options for this command via `sy note --help`.
@@ -101,21 +101,21 @@ You can see the full list of options for this command via `sy note --help`.
 
 Play an acid-like sequence:
 
-```shell
-sy arp E0 `# set the root of the arpeggiator to E-1` \
-  --chord-notes 0,3,5,7,9,12,14,25,31 `# set the notes of the arpeggiator` \
+```bash
+sy arp 'E0' `# set the root of the arpeggiator to E-1` \
+  --chord-notes '0,3,5,7,9,12,14,25,31' `# set the notes of the arpeggiator` \
   --text '. TEE BEE THREE OH THREE  .' `# text to sing` \
   --styles 'down,random_shuffle,random_octaves' `# arpeggiator style names come from the midi-utils module.` \
-  --beat-bpm 160 `# the bpm to use when applying the note-count ` \
-  --beat-count 1/16 `# the duration of each beat in the arpeggiator` \
-  --note-bpm 160 `# the bpm to use when applying the note-count` \
-  --note-count 1/16 `# the duration of each note` \
-  --segment-bpm 160 `# the bpm to use when applying the segment-count` \
-  --segment-count 1/32 `# the duration of each phoneme segment` \
-  --velocities 60,90,127 `# a list of velocities to apply in order to the outputted notes` \
-  --duration 15000 `# the total duration of the arpeggiator in milliseconds` \
-  --render-volume-level-per-note 5 `# see docs` \
-  --render-volume-level-per-segment 5 `# see docs`
+  --beat-bpm '130' `# the bpm to use when applying the note-count ` \
+  --beat-count '1/32' `# the duration of each beat in the arpeggiator` \
+  --note-bpm '130' `# the bpm to use when applying the note-count` \
+  --note-count '1/32' `# the duration of each note` \
+  --segment-bpm '130' `# the bpm to use when applying the segment-count` \
+  --segment-count '1/32' `# the duration of each phoneme segment` \
+  --velocities '60,90,127' `# a list of velocities to apply in order to the outputted notes` \
+  --duration '15000' `# the total duration of the arpeggiator in milliseconds` \
+  --render-volume-level-per-note '5' `# see docs` \
+  --render-volume-level-per-segment '5' `# see docs`
 ```
 
 You can see the full list of options for this command via `sy arp --help`.
@@ -129,16 +129,16 @@ You can see the full list of options for this command via `sy arp --help`.
 
 Play a slowly-evolving minor 6th chord:
 
-```shell
-sy chord C2 `# the root of the chord` \
-  --chord min6 `# the name of the chord (comes from midi-utils)` \
-  --duration 60000 `# the duration in ms` \
-  --segment-bpm 155 `# the bpm to use when using --segment-count` \
-  --segment-count 1/16 `# the duration of each segment in the note` \
-  --attack 0.5 --decay 0 --sustain 0.5 --release 0.5 `# ADSR settings` \
-  --randomize-segments phoneme `# phoneme-level randomization settings` \
-  --voice Alex `# the voice to use, either Fred, Victoria, or Alex` \
-  --phoneme m,OW,EW `# list of phonemes to randomly pick from` \
+```bash
+sy chord 'C2' `# the root of the chord` \
+  --chord 'min6' `# the name of the chord (comes from midi-utils)` \
+  --duration '45000' `# the duration in ms` \
+  --segment-bpm '155' `# the bpm to use when using --segment-count` \
+  --segment-count '1/16' `# the duration of each segment in the note` \
+  --attack '0.5' --decay '0' --sustain '0.5' --release '0.5' `# ADSR settings` \
+  --randomize-segments 'phoneme' `# phoneme-level randomization settings` \
+  --voice 'Alex' `# the voice to use, either Fred, Victoria, or Alex` \
+  --phoneme 'm,OW,EW' `# list of phonemes to randomly pick from` \
   --volume-range 0.03 0.33 `# min and mix of volume range`
 ```
 
@@ -154,16 +154,16 @@ You can see the full list of options for this command via `sy chord --help`.
 
 Create a directory of audio files, one per pitch in a specified scale. These can be used to create instruments in a DAW / livecoding environment of your choice:
 
-```shell
+```bash
 mkdir -p tmp `# create an output directory`
 sy font \
-  --scale-start-at C2 `# the lowest note of the scale to generate` \
-  --scale-end-at C5 `# the highest note of the scale to generate` \
-  --key C `# the key of the --scale` \
-  --scale=octatonic_whole `# the scale to use when selecting the notes to generate. (from midi_utils)` \
-  --output-dir tmp/ `# the directory to write each file to` \
-  --format aiff `# the format of each file` \
-  --duration 1000 `# the duration of each file`
+  --scale-start-at 'C2' `# the lowest note of the scale to generate` \
+  --scale-end-at 'C5' `# the highest note of the scale to generate` \
+  --key 'C' `# the key of the --scale` \
+  --scale 'octatonic_whole' `# the scale to use when selecting the notes to generate. (from midi_utils)` \
+  --output-dir 'tmp/' `# the directory to write each file to` \
+  --format 'aiff' `# the format of each file` \
+  --duration '1000' `# the duration of each file`
 ```
 
 You can see the full list of options for this command via `sy font --help`.
@@ -180,8 +180,8 @@ To run this example, clone this repository and execute the following command fro
 
 Play a high-pitched sequence from a a midi file.
 
-```shell
-sy midi examples/arp.mid --phoneme m
+```bash
+sy midi 'examples/arp.mid' --phoneme 'm'
 ```
 
 You can see the full list of options for this command via `sy midi --help`.
@@ -194,27 +194,85 @@ You can see the full list of options for this command via `sy midi --help`.
 The `yaml` file might look something like this:
 
 ```yaml
-name: my-sequence # the name of the sequence
-globals: # configurations shared between all tracks
-  duration_bpm: 80
-tracks: # list of tracks / configurations
-  chord1:
-    type: chord
-    options:
-      root: E3
-      chord: min6
-      duration_count: 128
-      segment_bpm: 80
+name: my-sequence          # The name of the sequence. You pass sequence names into `sy stop` or `sy seq stop` to stop all tracks in a sequence at once.
+globals:                   # Configurations shared between all tracks
+  duration_bpm: 80         # The bpm to use when calculating each tracks duration
+  duration_count: 128      # The beat count to use when calculating each tracks duration
+tracks:                    # List of tracks / configurations
+  chord1:                  # The name of the track. You can use track names to dynamically start/stop each track via the -t flag.
+    type: chord            # The type of this track. Either chord, arp, note, or midi.
+    options:               # Options to pass to the `chord` function.
+                           #   These can also be the shortened versions (eg. 'c' instead of 'chord')
+      root: E3             # The root note of the chord
+      chord: min6          # The name of the chord
+      segment_bpm: 80      # The bpm to use when calculating the length of each segment
+      phoneme: 'm,2OW'
   note1:
     type: note
     options:
-      start_bpm: 80
-      start_count: 2
-      root: F#3
+      phoneme: 'm,2OW'
+      start_bpm: 80        # The bpm to use when calculating the start time
+      start_count: 4       # Delay the start of this track by a count of 4
+      duration_count: 124  # Make the duration of this track shorter than the global setting by a count of 4
+      note: F#3            # The note to synthesize.
 ```
 
 Where `globals` define options shared between all `tracks`, each of which have a `type` which corresponds to a <code><span class="rainbow-text">saysynth</span></code> command (`chord`, `midi`, `note`, and/or `arp`) and a set of `options`.
 
+All commands can also generate a `yaml` version of its parameters by appending the `--yaml` option. For instance `sy note E#3 -rp Fred:note --yaml` would generate:
+
+```yaml
+tracks:
+-   note-b2lw2:
+        options:
+            attack: 0.0
+            audio_device: null
+            audio_output_file: null
+            data_type: I
+            decay: 0.0
+            duration: 10000
+            duration_bpm: 120.0
+            duration_count: '1'
+            duration_time_sig: 4/4
+            emphasis:
+            - 75
+            - 100
+            endianness: BE
+            network_send: null
+            output_file: null
+            phoneme:
+            - m
+            pipe: false
+            quality: 127
+            randomize_octave: []
+            randomize_phoneme: Fred:note
+            randomize_segments: []
+            randomize_start: null
+            randomize_velocity: null
+            rate: 70
+            release: 0.0
+            root: 64
+            sample_rate: 22050
+            sample_size: 16
+            segment_bpm: 120.0
+            segment_count: 1/16
+            segment_duration: 1200.0
+            segment_time_sig: 4/4
+            start_bpm: 120.0
+            start_count: '0'
+            start_time_sig: 4/4
+            stereo: false
+            sustain: 1.0
+            velocity: 110
+            voice: Fred
+            volume_level_per_segment: 4
+            volume_range:
+            - 0.0
+            - 1.0
+            wait: false
+            yaml: true
+        type: note
+```
 ##### <span class="purple"> **subcommands** </span>
 
 `sy seq` provides multiple subcommands to control the behavior of your sequence. These include:
@@ -227,15 +285,21 @@ Where `globals` define options shared between all `tracks`, each of which have a
 
 Each of these subcommands accepts command line flags, as well. For instance, `--tracks` allows you to
 `play`, `start`, `stop`, or `render` only certain tracks in the sequence. Similarly `--audio-devices` allows
-you to filter tracks which are configured to play on certain audio outputs. `--config-overrides` provides the ability to override global and track-level configurations at runtime by passing in yaml-formatted configurations, eg: `-c '{"foo":"bar"}'`. These configurations can be specified at the track-level by nesting them under the track name, eg: `-c '{"track":{"foo":"bar"}}'`. You can also override configurations by providing extra command line arguments available to `midi`, `note`, `chord`, rand/or `arp` tracks, eg: `-sd 10` or `--segment- duration 10`. These can be similarly nested by using a `__` separator, eg: `--track__segment-duration 10`. Parameters specified via the --config-overrides option will take precedence over any extra CLI arguments. Finally, `--output-dir` allows you to specify the directory to write audio files into as a part of the `render` command.
+you to filter tracks which are configured to play on certain audio outputs.
+
+`--config-overrides` provides the ability to override global and track-level configurations at runtime by passing in yaml-formatted configurations, eg: `-c '{"foo":"bar"}'`. These configurations can be specified at the track-level by nesting them under the track name, eg: `-c '{"track":{"foo":"bar"}}'`.
+
+You can also override configurations by providing extra command line arguments available to `midi`, `note`, `chord`, rand/or `arp` tracks, eg: `-sd 10` or `--segment- duration 10`. These can be similarly nested by using a `__` separator, eg: `--track__segment-duration 10`. Parameters specified via the --config-overrides option will take precedence over any extra CLI arguments.
+
+Finally, `--output-dir` allows you to specify the directory to write audio files into as a part of the `render` command.
 
 ##### <span class="orange"> example </span>
 
-To run this example, clone this repository and execute the following command from the root directory. Alternatively, generate your own yaml file and replace it's path with `examples/hello-world.yml`.
+To run this example, clone this repository and execute the following command from the root directory. Alternatively, generate your own `yaml` file and replace it's path with `examples/hello-world.yml`.
 
-Launch a multi-track sequence from a yaml file and stop it after 10 seconds:
+Launch a multi-track sequence from a `yaml` file and stop it after 10 seconds:
 
-```shell
+```bash
 sy seq play examples/hello-world.yml
 sleep 10
 sy seq stop examples/hello-world.yml -t hello_world
@@ -255,7 +319,7 @@ Omit all the flags to stop all running processes.
 
 Launch a couple notes, wait 10 seconds, and then stop them:
 
-```shell
+```bash
 sy note D#3 -rp Fred:drone
 sy note G#3 -rp Fred:drone
 sleep 10
@@ -267,13 +331,13 @@ sy stop -t note
 ## <span class="blue"> **☞ sy demo** </span>
 <hr/>
 
-`sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [basecamp](https://buy.globally.ltd).
+`sy demo` is a wrapper for `sy seq` and allows you to play built-in demo sequences. Live recordings of these demos are also for sale on [bandcamp](https://gltd.bandcamp.com/album/todo.txt).
 
 ##### <span class="orange"> example </span>
 
 Play the built-in demo <code><span class="rainbow-text">fire</span></code>:
 
-```shell
+```bash
 sy demo play fire
 ```
 
@@ -295,11 +359,11 @@ sy version
 # <span class="purple">🤝🏽 **Development / Contributing** </span>
 <hr/>
 
-If you're interested in contributing to <code><span class="rainbow-text">saysynth</span></code> or would like to report [an issue](https://gitlab.com/gltd/saysynth/-/issues), all development is done on [gitlab](https://gitlab.com/gltd/saysynth).  You can also reach out to me via `hey [at] gltd [dot] email`. I'm particularly interested in working with interface designers to turn this into a free VST, or something similar.
+If you're interested in contributing to <code><span class="rainbow-text">saysynth</span></code> or would like to report [an issue](https://gitlab.com/gltd/saysynth/-/issues), all development is done on [gitlab](https://gitlab.com/gltd/saysynth).  You can also reach out to me via `brian [at] abelson [dot] live`. I'm particularly interested in working with interface designers to turn this into a free VST, or something similar.
 
 To install via `git` for local development:
 
-```shell
+```bash
 git clone https://gitlab.com/gltd/saysynth.git # clone this repo
 cd saysynth && python -m venv .venv            # create a virtualenv with Python 3.9 or higher
 source .venv/bin/activate                      # activate it
