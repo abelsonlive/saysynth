@@ -24,6 +24,22 @@ nav.pdoc .submodulename a {
     font-size: 2rem;
 }
 
+@media screen and (max-width: 750px) {
+
+    .logo-caption {
+        font-size: 1.66rem;
+    }
+
+}
+
+@media screen and (max-width: 500px) {
+
+    .logo-caption {
+        font-size: 1.33rem;
+    }
+
+}
+
 .rainbow-text {
     background: linear-gradient(to right, var(--purple),var(--blue), var(--green), var(--yellow), var(--orange), var(--red), var(--purple));
     -webkit-background-clip: text;
