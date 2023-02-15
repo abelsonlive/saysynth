@@ -223,59 +223,15 @@ tracks:                    # List of tracks / configurations
 
 Where `globals` define options shared between all `tracks`, each of which have a `type` which corresponds to a <code><span class="rainbow-text">saysynth</span></code> command (`chord`, `midi`, `note`, and/or `arp`) and a set of `options`.
 
-All commands can also generate a `yaml` version of its parameters by appending the `--yaml` option. For instance `sy note E#3 -rp Fred:note --yaml` would generate:
+All commands can also generate a `yaml` version of its parameters by appending the `--yaml` option. For instance `sy note E#3 -rp Fred:note --yaml` would generate something like this:
 
 ```yaml
 tracks:
--   note-b2lw2:
-        options:
-            attack: 0.0
-            audio_device: null
-            audio_output_file: null
-            data_type: I
-            decay: 0.0
-            duration: 10000
-            duration_bpm: 120.0
-            duration_count: '1'
-            duration_time_sig: 4/4
-            emphasis:
-            - 75
-            - 100
-            endianness: BE
-            network_send: null
-            output_file: null
-            phoneme:
-            - m
-            pipe: false
-            quality: 127
-            randomize_octave: []
-            randomize_phoneme: Fred:note
-            randomize_segments: []
-            randomize_start: null
-            randomize_velocity: null
-            rate: 70
-            release: 0.0
-            root: 64
-            sample_rate: 22050
-            sample_size: 16
-            segment_bpm: 120.0
-            segment_count: 1/16
-            segment_duration: 1200.0
-            segment_time_sig: 4/4
-            start_bpm: 120.0
-            start_count: '0'
-            start_time_sig: 4/4
-            stereo: false
-            sustain: 1.0
-            velocity: 110
-            voice: Fred
-            volume_level_per_segment: 4
-            volume_range:
-            - 0.0
-            - 1.0
-            wait: false
-            yaml: true
-        type: note
+- note-b2lw2:
+  type: note
+  options:
+    root: 64
+    randomize_phoneme: Fred:note
 ```
 ##### <span class="purple"> **subcommands** </span>
 
