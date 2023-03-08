@@ -241,6 +241,11 @@ def handle_cli_options(command, **kwargs) -> dict:
     Args:
         command: The name of the cli command (eg: `chord`)
     """
+    text = kwargs.get('text', None)
+    # check for text as filepath.
+    if text and os.path.exists(os.path.expanduser(text)):
+        with open(text, 'r') as f:
+            kwargs['text'] = f.read().strip()
     parent_pid = os.getpid()
     track_name = random_track_name(command, **kwargs)
     add_parent_pid(track_name, command, kwargs.get("audio_device"), parent_pid)
