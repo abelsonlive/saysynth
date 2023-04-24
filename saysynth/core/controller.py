@@ -250,7 +250,7 @@ def handle_cli_options(command, **kwargs) -> dict:
     track_name = random_track_name(command, **kwargs)
     add_parent_pid(track_name, command, kwargs.get("audio_device"), parent_pid)
     click.echo(
-        f"▶️ {green('starting')} {blue(track_name)} with {yellow('pid')}: {blue(parent_pid)}",
+        f"▶️ {green('starting')} {blue(track_name)} with {yellow('pid')}: {blue(str(parent_pid))}",
         err=True,
     )
     kwargs["parent_pid"] = parent_pid
