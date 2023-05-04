@@ -332,3 +332,7 @@ saysynth --help                                # check if it worked
 make test                                      # run the tests
 make docs-html && make docs-view               # compile and view the docs (via: pdoc)
 ```
+
+# Notes
+
+This project is tested with BrowserStack.
