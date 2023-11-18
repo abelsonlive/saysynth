@@ -7,6 +7,10 @@
 </center>
 <hr></hr>
 
+<marquee width="100%" direction="right" height="100px">
+<code><span class="rainbow-text">saysynth</span></code> only works with Mac OS X versions 10.X and below!!!
+</marquee>
+
 # <span class="purple" style='font-size: 16px; font-weight: bold;'>🔊 **Demos** </span>
 
 <code><span class="rainbow-text">saysynth</span></code> sounds like this:
@@ -332,7 +336,3 @@ saysynth --help                                # check if it worked
 make test                                      # run the tests
 make docs-html && make docs-view               # compile and view the docs (via: pdoc)
 ```
-
-# Notes
-
-This project is tested with BrowserStack.
