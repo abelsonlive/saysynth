@@ -43,10 +43,10 @@ class Font(object):
 
     def _get_kwargs(self, midi, kwargs) -> dict:
         kw = dict(self.note_options)
+        kw.update(kwargs)
         kw["type"] = "note"
         kw["midi"] = midi
         kw["note"] = midi_to_note(midi)
-        kw.update(kwargs)
         return kw
 
     def play(self, **kwargs) -> None:

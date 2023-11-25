@@ -17,14 +17,14 @@ def run(**kwargs):
 
 @click.command()
 @click.option(
-    "-ks",
+    "-cs",
     "--scale-start-at",
     type=str,
     default="C3",
     help="Note name/number to start at",
 )
 @click.option(
-    "-ke",
+    "-ce",
     "--scale-end-at",
     type=str,
     default="G5",
@@ -32,7 +32,7 @@ def run(**kwargs):
     help="Note name/number to end at",
 )
 @click.option(
-    "-k",
+    "-c",
     "--scale",
     type=click.Choice([s.lower() for s in SCALES]),
     default="minor",
