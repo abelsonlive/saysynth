@@ -57,13 +57,15 @@ class Font(object):
 
     def generate(self, **kwargs) -> None:
         # generate files for each note in the scale
+        if not os.path.exists(kwargs["output_dir"]):
+            os.makedirs(kwargs["output_dir"], exist_ok=True)
         for midi in self.scale:
             kwargs = self._get_kwargs(midi, kwargs)
 
             # generate audio output file name
             filepath = (
-                f"{kwargs['voice'].lower()}-{kwargs['rate']}-"
-                f"{kwargs['note']}-{midi:02d}.{kwargs['format']}"
+                f"{midi:03d}_{kwargs['note']}_"
+                f"{kwargs['voice'].lower()}_{kwargs['rate']}.{kwargs['format']}"
             )
             audio_output_file = os.path.join(
                 kwargs["output_dir"],
