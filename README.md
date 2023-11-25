@@ -1,5 +1,5 @@
 <center>
-  <a href="/"><img src="/assets/img/logo-color.png" width="100%"></img></a>
+  <a href="/"><img src="https://saysynth.org/assets/img/logo-color.png" width="100%"></img></a>
   <p class="logo-caption">
     <span class="red">Make</span> <span class="orange"> music</span> <span class="yellow"> with </span>
     <span class="green"> Mac's</span> <code><span class="blue">say</span></code></span> <span class="purple">command</span>.
@@ -8,7 +8,7 @@
 <hr></hr>
 
 <marquee width="100%" direction="right" height="100px">
-<code><span class="rainbow-text">saysynth</span></code> only works with Mac OS X versions 10.X and below!!!
+<code><span class="rainbow-text">saysynth</span></code> only works with Mac OS X versions 12.X and below!!!
 </marquee>
 
 # <span class="purple" style='font-size: 16px; font-weight: bold;'>🔊 **Demos** </span>
