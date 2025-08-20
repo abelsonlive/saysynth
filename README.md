@@ -15,7 +15,7 @@
 
 <code><span class="rainbow-text">saysynth</span></code> sounds like this:
 
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=846701542/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://abelsonlive.bandcamp.com/album/saysynth">saysynth by Brian Abelson</a></iframe>
+<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=4231311876/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://abelsonlive.bandcamp.com/album/saysynth">saysynth by Brian Abelson</a></iframe>
 
 Artwork by [Jeremiah McNair](https://www.instagram.com/jeremiahjmcnair/).
 
