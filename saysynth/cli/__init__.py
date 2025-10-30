@@ -5,38 +5,45 @@ The `saysynth.cli` module contains submodules for all `saysynth` subcommands, in
 """
 
 import os
-
 import click
 
 COMMAND_METHOD = "cli"
-COMMANDS_FOLDER = os.path.join(os.path.dirname(__file__), "commands")
-COMMAND_NAMES = [
-    filename[:-3]
-    for filename in os.listdir(COMMANDS_FOLDER)
-    if filename.endswith(".py") and not filename.startswith("__")
-]
 
 
-class SaySynthCLI(click.MultiCommand):
+class SaySynthCLI(click.Group):
     """
     The SaySynthCLI dynamically loads functions from the
     `saysynth.cli.commands` module.
     """
 
-    commands = COMMAND_NAMES
-
     def list_commands(self, ctx):
-        return self.commands
+        commands_folder = os.path.join(os.path.dirname(__file__), "commands")
+        try:
+            command_names = [
+                filename[:-3]
+                for filename in os.listdir(commands_folder)
+                if filename.endswith(".py") and not filename.startswith("__")
+            ]
+            return sorted(command_names)
+        except OSError:
+            return []
 
     def get_command(self, ctx, name):
-        if name not in self.commands:
-            raise ValueError(f"Invalid command name: {name}")
-        ns = {}
-        fn = os.path.join(COMMANDS_FOLDER, name + ".py")
-        with open(fn) as f:
-            code = compile(f.read(), fn, "exec")
-            eval(code, ns, ns)
-        return ns[COMMAND_METHOD]
+        commands_folder = os.path.join(os.path.dirname(__file__), "commands")
+        command_file = os.path.join(commands_folder, name + ".py")
+        
+        if not os.path.exists(command_file):
+            return None
+            
+        try:
+            ns = {}
+            with open(command_file) as f:
+                code = compile(f.read(), command_file, "exec")
+                eval(code, ns, ns)
+            return ns.get(COMMAND_METHOD)
+        except Exception as e:
+            click.echo(f"Error loading command '{name}': {e}", err=True)
+            return None
 
 
 main = SaySynthCLI(help="Make music with Mac's say command.")

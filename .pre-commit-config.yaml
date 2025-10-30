@@ -1,20 +1,20 @@
 ---
 repos:
     - repo: https://github.com/pycqa/isort
-      rev: 5.10.1
+      rev: 7.0.0
       hooks:
           - id: isort
             name: isort (python)
     - repo: https://github.com/pycqa/flake8
-      rev: 4.0.1
+      rev: 7.3.0
       hooks:
           - id: flake8
     - repo: https://github.com/adrienverge/yamllint.git
-      rev: v1.21.0
+      rev: v1.37.1
       hooks:
           - id: yamllint
             args: [--format, parsable, --strict]
     - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
-      rev: 0.2.1
+      rev: 0.2.3
       hooks:
           - id: yamlfmt

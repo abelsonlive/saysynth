@@ -11,14 +11,36 @@ from nltk.corpus import cmudict
 from nltk.tokenize import word_tokenize
 
 # ensure NLTK resources are downloaded
-try:
-    cmudict.ensure_loaded()
-except LookupError:
-    nltk.download("cmudict")
-try:
-    word_tokenize("test")
-except Exception:
-    nltk.download("punkt")
+def _ensure_nltk_data():
+    """Ensure NLTK data is downloaded only when needed."""
+    try:
+        # Check if cmudict is available
+        nltk.data.find('corpora/cmudict')
+    except LookupError:
+        nltk.download("cmudict", quiet=True)
+    
+    try:
+        # Check if new punkt_tab tokenizer is available
+        nltk.data.find('tokenizers/punkt_tab')
+    except LookupError:
+        try:
+            nltk.download("punkt_tab", quiet=True)
+        except:
+            # Fallback to older punkt if punkt_tab fails
+            nltk.download("punkt", quiet=True)
+    
+    try:
+        # Check if new English POS tagger is available
+        nltk.data.find('taggers/averaged_perceptron_tagger_eng')
+    except LookupError:
+        try:
+            nltk.download("averaged_perceptron_tagger_eng", quiet=True)
+        except:
+            # Fallback to older tagger if new one fails
+            nltk.download("averaged_perceptron_tagger", quiet=True)
+
+# Download NLTK data on module import
+_ensure_nltk_data()
 
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES

@@ -1,0 +1,54 @@
+[project]
+name = "saysynth"
+version = "2.0.0"
+description = "Make music with Mac's say command"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Brian Abelson", email = "brian@abelson.live"}
+]
+dependencies = [
+    "charset-normalizer",
+    "click",
+    "mido",
+    "midi-utils",
+    "pyyaml>=6.0.3",
+    "g2p_en",
+    "nltk",
+    "hashids",
+    "setuptools",
+]
+
+[project.urls]
+Homepage = "http://saysynth.org"
+
+[project.optional-dependencies]
+dev = [
+    "black==22.3.0",
+    "pytest==7.1.2", 
+    "twine==4.0.0",
+    "pdoc==12.3.1",
+]
+
+[project.scripts]
+saysynth = "saysynth.cli:main"
+sy = "saysynth.cli:main"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["saysynth*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+"saysynth" = [
+    "cli/commands/demos/*.yml",
+    "tests/fixtures/*.mid",
+]
+"*" = ["*.md"]
