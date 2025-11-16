@@ -1,0 +1,6 @@
+# Add Docker-related files to gitignore
+docker/mac_hdd_ng.img
+docker/output/*
+!docker/output/.gitkeep
+docker/shared/*
+!docker/shared/.gitkeep
