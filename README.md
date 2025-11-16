@@ -1,5 +1,5 @@
 <center>
-  <a href="/"><img src="https://saysynth.org/assets/img/logo-color.png" width="100%"></img></a>
+  <a href="/"><img src="https://docs.saysynth.org/assets/img/logo-color.png" width="100%"></img></a>
   <p class="logo-caption">
     <span class="red">Make</span> <span class="orange"> music</span> <span class="yellow"> with </span>
     <span class="green"> Mac's</span> <code><span class="blue">say</span></code></span> <span class="purple">command</span>.
