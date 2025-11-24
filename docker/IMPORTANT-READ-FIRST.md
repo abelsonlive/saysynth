@@ -1,8 +1,12 @@
-# Docker-OSX Setup - Quick Start Guide
+# Docker-OSX Setup - Important Information
 
-## ⚠️ Important Limitation
+## ✅ Validated Deployment Approach
 
-**Docker-OSX requires KVM**, which is only available on Linux hosts. Since you're running on macOS Ventura (13.4), there are some important considerations:
+**Docker-OSX has been successfully deployed** on DigitalOcean Ubuntu 24.04 droplets with KVM support.
+
+## ⚠️ Important Limitation for Local Development
+
+**Docker-OSX requires KVM**, which is only available on Linux hosts. If you're running on macOS, there are some important considerations:
 
 ### The Challenge
 - Docker Desktop for Mac **does not support KVM** (it uses a different virtualization layer)
@@ -60,39 +64,55 @@ Given your requirements (local development → remote deployment):
 
 ### What We've Built
 
-The Docker files we created will work perfectly for **remote deployment on Linux**, including:
+The Docker files are configured for **remote deployment on Linux servers**, including:
 
-✅ `Dockerfile` - Ready for Linux host  
-✅ `docker-compose.yml` - Configured for audio streaming  
-✅ `setup-macos.sh` - Installs saysynth in macOS  
-✅ `setup-audio-host.sh` - Configures PulseAudio (works on Linux)  
-✅ `start.sh` - Launch script  
-✅ Complete documentation  
+✅ `Dockerfile` - Simple wrapper for sickcodes/docker-osx:latest
+✅ `docker-compose.yml` - Updated with headless VNC configuration  
+✅ `deploy-server.sh` - Automated deployment with screen session management  
+✅ `create-droplet.sh` - DigitalOcean droplet creation script  
+✅ `setup-macos.sh` - Installs saysynth dependencies in macOS  
+✅ `start.sh` - Local development script (docker-compose)  
+✅ Complete documentation (README.md, DEPLOYMENT.md)
 
-### Next Steps
+**Validated on**: DigitalOcean Ubuntu 24.04 droplets (s-4vcpu-8gb) with successful macOS Monterey installation  
 
-**Option A: Test on Linux Now**
-If you have access to a Linux machine or VM:
+### Production Deployment (Validated)
+
+The recommended approach for deploying saysynth is:
+
+**Step 1: Create DigitalOcean Droplet**
 ```bash
-# On Linux with Docker installed
-cd docker
-./start.sh
+export SSH_KEY_ID=your_key_id
+./create-droplet.sh
 ```
 
-**Option B: Build Web Interface Locally**
-Since your Mac already has saysynth working:
+**Step 2: Deploy saysynth**
 ```bash
-# Create FastAPI web interface locally
-# Test everything on your Mac
-# Deploy to Linux server with Docker-OSX later
+./deploy-server.sh <DROPLET_IP>
 ```
 
-**Option C: Cloud Linux Instance**
-1. Spin up Ubuntu 22.04 on AWS/DigitalOcean
-2. Install Docker
-3. Clone repo and run Docker-OSX there
-4. Access via web interface
+This will:
+- Install Docker and enable KVM on the server
+- Start macOS Monterey in a Docker container with headless VNC
+- Run the container in a persistent screen session
+- Automatically configure VNC password
 
-## Which approach would you prefer?
+**Step 3: Access via VNC**
+```bash
+# Create SSH tunnel
+ssh -L 5999:localhost:5999 root@<DROPLET_IP> -N
 
-Let me know and I can adjust the setup accordingly!
+# Connect with VNC client (password: alpine)
+open vnc://localhost:5999
+```
+
+**Step 4: Complete macOS installation via VNC GUI** (10-30 minutes)
+
+**Step 5: Enable SSH and run setup**
+```bash
+# In macOS: System Preferences → Sharing → Remote Login
+ssh user@<DROPLET_IP> -p 10022  # password: alpine
+bash /saysynth/docker/setup-macos.sh
+```
+
+See **README.md** and **DEPLOYMENT.md** for complete documentation.

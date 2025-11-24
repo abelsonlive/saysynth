@@ -33,15 +33,11 @@ This directory contains the Docker-OSX setup for running saysynth on macOS Monte
 
 ### Quick Deploy to DigitalOcean
 
-1. **Create a droplet** (already done if you ran the deployment):
+1. **Create a droplet**:
    ```bash
-   doctl compute droplet create saysynth-docker-osx \
-     --size s-4vcpu-8gb \
-     --image ubuntu-24-04-x64 \
-     --region nyc3 \
-     --enable-monitoring \
-     --enable-ipv6 \
-     --tag-names saysynth,docker-osx
+   # Set your SSH key ID (find with: doctl compute ssh-key list)
+   export SSH_KEY_ID=your_key_id_here
+   ./create-droplet.sh
    ```
 
 2. **Run the deployment script**:
@@ -53,13 +49,21 @@ This directory contains the Docker-OSX setup for running saysynth on macOS Monte
    - Install Docker and dependencies on the server
    - Enable KVM virtualization
    - Transfer all necessary files
-   - Build and start the Docker-OSX container
+   - Start the container in a persistent screen session
+   - Automatically set VNC password to 'alpine'
 
-3. **Wait for macOS to boot** (10-20 minutes)
+3. **Wait for macOS to boot** (10-20 minutes for initial installation)
 
 4. **Connect via VNC** to access the macOS desktop:
+   
+   First, create an SSH tunnel:
+   ```bash
+   ssh -L 5999:localhost:5999 root@<SERVER_IP> -N
    ```
-   vnc://<SERVER_IP>:5901
+   
+   Then connect with VNC (password: alpine):
+   ```
+   vnc://localhost:5999
    ```
 
 5. **Run setup inside macOS**:
@@ -87,25 +91,30 @@ This will:
 
 ### Server Management
 
+**View container status**:
+```bash
+ssh root@<SERVER_IP>
+screen -r macos  # Reattach to the container session
+# Press Ctrl+A then D to detach without stopping
+```
+
 **View logs**:
 ```bash
 ssh root@<SERVER_IP>
-cd /opt/saysynth/docker
-docker-compose logs -f
+docker logs -f saysynth-macos
 ```
 
 **Restart container**:
 ```bash
 ssh root@<SERVER_IP>
-cd /opt/saysynth/docker
-docker-compose restart
+screen -S macos -X quit  # Stop the screen session
+/opt/saysynth/docker/start-container.sh  # Restart
 ```
 
 **Stop container**:
 ```bash
 ssh root@<SERVER_IP>
-cd /opt/saysynth/docker
-docker-compose down
+screen -S macos -X quit  # This will stop the container
 ```
 
 **Access macOS terminal via SSH**:
@@ -123,49 +132,46 @@ doctl compute droplet delete saysynth-docker-osx --force
 
 **⚠️ Note**: This only works on Linux hosts with KVM. macOS users should use the remote server deployment above.
 
-### 1. Set up audio on your host machine
-
-First, configure PulseAudio on your macOS host to receive audio from the Docker container:
+### 1. Start the Docker-OSX container
 
 ```bash
-cd docker
-./setup-audio-host.sh
+# If using docker-compose (tty: false required)
+docker-compose up -d
+
+# OR use docker run directly (recommended)
+docker run -i \
+  --device /dev/kvm \
+  -p 10022:10022 \
+  -p 5999:5999 \
+  -e "EXTRA=-display none -vnc 0.0.0.0:99,password=on" \
+  -v /opt/saysynth/source:/saysynth:ro \
+  -v ./output:/output \
+  -v ./shared:/shared \
+  sickcodes/docker-osx:latest
 ```
 
 This will:
 
-- Install PulseAudio via Homebrew
-- Configure it to accept network connections from Docker
-- Start the PulseAudio daemon
-
-### 2. Start the Docker-OSX container
-
-```bash
-./start.sh
-```
-
-This will:
-
-- Build the Docker image (first time only, ~10-20 minutes)
-- Start the container
+- Build/start the container with headless VNC
+- Use display :99 (port 5999)
 - Boot macOS Monterey
 
 **⚠️ Important**: The first boot will take 10-20 minutes to install macOS. Be patient!
 
-### 3. Connect via VNC
+### 2. Connect via VNC
 
 Once the container is running, connect to macOS:
 
 ```bash
-open vnc://localhost:5900
+open vnc://localhost:5999
 ```
 
 Or use the built-in Screen Sharing app:
 1. Open Finder → Go → Connect to Server (⌘K)
-2. Enter: `vnc://localhost:5900`
-3. Press Enter when prompted for password (no password)
+2. Enter: `vnc://localhost:5999`
+3. Enter password: `alpine` when prompted
 
-### 4. Set up saysynth inside macOS
+### 3. Set up saysynth inside macOS
 
 Once logged into macOS via VNC:
 
@@ -184,7 +190,7 @@ This will:
 - Download NLTK data
 - Configure audio output
 
-### 5. Test saysynth
+### 4. Test saysynth
 
 Inside the macOS container terminal:
 

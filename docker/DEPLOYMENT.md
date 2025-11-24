@@ -49,13 +49,9 @@ Therefore, for production use of saysynth (which requires macOS ≤12.x for the 
 ### Step 1: Create a Droplet
 
 ```bash
-doctl compute droplet create saysynth-docker-osx \
-  --size s-4vcpu-8gb \
-  --image ubuntu-24-04-x64 \
-  --region nyc3 \
-  --enable-monitoring \
-  --enable-ipv6 \
-  --tag-names saysynth,docker-osx
+# Set your SSH key ID (find with: doctl compute ssh-key list)
+export SSH_KEY_ID=your_key_id_here
+./create-droplet.sh
 ```
 
 This creates:
@@ -82,7 +78,8 @@ This script will:
 1. Install Docker and dependencies
 2. Enable KVM virtualization
 3. Transfer all necessary files
-4. Build and start the Docker-OSX container
+4. Start the container in a persistent screen session
+5. Automatically set VNC password to 'alpine'
 
 **The deployment takes about 5-10 minutes**, but macOS installation inside the container takes an additional 10-20 minutes.
 
@@ -90,10 +87,16 @@ This script will:
 
 #### Option A: VNC (Graphical)
 
-Connect to the macOS desktop using any VNC client:
+First, create an SSH tunnel for VNC:
+
+```bash
+ssh -L 5999:localhost:5999 root@<DROPLET_IP> -N
+```
+
+Connect to the macOS desktop using any VNC client (password: alpine):
 
 ```
-vnc://<DROPLET_IP>:5901
+vnc://localhost:5999
 ```
 
 On macOS, use Screen Sharing:

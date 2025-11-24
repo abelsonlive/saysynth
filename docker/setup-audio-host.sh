@@ -1,5 +1,11 @@
 #!/bin/bash
 # setup-audio-host.sh
+# DEPRECATED: This script was for streaming audio from Docker to host via PulseAudio
+#
+# The current deployment approach runs headless on a remote server without audio streaming.
+# Audio files are generated and saved to disk, then copied back to the local machine.
+#
+# This file is kept for reference only in case audio streaming is needed in the future.
 # Script to run on macOS HOST to set up PulseAudio for receiving audio from Docker
 
 set -e

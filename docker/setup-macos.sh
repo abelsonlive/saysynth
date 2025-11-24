@@ -8,20 +8,50 @@ echo "🍎 Setting up saysynth on macOS Monterey..."
 
 # Install Homebrew if not already installed
 if ! command -v brew &> /dev/null; then
-    echo "📦 Installing Homebrew..."
+    echo "📦 Installing Homebrew (you may be prompted for your password)..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    
+    # Add Homebrew to PATH for Apple Silicon or Intel
+    if [ -d "/opt/homebrew/bin" ]; then
+        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -d "/usr/local/bin/brew" ]; then
+        echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zshrc
+        eval "$(/usr/local/bin/brew shellenv)"
+    fi
 fi
 
 # Install Python 3.12
 echo "🐍 Installing Python 3.12..."
 brew install python@3.12
 
+# Verify Python installation
+if ! command -v python3.12 &> /dev/null; then
+    echo "⚠️ python3.12 not in PATH, attempting to link..."
+    brew link python@3.12
+fi
+echo "✅ Python installed: $(which python3.12 || echo 'not found')"
+
 # Install uv package manager
 echo "📦 Installing uv..."
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Add uv to PATH
-export PATH="$HOME/.cargo/bin:$PATH"
+# Add uv to PATH (both .cargo/bin and .local/bin for compatibility)
+if [ -d "$HOME/.cargo/bin" ]; then
+    echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> ~/.zshrc
+    export PATH="$HOME/.cargo/bin:$PATH"
+fi
+if [ -d "$HOME/.local/bin" ]; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Verify uv is accessible
+if ! command -v uv &> /dev/null; then
+    echo "❌ uv installation failed or not in PATH"
+    exit 1
+fi
+echo "✅ uv installed: $(which uv)"
 
 # Create working directory
 mkdir -p ~/saysynth-workspace
@@ -53,11 +83,6 @@ uv run sy --help
 # Download NLTK data
 echo "📚 Downloading NLTK data..."
 uv run python -c "from saysynth.lib import nlp; print('NLTK data ready')"
-
-# Configure audio output
-echo "🔊 Configuring audio..."
-# Set default audio device to TCP stream
-defaults write com.apple.audio.AudioDeviceOutput -dict "PulseAudio" -bool true
 
 echo "✨ Setup complete!"
 echo ""

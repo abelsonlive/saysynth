@@ -17,14 +17,14 @@ services:
       - /dev/kvm
     
     ports:
-      # VNC for macOS GUI access (changed to 5901 to avoid conflicts)
-      - "5901:5900"
+      # VNC for macOS GUI access (display :99)
+      - "5999:5999"
       # SSH access to macOS
       - "10022:10022"
     
     volumes:
-      # Mount the saysynth source code
-      - ../:/saysynth:ro
+      # Mount the saysynth source code (absolute path on server)
+      - /opt/saysynth/source:/saysynth:ro
       # Persistent storage for rendered audio files
       - ./output:/output
       # Shared folder for sequences and configs
@@ -46,14 +46,20 @@ services:
       # Audio settings (disable ALSA to avoid errors)
       - AUDIO_DRIVER=none
       
+      # Additional QEMU options - headless with VNC display :99
+      # NOTE: Use stdin_open: true WITHOUT tty: true to avoid monitor stdio issues
+      - EXTRA="-display none -vnc 0.0.0.0:99,password=on"
+      
     networks:
       - saysynth-network
     
     # Required for KVM acceleration
     privileged: true
     
+    # IMPORTANT: Use stdin_open WITHOUT tty to avoid container exit issues
+    # The -monitor stdio conflict requires using docker run -i (not -it)
     stdin_open: true
-    tty: true
+    tty: false
 
 networks:
   saysynth-network:

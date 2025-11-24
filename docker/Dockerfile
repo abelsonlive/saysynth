@@ -12,10 +12,9 @@ VOLUME ["/home/arch/saysynth"]
 VOLUME ["/home/arch/output"]
 
 # Expose ports
-# VNC: 5900
-# Screen sharing: 5900
+# VNC: 5999 (display :99)
 # SSH: 10022
-EXPOSE 5900 10022
+EXPOSE 5999 10022
 
 # Note: The actual macOS installation and saysynth setup 
 # will happen via the init script after the container starts

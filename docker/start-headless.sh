@@ -1,4 +1,12 @@
 #!/bin/bash
+# DEPRECATED: This script was an experimental approach using Xvfb
+# 
+# The working solution uses QEMU's built-in VNC with:
+#   -display none -vnc 0.0.0.0:99,password=on
+# 
+# See deploy-server.sh for the current working approach.
+# This file is kept for reference only.
+
 # Start Xvfb for headless operation
 Xvfb :99 -screen 0 1024x768x16 &
 export DISPLAY=:99

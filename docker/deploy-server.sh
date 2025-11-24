@@ -60,13 +60,33 @@ else
 fi
 
 # Install Docker Compose
-COMPOSE_VERSION=$(curl -s https://api.github.com/repos/docker/compose/releases/latest | grep 'tag_name' | cut -d\" -f4)
-curl -L "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+COMPOSE_VERSION=\\\$(curl -s https://api.github.com/repos/docker/compose/releases/latest | grep 'tag_name' | cut -d\\" -f4)
+curl -L "https://github.com/docker/compose/releases/download/\\\${COMPOSE_VERSION}/docker-compose-\\\$(uname -s)-\\\$(uname -m)" -o /usr/local/bin/docker-compose
 chmod +x /usr/local/bin/docker-compose
 
-# Verify installations
-docker --version
-docker-compose --version
+# Verify installations using full paths
+echo "Verifying Docker installation..."
+if ! /usr/bin/docker --version &> /dev/null; then
+    echo "❌ Docker not found at /usr/bin/docker"
+    exit 1
+fi
+
+# Wait for Docker daemon to be ready
+echo "Waiting for Docker daemon to start..."
+for i in {1..30}; do
+    if /usr/bin/docker info &> /dev/null; then
+        echo "✅ Docker daemon is ready"
+        break
+    fi
+    if [ \\\$i -eq 30 ]; then
+        echo "❌ Docker daemon failed to start"
+        exit 1
+    fi
+    sleep 2
+done
+
+/usr/bin/docker --version
+/usr/local/bin/docker-compose --version
 kvm-ok || echo "KVM check completed"
 
 echo "✅ Server setup complete!"
@@ -98,31 +118,97 @@ echo "🐳 Step 3: Building and starting Docker-OSX container..."
 ssh ${SERVER_USER}@${SERVER_IP} << 'ENDSSH'
 cd /opt/saysynth/docker
 
+# Use full paths to Docker binaries
+DOCKER=/usr/bin/docker
+
 # Pull the base image
-docker pull sickcodes/docker-osx:latest
+echo "Pulling Docker-OSX image..."
+\\\$DOCKER pull sickcodes/docker-osx:latest
 
-# Start the container
-docker-compose up -d
+# Build the custom image
+echo "Building custom saysynth macOS image..."
+\\\$DOCKER build -t saysynth-macos:monterey .
 
+# Create start script
+cat > start-container.sh << 'EOF'
+#!/bin/bash
+cd /opt/saysynth/docker
+docker run -i \
+  --device /dev/kvm \
+  -p 10022:10022 \
+  -p 5999:5999 \
+  -v /opt/saysynth/source:/saysynth:ro \
+  -v \${PWD}/output:/output \
+  -v \${PWD}/shared:/shared \
+  -v macos-disk:/home/arch/OSX-KVM \
+  --privileged \
+  -e GENERATE_UNIQUE=true \
+  -e SHORTNAME=monterey \
+  -e RAM=4 \
+  -e CPU_STRING=2 \
+  -e CORES=2 \
+  -e AUDIO_DRIVER=none \
+  -e MASTER_PLIST_URL=https://raw.githubusercontent.com/sickcodes/osx-serial-generator/master/config-custom.plist \
+  -e EXTRA="-display none -vnc 0.0.0.0:99,password=on" \
+  saysynth-macos:monterey
+EOF
+chmod +x start-container.sh
+
+# Install screen if not present
+if ! command -v screen &> /dev/null; then
+    echo "Installing screen..."
+    apt-get install -y screen
+fi
+
+# Start container in screen session
+echo "Starting container in screen session..."
+screen -dmS macos ./start-container.sh
+
+# Wait a moment for container to start
+sleep 10
+
+# Check container status
 echo ""
 echo "✅ Container started! Checking status..."
-docker-compose ps
-docker-compose logs --tail=50
+\\\$DOCKER ps | head -2
+
+echo ""
+echo "Waiting for QEMU to start (60 seconds)..."
+sleep 60
+
+# Set VNC password
+echo "Setting VNC password..."
+screen -S macos -X stuff "change vnc password^M"
+sleep 2
+screen -S macos -X stuff "alpine^M"
+sleep 1
+echo "✅ VNC password set to: alpine"
 
 echo ""
 echo "🎉 Deployment complete!"
 echo ""
 echo "Next steps:"
-echo "1. Wait 10-20 minutes for macOS to boot"
-echo "2. Connect via VNC: vnc://138.197.72.141:5901"
-echo "3. Or SSH: ssh user@138.197.72.141 -p 10022 (password: alpine)"
-echo "4. Run setup script inside macOS: bash /saysynth/docker/setup-macos.sh"
+echo "1. Connect via VNC to complete macOS installation:"
+echo "   ssh -L 5999:localhost:5999 root@${SERVER_IP} -N"
+echo "   Then connect to vnc://localhost:5999 (password: alpine)"
+echo ""
+echo "2. In macOS Disk Utility:"
+echo "   - Erase the largest disk (~200GB) as APFS"
+echo "   - Install macOS Monterey"
+echo ""
+echo "3. After installation, enable SSH in System Preferences → Sharing → Remote Login"
+echo ""
+echo "4. Then SSH in and run setup: ssh user@${SERVER_IP} -p 10022"
+echo "   (Create username 'user' with password 'alpine' during setup)"
 ENDSSH
 
 echo ""
 echo "📊 To monitor the container:"
-echo "   ssh ${SERVER_USER}@${SERVER_IP} 'cd /opt/saysynth/docker && docker-compose logs -f'"
+echo "   ssh ${SERVER_USER}@${SERVER_IP} 'screen -r macos'  # Ctrl+A then D to detach"
+echo "   ssh ${SERVER_USER}@${SERVER_IP} 'docker ps'"
+echo "   ssh ${SERVER_USER}@${SERVER_IP} 'docker logs <container-id>'"
 echo ""
 echo "🔌 To connect to macOS:"
-echo "   VNC: vnc://${SERVER_IP}:5901"
-echo "   SSH: ssh user@${SERVER_IP} -p 10022"
+echo "   VNC: ssh -L 5999:localhost:5999 ${SERVER_USER}@${SERVER_IP} -N"
+echo "        Then: vnc://localhost:5999 (password: alpine)"
+echo "   SSH: ssh user@${SERVER_IP} -p 10022 (after enabling in macOS)"

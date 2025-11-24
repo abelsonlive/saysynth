@@ -1,6 +1,15 @@
 #!/bin/bash
-# start.sh
-# Convenience script to start the Docker-OSX environment
+# start.sh - Local development startup script using docker-compose
+#
+# NOTE: This script is for LOCAL DEVELOPMENT ONLY and uses docker-compose.
+# For production deployment to remote Linux servers, use deploy-server.sh instead.
+#
+# The production approach uses `docker run -i` in a screen session because:
+# - Avoids -monitor stdio issues that cause container exits
+# - Provides persistent session management via screen
+# - Uses headless VNC (display :99 on port 5999)
+#
+# See deploy-server.sh for the production deployment approach.
 
 set -e
 
