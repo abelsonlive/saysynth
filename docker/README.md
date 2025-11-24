@@ -1,374 +1,367 @@
-# Docker-OSX Setup for saysynth
+# saysynth Docker-OSX Deployment
 
-This directory contains the Docker-OSX setup for running saysynth on macOS Monterey 12.x in a containerized environment.
+Run saysynth on macOS Monterey 12.x in a Docker container on remote Linux servers.
 
-## 🎯 Goals
+## Overview
 
-- Run saysynth on macOS 12.x (the last version fully supporting the `say` command's synthesis features)
-- Stream audio from the Docker container to your host machine
-- Provide a foundation for web-based interface development
+This setup deploys macOS Monterey (the last version with full `say` command support) on a remote Linux server using Docker-OSX with KVM virtualization.
 
-## 📋 Prerequisites
+**Architecture:**
+- **Host**: Ubuntu 24.04 Linux server with KVM
+- **Container**: Docker-OSX running macOS Monterey
+- **Access**: VNC (GUI) and SSH (CLI)
+- **Workflow**: Generate audio in macOS, retrieve via SCP
 
-### For Local Development (macOS with Docker Desktop)
-- **Docker Desktop** for Mac (with sufficient resources allocated)
-- **VNC Viewer** (built-in Screen Sharing app works)
-- At least **30GB free disk space** for the macOS image
-- At least **4GB RAM** allocated to Docker
+### Why Remote Deployment?
 
-### For Remote Server Deployment (Recommended)
-- **Linux server** with KVM support (DigitalOcean, AWS, etc.)
-- Minimum: 4 vCPUs, 8GB RAM, 50GB disk
-- **SSH access** to the server
-- **doctl** (DigitalOcean CLI) if using DigitalOcean
+**Docker-OSX requires KVM virtualization**, which is only available on Linux hosts. You **cannot** run Docker-OSX on macOS, even with Docker Desktop, because:
 
-### Recommended Resources
-- 4-8 CPU cores
-- 8-16GB RAM
-- 50-100GB disk space
+- macOS does not provide `/dev/kvm` (Linux kernel module)
+- Docker Desktop on macOS runs inside a Linux VM without nested virtualization
+- Apple's hypervisor doesn't support KVM passthrough
 
-## 🌐 Remote Server Deployment (Recommended)
+### Supported Providers
 
-**⚠️ Important**: Docker-OSX requires KVM virtualization, which is **only available on Linux hosts**. You cannot run this on macOS. For production use, deploy to a Linux server.
+- **DigitalOcean** (recommended, KVM-enabled droplets)
+- **AWS EC2** (use bare metal or KVM-enabled instances)
+- **Hetzner Cloud**
+- **Linode**
+- Any VPS provider with KVM support
 
-### Quick Deploy to DigitalOcean
+## Quick Start
 
-1. **Create a droplet**:
-   ```bash
-   # Set your SSH key ID (find with: doctl compute ssh-key list)
-   export SSH_KEY_ID=your_key_id_here
-   ./create-droplet.sh
-   ```
+### 1. Prerequisites
 
-2. **Run the deployment script**:
-   ```bash
-   ./deploy-server.sh <SERVER_IP>
-   ```
-   
-   This will:
-   - Install Docker and dependencies on the server
-   - Enable KVM virtualization
-   - Transfer all necessary files
-   - Start the container in a persistent screen session
-   - Automatically set VNC password to 'alpine'
+- **Local Machine**: macOS or Linux with `doctl`, `ssh`, `scp`
+- **DigitalOcean Account**: API token configured with `doctl`
+- **SSH Key**: Added to DigitalOcean (`doctl compute ssh-key list`)
 
-3. **Wait for macOS to boot** (10-20 minutes for initial installation)
-
-4. **Connect via VNC** to access the macOS desktop:
-   
-   First, create an SSH tunnel:
-   ```bash
-   ssh -L 5999:localhost:5999 root@<SERVER_IP> -N
-   ```
-   
-   Then connect with VNC (password: alpine):
-   ```
-   vnc://localhost:5999
-   ```
-
-5. **Run setup inside macOS**:
-   ```bash
-   # SSH into the macOS container
-   ssh user@<SERVER_IP> -p 10022
-   # Password: alpine
-   
-   # Run the setup script
-   bash /saysynth/docker/setup-macos.sh
-   ```
-
-### Updating Code on the Server
-
-When you make changes to saysynth locally, deploy updates with:
+### 2. Create Server
 
 ```bash
+export SSH_KEY_ID=your_key_id  # From: doctl compute ssh-key list
+./create-droplet.sh
+```
+
+Wait 30-60 seconds for server to boot, then note the IP address.
+
+### 3. Deploy
+
+```bash
+./deploy-server.sh <SERVER_IP>
+```
+
+This installs Docker, starts the macOS container, and sets up VNC access (10-15 minutes).
+
+### 4. Install macOS
+
+**Terminal 1** - Create VNC tunnel:
+```bash
+ssh -L 5999:localhost:5999 root@<SERVER_IP> -N
+```
+
+**Terminal 2** - Connect via VNC:
+```bash
+open vnc://localhost:5999  # Password: alpine
+```
+
+In macOS:
+1. **Disk Utility**: Erase largest disk (~200GB) as APFS
+2. **Install macOS Monterey** (10-30 minutes)
+3. **Create user account** during setup
+4. **Enable SSH**: System Preferences → Sharing → Remote Login
+
+### 5. Install saysynth
+
+**Set up SSH key** (optional but recommended):
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/saysynth_macos -N ""
+ssh-copy-id -i ~/.ssh/saysynth_macos -p 10022 <USERNAME>@<SERVER_IP>
+
+# Add to ~/.ssh/config
+cat >> ~/.ssh/config << EOF
+Host saysynth-macos
+    HostName <SERVER_IP>
+    Port 10022
+    User <USERNAME>
+    IdentityFile ~/.ssh/saysynth_macos
+EOF
+```
+
+**Install dependencies**:
+```bash
+scp -P 10022 setup-macos.sh <USERNAME>@<SERVER_IP>:~/
+ssh -p 10022 <USERNAME>@<SERVER_IP>
+bash ~/setup-macos.sh  # Requires your macOS password for Homebrew
+```
+
+### 6. Generate Audio
+
+```bash
+# Generate audio file
+ssh saysynth-macos 'cd ~/saysynth-workspace && uv run sy note C3 --output ~/test.aiff'
+
+# Copy to local machine
+scp saysynth-macos:~/saysynth-workspace/test.aiff ~/Desktop/
+
+# Play it
+open ~/Desktop/test.aiff
+```
+
+## Usage
+
+### Generate Audio Files
+
+```bash
+# Single note
+ssh saysynth-macos 'cd ~/saysynth-workspace && uv run sy note A4 --duration 3000 --output ~/note.aiff'
+
+# With phoneme randomization
+ssh saysynth-macos 'cd ~/saysynth-workspace && uv run sy note D#3 --randomize-phoneme Fred:drone --output ~/drone.aiff'
+
+# Chord
+ssh saysynth-macos 'cd ~/saysynth-workspace && uv run sy chord C2 --chord min6 --duration 5000 --output ~/chord.aiff'
+```
+
+### Retrieve Files
+
+```bash
+# Single file
+scp saysynth-macos:~/saysynth-workspace/test.aiff ~/Desktop/
+
+# Multiple files
+scp saysynth-macos:~/saysynth-workspace/*.aiff ~/Desktop/audio/
+
+# List files
+ssh saysynth-macos 'ls -lh ~/saysynth-workspace/*.aiff'
+```
+
+### Update saysynth Code
+
+```bash
+# Update source on server
 ./update-server.sh <SERVER_IP>
+
+# Reinstall in macOS
+ssh saysynth-macos 'cd ~/saysynth-workspace && uv sync'
 ```
 
-This will:
-- Transfer updated source code to the server
-- Optionally restart the container
-- Keep your remote deployment in sync
+## Management
 
-### Server Management
+### Container Status
 
-**View container status**:
 ```bash
-ssh root@<SERVER_IP>
-screen -r macos  # Reattach to the container session
-# Press Ctrl+A then D to detach without stopping
+# Check running containers
+ssh root@<SERVER_IP> 'docker ps'
+
+# View logs
+ssh root@<SERVER_IP> 'docker logs -f saysynth-macos'
+
+# Check screen session
+ssh root@<SERVER_IP> 'screen -ls'
+ssh root@<SERVER_IP> 'screen -r macos'  # Ctrl+A then D to detach
 ```
 
-**View logs**:
-```bash
-ssh root@<SERVER_IP>
-docker logs -f saysynth-macos
-```
+### Restart Container
 
-**Restart container**:
 ```bash
 ssh root@<SERVER_IP>
-screen -S macos -X quit  # Stop the screen session
+screen -S macos -X quit  # Stop screen session and container
 /opt/saysynth/docker/start-container.sh  # Restart
 ```
 
-**Stop container**:
+### Monitor Resources
+
 ```bash
 ssh root@<SERVER_IP>
-screen -S macos -X quit  # This will stop the container
+htop              # CPU/RAM usage
+docker stats      # Container stats
+df -h             # Disk usage
 ```
 
-**Access macOS terminal via SSH**:
-```bash
-ssh user@<SERVER_IP> -p 10022
-# Password: alpine
-```
-
-**Delete droplet** (when done):
-```bash
-doctl compute droplet delete saysynth-docker-osx --force
-```
-
-## 🚀 Local Development (Not Recommended - Use Remote Server Instead)
-
-**⚠️ Note**: This only works on Linux hosts with KVM. macOS users should use the remote server deployment above.
-
-### 1. Start the Docker-OSX container
+### Clean Up
 
 ```bash
-# If using docker-compose (tty: false required)
-docker-compose up -d
-
-# OR use docker run directly (recommended)
-docker run -i \
-  --device /dev/kvm \
-  -p 10022:10022 \
-  -p 5999:5999 \
-  -e "EXTRA=-display none -vnc 0.0.0.0:99,password=on" \
-  -v /opt/saysynth/source:/saysynth:ro \
-  -v ./output:/output \
-  -v ./shared:/shared \
-  sickcodes/docker-osx:latest
+# Delete droplet (saves $$$)
+doctl compute droplet delete saysynth-macos --force
 ```
 
-This will:
+⚠️ **Warning**: This permanently deletes all data. Download any files first!
 
-- Build/start the container with headless VNC
-- Use display :99 (port 5999)
-- Boot macOS Monterey
+## Troubleshooting
 
-**⚠️ Important**: The first boot will take 10-20 minutes to install macOS. Be patient!
+### Container Exits Immediately
 
-### 2. Connect via VNC
+**Check logs**:
+```bash
+ssh root@<SERVER_IP> 'docker logs saysynth-macos'
+```
 
-Once the container is running, connect to macOS:
+**Common causes**:
+- Using `-it` instead of `-i` flag (causes monitor stdio issues)
+- Insufficient RAM (need 8GB+)
+- KVM not enabled: `ssh root@<SERVER_IP> 'ls -l /dev/kvm'`
+
+### Can't Connect to VNC
+
+1. Verify SSH tunnel is running: `ps aux | grep "ssh -L 5999"`
+2. Check container is running: `ssh root@<SERVER_IP> 'docker ps'`
+3. Verify VNC password is set to 'alpine'
+4. Try `vnc://localhost:5999` (not vnc://localhost:5900)
+
+### macOS Installation Stuck
+
+1. Installation can take 10-30 minutes (sometimes longer)
+2. Connect via VNC to see actual progress
+3. Check disk space: `ssh root@<SERVER_IP> 'df -h'`
+4. If stuck >30 minutes, restart container
+
+### SSH to macOS Not Working
+
+1. Verify Remote Login enabled in System Preferences → Sharing
+2. Test from server: `ssh root@<SERVER_IP> 'ssh -p 10022 localhost'`
+3. Check port forwarding: Container port 22 → Host port 10022
+4. Try password authentication first, then set up SSH keys
+
+### KVM Not Available
 
 ```bash
-open vnc://localhost:5999
+ssh root@<SERVER_IP>
+
+# Check if KVM device exists
+ls -la /dev/kvm
+
+# Verify CPU supports virtualization
+kvm-ok
+
+# Load KVM module
+modprobe kvm
+modprobe kvm_intel  # or kvm_amd
 ```
 
-Or use the built-in Screen Sharing app:
-1. Open Finder → Go → Connect to Server (⌘K)
-2. Enter: `vnc://localhost:5999`
-3. Enter password: `alpine` when prompted
-
-### 3. Set up saysynth inside macOS
-
-Once logged into macOS via VNC:
-
-1. Open Terminal
-2. Copy the setup script into macOS:
-   ```bash
-   # The setup script should be available at /saysynth/docker/setup-macos.sh
-   bash /saysynth/docker/setup-macos.sh
-   ```
-
-This will:
-- Install Homebrew
-- Install Python 3.12
-- Install uv package manager
-- Install saysynth and dependencies
-- Download NLTK data
-- Configure audio output
-
-### 4. Test saysynth
-
-Inside the macOS container terminal:
+### Out of Disk Space
 
 ```bash
-cd ~/saysynth-workspace
-uv run sy version
-uv run sy note C3 --duration 2000
+# Check usage
+df -h
+docker system df
+
+# Clean up
+docker system prune -a
+docker volume prune
 ```
 
-You should hear the audio on your host machine!
+## Technical Details
 
-## 🔧 Usage
+### System Requirements
 
-### Running saysynth commands
+**Minimum**:
+- 4 vCPUs with KVM support
+- 8 GB RAM
+- 50 GB SSD
+- Ubuntu 22.04 or 24.04 LTS
 
-All commands should be run with `uv run` prefix inside the container:
+**Recommended**:
+- 8 vCPUs
+- 16 GB RAM
+- 100 GB SSD
+
+### Architecture
+
+```
+┌─────────────────────────────────────────┐
+│ DigitalOcean Droplet (Ubuntu 24.04)    │
+│                                         │
+│  ┌───────────────────────────────────┐ │
+│  │ Docker Container                  │ │
+│  │                                   │ │
+│  │  ┌─────────────────────────────┐ │ │
+│  │  │ QEMU/KVM                    │ │ │
+│  │  │                             │ │ │
+│  │  │  ┌───────────────────────┐ │ │ │
+│  │  │  │ macOS Monterey 12.x   │ │ │ │
+│  │  │  │                       │ │ │ │
+│  │  │  │  saysynth + `say`     │ │ │ │
+│  │  │  └───────────────────────┘ │ │ │
+│  │  └─────────────────────────────┘ │ │
+│  │                                   │ │
+│  │  Ports:                           │ │
+│  │   - 5999: VNC (display :99)       │ │
+│  │   - 10022: SSH to macOS           │ │
+│  └───────────────────────────────────┘ │
+└─────────────────────────────────────────┘
+          ↑                    ↓
+    SSH Tunnel              SCP Files
+   (VNC access)          (Audio files)
+```
+
+### Cost Estimate (DigitalOcean)
+
+- **s-4vcpu-8gb**: $48/month ($0.071/hour)
+- **s-8vcpu-16gb**: $96/month ($0.143/hour)
+
+💡 **Tip**: Delete when not in use, recreate as needed. You only pay for uptime.
+
+### Port Forwarding
+
+- **Host Port 5999** → Container VNC (display :99)
+- **Host Port 10022** → macOS SSH (port 22)
+
+### Volumes
+
+- `/opt/saysynth/source` → Read-only saysynth source code
+- `macos-disk` → Persistent macOS installation (~30GB)
+
+## Security
+
+### Firewall Configuration
 
 ```bash
-# Play a note
-uv run sy note D#3 --randomize-phoneme Fred:drone
-
-# Play a chord
-uv run sy chord C2 --chord min6 --duration 5000
-
-# Render a sequence
-uv run sy seq render /shared/my-sequence.yml --output-dir ~/output
+ssh root@<SERVER_IP>
+ufw allow 22/tcp      # SSH
+ufw allow 10022/tcp   # macOS SSH
+ufw enable
 ```
 
-### Sharing files between host and container
+**Important**: VNC (port 5999) is **unencrypted**. Always use SSH tunneling:
+```bash
+ssh -L 5999:localhost:5999 root@<SERVER_IP> -N
+```
 
-Use the `shared` directory for sequences and the `output` directory for rendered files:
+### Change Default Password
 
 ```bash
-# On your host Mac:
-cd docker
-echo "name: test" > shared/test-sequence.yml
-
-# Inside the macOS container:
-uv run sy seq play /shared/test-sequence.yml
+ssh -p 10022 <USERNAME>@<SERVER_IP>
+passwd
 ```
 
-Rendered files in `~/output` inside the container will appear in `docker/output` on your host.
+### Set Up SSH Keys
 
-## 🎵 Audio Configuration
-
-### How audio routing works
-
-1. **Inside macOS container**: The `say` command generates audio
-2. **PulseAudio client**: Sends audio over network to host
-3. **PulseAudio server** (on host): Receives audio stream
-4. **Host speakers**: Plays the audio through your Mac's speakers
-
-### Troubleshooting audio
-
-If you don't hear audio:
-
-1. **Check PulseAudio on host**:
-   ```bash
-   # On your host Mac
-   pgrep pulseaudio  # Should show a process ID
-   pactl info        # Should show server information
-   ```
-
-2. **Restart PulseAudio**:
-   ```bash
-   pulseaudio --kill
-   pulseaudio --start
-   ```
-
-3. **Check network connectivity** from container:
-   ```bash
-   # Inside macOS container
-   nc -zv host.docker.internal 4713
-   ```
-
-4. **Verify PULSE_SERVER** environment variable:
-   ```bash
-   echo $PULSE_SERVER  # Should show: host.docker.internal
-   ```
-
-## 🛠️ Management Commands
-
-### Start the container
 ```bash
-./start.sh
+ssh-keygen -t ed25519 -f ~/.ssh/saysynth_macos -N ""
+ssh-copy-id -i ~/.ssh/saysynth_macos -p 10022 <USERNAME>@<SERVER_IP>
 ```
 
-### Stop the container
-```bash
-docker-compose down
-```
+## Known Limitations
 
-### View logs
-```bash
-docker-compose logs -f
-```
+- **KVM Required**: Only works on Linux hosts with KVM support
+- **First Boot Slow**: macOS installation takes 10-30 minutes
+- **Resource Intensive**: Minimum 4 vCPUs, 8GB RAM, 50GB disk
+- **Manual Setup**: User account and SSH must be configured via VNC
+- **File Transfer**: No automatic volume mounts; use SCP
+- **macOS Version**: Limited to Monterey 12.x for full `say` command support
+- **No Encryption**: VNC traffic is unencrypted (use SSH tunneling)
+- **Single User**: One macOS instance per container
 
-### SSH into macOS
-```bash
-ssh user@localhost -p 10022
-```
+## Files
 
-### Rebuild the image
-```bash
-docker-compose build --no-cache
-```
+- **create-droplet.sh** - Create DigitalOcean droplet
+- **deploy-server.sh** - Deploy container to server
+- **update-server.sh** - Update saysynth source code
+- **setup-macos.sh** - Install dependencies in macOS
 
-### Clean up everything (including macOS disk image)
-```bash
-docker-compose down -v
-rm -rf mac_hdd_ng.img output/* shared/*
-```
+## Resources
 
-## 📁 Directory Structure
-
-```
-docker/
-├── Dockerfile              # Docker image definition
-├── docker-compose.yml      # Container orchestration
-├── setup-macos.sh          # Script to run inside macOS
-├── setup-audio-host.sh     # Script to run on host for audio
-├── start.sh                # Convenience script to start everything
-├── README.md               # This file
-├── output/                 # Rendered audio files (shared with container)
-├── shared/                 # Sequence files and configs (shared with container)
-└── mac_hdd_ng.img          # macOS disk image (created on first run)
-```
-
-## 🐛 Troubleshooting
-
-### Container won't start
-
-1. Check Docker resources in Docker Desktop preferences
-2. Ensure KVM is available (Linux hosts): `ls -l /dev/kvm`
-3. Check logs: `docker-compose logs`
-
-### macOS installation stuck
-
-1. Connect via VNC to see the installation screen
-2. Be patient - first boot takes 10-20 minutes
-3. Check container logs for errors
-
-### Can't connect via VNC
-
-1. Ensure container is running: `docker ps`
-2. Check port mapping: `docker port saysynth-macos`
-3. Try connecting to `127.0.0.1:5900` instead of `localhost:5900`
-
-### Audio not working
-
-1. See "Audio Configuration" section above
-2. Check that PulseAudio is running on host
-3. Verify network connectivity from container
-4. Check Docker network settings
-
-## 🔮 Next Steps
-
-Once you have saysynth working in Docker-OSX:
-
-1. **Test rendering**: Try `sy seq render` with example sequences
-2. **Optimize performance**: Adjust CPU/RAM allocation based on usage
-3. **Web interface**: We'll add FastAPI web layer next
-4. **Remote deployment**: Prepare for deployment to remote server
-
-## 📚 Resources
-
-- [Docker-OSX GitHub](https://github.com/sickcodes/Docker-OSX)
-- [saysynth Documentation](https://saysynth.org)
-- [PulseAudio Documentation](https://www.freedesktop.org/wiki/Software/PulseAudio/)
-
-## ⚠️ Known Limitations
-
-- macOS 12.x is the last version with full `say` command synthesis support
-- Docker-OSX requires KVM (not available on macOS hosts without nested virtualization)
-- Audio latency is higher than native (~100-500ms)
-- First boot is slow (10-20 minutes)
-- Resource intensive (4GB RAM minimum)
-
-## 🤝 Contributing
-
-For issues or improvements to the Docker setup, please open an issue on the saysynth GitLab repository.
+- [Docker-OSX Documentation](https://github.com/sickcodes/Docker-OSX)
+- [saysynth Documentation](https://docs.saysynth.org)
+- [DigitalOcean API](https://docs.digitalocean.com/reference/api/)

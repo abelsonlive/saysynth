@@ -1,14 +1,21 @@
 #!/bin/bash
-# deploy-server.sh
-# Script to deploy Docker-OSX with saysynth to a remote Linux server
-
+# deploy-server.sh - Deploy Docker-OSX with saysynth to remote server
 set -e
 
-# Configuration
-SERVER_IP="${1:-138.197.72.141}"
+# Validate arguments
+if [ -z "$1" ]; then
+    echo "❌ Error: Server IP required"
+    echo ""
+    echo "Usage: $0 <server_ip> [user]"
+    echo "Example: $0 68.183.49.108"
+    exit 1
+fi
+
+SERVER_IP="$1"
 SERVER_USER="${2:-root}"
 
-echo "🚀 Deploying saysynth Docker-OSX to ${SERVER_USER}@${SERVER_IP}"
+echo "🚀 Deploying saysynth to ${SERVER_USER}@${SERVER_IP}"
+echo ""
 
 # Step 1: Install Docker and dependencies on server
 echo ""
@@ -97,51 +104,36 @@ echo ""
 echo "📁 Step 2: Creating deployment directory and transferring files..."
 ssh ${SERVER_USER}@${SERVER_IP} "mkdir -p /opt/saysynth/docker"
 
-# Transfer Docker files
-scp docker-compose.yml ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/docker/
-scp Dockerfile ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/docker/
+# Transfer setup script
+echo "Copying setup script..."
 scp setup-macos.sh ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/docker/
-scp README.md ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/docker/
-scp IMPORTANT-READ-FIRST.md ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/docker/
 
-# Transfer saysynth source (read-only mount)
-echo "📦 Transferring saysynth source code..."
-rsync -avz --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' \
+# Transfer saysynth source
+echo "Transferring saysynth source (~2-5 minutes)..."
+rsync -az --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' --exclude='.venv' \
     ../ ${SERVER_USER}@${SERVER_IP}:/opt/saysynth/source/
 
-# Create output and shared directories
-ssh ${SERVER_USER}@${SERVER_IP} "mkdir -p /opt/saysynth/docker/output /opt/saysynth/docker/shared"
-
-# Step 3: Build and start container
+# Step 3: Start container
 echo ""
-echo "🐳 Step 3: Building and starting Docker-OSX container..."
+echo "🐳 Step 3: Starting Docker-OSX container..."
 ssh ${SERVER_USER}@${SERVER_IP} << 'ENDSSH'
 cd /opt/saysynth/docker
 
-# Use full paths to Docker binaries
-DOCKER=/usr/bin/docker
+# Pull Docker-OSX image
+echo "Pulling sickcodes/docker-osx:latest..."
+docker pull sickcodes/docker-osx:latest
 
-# Pull the base image
-echo "Pulling Docker-OSX image..."
-\\\$DOCKER pull sickcodes/docker-osx:latest
-
-# Build the custom image
-echo "Building custom saysynth macOS image..."
-\\\$DOCKER build -t saysynth-macos:monterey .
-
-# Create start script
+# Create startup script
 cat > start-container.sh << 'EOF'
 #!/bin/bash
-cd /opt/saysynth/docker
 docker run -i \
+  --name saysynth-macos \
   --device /dev/kvm \
+  --privileged \
   -p 10022:10022 \
   -p 5999:5999 \
   -v /opt/saysynth/source:/saysynth:ro \
-  -v \${PWD}/output:/output \
-  -v \${PWD}/shared:/shared \
   -v macos-disk:/home/arch/OSX-KVM \
-  --privileged \
   -e GENERATE_UNIQUE=true \
   -e SHORTNAME=monterey \
   -e RAM=4 \
@@ -149,8 +141,8 @@ docker run -i \
   -e CORES=2 \
   -e AUDIO_DRIVER=none \
   -e MASTER_PLIST_URL=https://raw.githubusercontent.com/sickcodes/osx-serial-generator/master/config-custom.plist \
-  -e EXTRA="-display none -vnc 0.0.0.0:99,password=on" \
-  saysynth-macos:monterey
+  -e "EXTRA=-display none -vnc 0.0.0.0:99,password=on" \
+  sickcodes/docker-osx:latest
 EOF
 chmod +x start-container.sh
 
@@ -185,30 +177,43 @@ sleep 1
 echo "✅ VNC password set to: alpine"
 
 echo ""
-echo "🎉 Deployment complete!"
-echo ""
-echo "Next steps:"
-echo "1. Connect via VNC to complete macOS installation:"
-echo "   ssh -L 5999:localhost:5999 root@${SERVER_IP} -N"
-echo "   Then connect to vnc://localhost:5999 (password: alpine)"
-echo ""
-echo "2. In macOS Disk Utility:"
-echo "   - Erase the largest disk (~200GB) as APFS"
-echo "   - Install macOS Monterey"
-echo ""
-echo "3. After installation, enable SSH in System Preferences → Sharing → Remote Login"
-echo ""
-echo "4. Then SSH in and run setup: ssh user@${SERVER_IP} -p 10022"
-echo "   (Create username 'user' with password 'alpine' during setup)"
+echo "✅ Container started!"
+\\\$DOCKER ps
 ENDSSH
 
 echo ""
-echo "📊 To monitor the container:"
-echo "   ssh ${SERVER_USER}@${SERVER_IP} 'screen -r macos'  # Ctrl+A then D to detach"
-echo "   ssh ${SERVER_USER}@${SERVER_IP} 'docker ps'"
-echo "   ssh ${SERVER_USER}@${SERVER_IP} 'docker logs <container-id>'"
+echo "🎉 Deployment complete!"
 echo ""
-echo "🔌 To connect to macOS:"
-echo "   VNC: ssh -L 5999:localhost:5999 ${SERVER_USER}@${SERVER_IP} -N"
-echo "        Then: vnc://localhost:5999 (password: alpine)"
-echo "   SSH: ssh user@${SERVER_IP} -p 10022 (after enabling in macOS)"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "NEXT STEPS"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "1. Wait 2-3 minutes for QEMU to start"
+echo ""
+echo "2. Connect via VNC:"
+echo "   Terminal 1: ssh -L 5999:localhost:5999 ${SERVER_USER}@${SERVER_IP} -N"
+echo "   Terminal 2: open vnc://localhost:5999"
+echo "   Password: alpine"
+echo ""
+echo "3. Install macOS Monterey (10-30 minutes):"
+echo "   - Disk Utility: Erase largest disk as APFS"
+echo "   - Install macOS Monterey"
+echo "   - Create user account during setup"
+echo ""
+echo "4. In macOS, enable SSH:"
+echo "   System Preferences → Sharing → Remote Login"
+echo ""
+echo "5. SSH into macOS and run setup:"
+echo "   scp -P 10022 setup-macos.sh <username>@${SERVER_IP}:~/"
+echo "   ssh -p 10022 <username>@${SERVER_IP}"
+echo "   bash ~/setup-macos.sh"
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "MONITORING"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "Container status:  ssh ${SERVER_USER}@${SERVER_IP} 'docker ps'"
+echo "Container logs:    ssh ${SERVER_USER}@${SERVER_IP} 'docker logs -f saysynth-macos'"
+echo "Screen session:    ssh ${SERVER_USER}@${SERVER_IP} 'screen -r macos'"
+echo "                   (Press Ctrl+A then D to detach)"
+echo ""
