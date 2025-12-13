@@ -35,6 +35,7 @@ class Segment(object):
         volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
         include_volume_level: bool = True,
         duration_sig_digits: int = 4,
+        tuning: str = None,
         **kwargs,
     ):
         """
@@ -61,6 +62,7 @@ class Segment(object):
         self.volume_range = volume_range
         self.include_volume_level = include_volume_level
         self.duration_sig_digits = duration_sig_digits
+        self.tuning = tuning
 
     @property
     def phoneme(self):
@@ -86,7 +88,7 @@ class Segment(object):
         Translate a note name to a frequency.
         **TODO:** Add intra-note modulation.
         """
-        freq = midi_to_freq(note_to_midi(self.note))
+        freq = midi_to_freq(note_to_midi(self.note), tuning=self.tuning)
         return f"P {freq}:0"
 
     @property

@@ -53,7 +53,7 @@ def run(**kwargs):
     click.echo("-" * 79, err=True)
 
     # play/start sequences/tracks
-    if command in ["play", "start", "render"]:
+    if command in ["play", "start", "render", "render-text"]:
         track_configs = []
         for track, base_track_config in base_config.get("tracks", {}).items():
             # optionally skip tracks
@@ -84,16 +84,23 @@ def run(**kwargs):
                 track_options["start_count"] = 0
 
             # optionally render tracks
-            if command == "render":
+            if command in ["render", "render-text"]:
                 try:
                     os.makedirs(output_dir)
                 except FileExistsError:
                     pass
-                track_options["audio_output_file"] = os.path.join(
-                    output_dir,
-                    f"{seq}-{track}-{base_track_config['type']}.aiff",
-                )
+                base_file = f"{seq}-{track}-{base_track_config['type']}"
 
+                if command == "render":
+                    track_options["audio_output_file"] = os.path.join(
+                        output_dir,
+                        f"{base_file}.aiff",
+                    )
+                elif command == "render-text":
+                    track_options["output_file"] = os.path.join(
+                        output_dir,
+                        f"{base_file}.txt",
+                    )
             # construct track configs
             base_track_config["options"] = track_options
             track_configs.append((seq, track, ad, base_track_config, command))
@@ -183,6 +190,8 @@ def cli(context, **kwargs):
         stop: Stop tracks in the sequence.
 
         render: Writes out individual aiff/wav files for each track in the sequence.
+
+        render-text: Writes out say DSL files as text for each track in the sequence.
 
         echo: Pretty print the sequence config to the console.
 

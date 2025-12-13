@@ -354,6 +354,14 @@ segment_time_sig_opt = click.option(
     help="The time signature to use when calculating phoneme duration",
 )
 
+tuning_opt = click.option(
+    "-tu",
+    "--tuning",
+    default=None,
+    type=str,
+    help="The tuning system to use for frequency calculations (eg: 12_tet_edo). The full list of supported tunings come from asclpy and can be seen by running `asclpy list`",
+)
+
 """
 CLI options for controlling segment generation.
 """
@@ -363,6 +371,7 @@ segment_opts = group_options(
     segment_bpm_opt,
     segment_count_opt,
     segment_time_sig_opt,
+    tuning_opt,
 )
 
 
@@ -896,7 +905,7 @@ seq_config_overrides_opt = click.option(
 )
 seq_command_arg = click.argument(
     "command",
-    type=click.Choice(["play", "start", "stop", "render", "echo"]),
+    type=click.Choice(["play", "start", "stop", "render", "render-text", "echo"]),
     required=True,
 )
 
