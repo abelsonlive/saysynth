@@ -95,6 +95,14 @@ Play the note `D#2` randomizing the phoneme each segment by choosing from the `d
 sy note 'D#2' --randomize-phoneme 'Fred:drone' --randomize-segments 'phoneme'
 ```
 
+Play the note `A3` using the [Werckmeister III well temperament](https://en.wikipedia.org/wiki/Werckmeister_temperament):
+
+```bash
+sy note 'A3' --tuning 'well_temperament_werkmeister_iii'
+```
+
+<code><span class="rainbow-text">saysynth</span></code> supports 150+ historical and alternative tuning systems via the [`asclpy`](https://github.com/gltd/asclpy) library. Use `--tuning` with any tuning name from `asclpy list` to explore microtonality, just intonation, well temperaments, and equal divisions of the octave.
+
 You can see the full list of options for this command via `sy note --help`.
 
 
@@ -204,6 +212,7 @@ name: my-sequence          # The name of the sequence. You pass sequence names i
 globals:                   # Configurations shared between all tracks
   duration_bpm: 80         # The bpm to use when calculating each tracks duration
   duration_count: 128      # The beat count to use when calculating each tracks duration
+  tuning: 19_edo           # Optional: Use an alternative tuning system from asclpy (see `asclpy list`)
 tracks:                    # List of tracks / configurations
   chord1:                  # The name of the track. You can use track names to dynamically start/stop each track via the -t flag.
     type: chord            # The type of this track. Either chord, arp, note, or midi.
@@ -221,6 +230,7 @@ tracks:                    # List of tracks / configurations
       start_count: 4       # Delay the start of this track by a count of 4
       duration_count: 124  # Make the duration of this track shorter than the global setting by a count of 4
       note: F#3            # The note to synthesize.
+      tuning: just_c       # Optional: Override global tuning for this track only
 ```
 
 Where `globals` define options shared between all `tracks`, each of which have a `type` which corresponds to a <code><span class="rainbow-text">saysynth</span></code> command (`chord`, `midi`, `note`, and/or `arp`) and a set of `options`.
@@ -244,7 +254,7 @@ tracks:
 - `stop`: Stop one or more tracks currently playing from the sequence.
 - `echo`: Print the sequence to the console.
 - `render`: Render all tracks in the sequence as separate, monophonic audio-files.
-- `render-text`: Render all tracks in the sequence as text files containing say's DSL.
+- `render-text`: Render all tracks in the sequence as text files containing say's DSL (useful for debugging).
 
 Each of these subcommands accepts command line flags, as well. For instance, `--tracks` allows you to
 `play`, `start`, `stop`, or `render` only certain tracks in the sequence. Similarly `--audio-devices` allows

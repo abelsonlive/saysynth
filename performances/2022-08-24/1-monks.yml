@@ -8,6 +8,7 @@ globals:
     stereo: true
     exec: true
     voice: Fred
+    tuning: hicaz_detailed
 
 tracks:
 
