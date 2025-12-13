@@ -1,5 +1,9 @@
-from saysynth.cli.options import (expand_opt_name, format_opt_value,
-                                  log_configurations, shorten_opt_name)
+from saysynth.cli.options import (
+    expand_opt_name,
+    format_opt_value,
+    log_configurations,
+    shorten_opt_name,
+)
 
 
 def test_expand_opt_name_text():

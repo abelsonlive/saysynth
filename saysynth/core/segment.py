@@ -9,12 +9,17 @@ Segments are combined together throughout `saysynth` to create musical passages.
 <center><img src="/assets/img/cell.png"></img></center>
 
 """
+
 from typing import Tuple, Union
 
 from midi_utils import midi_to_freq, note_to_midi
 
-from ..constants import (SAY_EMPHASIS, SAY_PHONEME_SILENCE,
-                         SAY_SEGMENT_MAX_DURATION, SAY_VOLUME_RANGE)
+from ..constants import (
+    SAY_EMPHASIS,
+    SAY_PHONEME_SILENCE,
+    SAY_SEGMENT_MAX_DURATION,
+    SAY_VOLUME_RANGE,
+)
 from ..utils import rescale
 
 

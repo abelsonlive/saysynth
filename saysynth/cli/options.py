@@ -5,6 +5,7 @@ The `saysynth.cli.options` module includes shared `click.option` instances for u
 
 **NOTE**: The documentation for this module is not rendered properly by `pdoc`, so its best to  click "View Source" to scan its contents.
 """
+
 import types
 from collections import defaultdict
 from typing import Any, Dict, List, Union
@@ -14,13 +15,22 @@ import yaml
 from midi_utils.arp import STYLES
 from midi_utils.constants import CHORDS
 
-from saysynth.constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
-                                DEFAULT_BPM_TIME_SIG, SAY_ALL_PHONEMES,
-                                SAY_DATA_TYPES, SAY_EMPHASIS, SAY_ENDIANNESS,
-                                SAY_EXTRA_OPTION_DELIMITER,
-                                SAY_PHONEME_CLASSES, SAY_SEGMENT_MAX_DURATION,
-                                SAY_TUNED_VOICES, SAY_VOLUME_LEVEL_PER_NOTE,
-                                SAY_VOLUME_LEVEL_PER_SEGMENT, SAY_VOLUME_RANGE)
+from saysynth.constants import (
+    DEFAULT_BPM_TIME_BPM,
+    DEFAULT_BPM_TIME_COUNT,
+    DEFAULT_BPM_TIME_SIG,
+    SAY_ALL_PHONEMES,
+    SAY_DATA_TYPES,
+    SAY_EMPHASIS,
+    SAY_ENDIANNESS,
+    SAY_EXTRA_OPTION_DELIMITER,
+    SAY_PHONEME_CLASSES,
+    SAY_SEGMENT_MAX_DURATION,
+    SAY_TUNED_VOICES,
+    SAY_VOLUME_LEVEL_PER_NOTE,
+    SAY_VOLUME_LEVEL_PER_SEGMENT,
+    SAY_VOLUME_RANGE,
+)
 from saysynth.utils import random_track_name, update_dict
 
 
@@ -132,24 +142,18 @@ def get_unspecified_opts(
                 )
             else:
                 cli_opt_name = expand_opt_name(raw_cli_opt_name)
-                opts[cli_opt_name] = format_opt_value(
-                    cli_opt_name, raw_cli_opt_val
-                )
+                opts[cli_opt_name] = format_opt_value(cli_opt_name, raw_cli_opt_val)
     except IndexError:
         pass
     return opts
 
 
-def set_config_overrides_opt(
-    context: click.Context, **kwargs
-) -> Dict[str, Any]:
+def set_config_overrides_opt(context: click.Context, **kwargs) -> Dict[str, Any]:
     """
     Combine the config overrides option and additional, unspecified cli options
     """
     cli_config_overrides = get_unspecified_opts(context)
-    yaml_config_overrides = yaml.safe_load(
-        kwargs.get("config_overrides", "{}")
-    )
+    yaml_config_overrides = yaml.safe_load(kwargs.get("config_overrides", "{}"))
     kwargs["config_overrides"] = update_dict(
         cli_config_overrides, yaml_config_overrides
     )
@@ -248,9 +252,7 @@ randomize_octave_opt = click.option(
 """
 CLI options for controlling phonemes.
 """
-phoneme_opts = group_options(
-    phoneme_opt, randomize_phoneme_opt, randomize_octave_opt
-)
+phoneme_opts = group_options(phoneme_opt, randomize_phoneme_opt, randomize_octave_opt)
 
 
 # Start Options
@@ -940,9 +942,7 @@ def _build_option_set(locals) -> Dict[str, click.Parameter]:
 
         # also add lookup for short name flags
         short_cli_opt = [
-            o
-            for o in param.opts
-            if o.startswith("-") and not o.startswith("--")
+            o for o in param.opts if o.startswith("-") and not o.startswith("--")
         ]
         if not len(short_cli_opt):
             continue

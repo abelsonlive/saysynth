@@ -31,10 +31,10 @@ class SaySynthCLI(click.Group):
     def get_command(self, ctx, name):
         commands_folder = os.path.join(os.path.dirname(__file__), "commands")
         command_file = os.path.join(commands_folder, name + ".py")
-        
+
         if not os.path.exists(command_file):
             return None
-            
+
         try:
             ns = {}
             with open(command_file) as f:

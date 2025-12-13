@@ -1,5 +1,5 @@
 """
-Utilities for extracing phonemes and syllables from english text.
+Utilities for extracting phonemes and syllables from english text.
 """
 
 from functools import lru_cache
@@ -10,40 +10,42 @@ from g2p_en import G2p
 from nltk.corpus import cmudict
 from nltk.tokenize import word_tokenize
 
+from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
+
+
 # ensure NLTK resources are downloaded
 def _ensure_nltk_data():
     """Ensure NLTK data is downloaded only when needed."""
     try:
         # Check if cmudict is available
-        nltk.data.find('corpora/cmudict')
+        nltk.data.find("corpora/cmudict")
     except LookupError:
         nltk.download("cmudict", quiet=True)
-    
+
     try:
         # Check if new punkt_tab tokenizer is available
-        nltk.data.find('tokenizers/punkt_tab')
+        nltk.data.find("tokenizers/punkt_tab")
     except LookupError:
         try:
             nltk.download("punkt_tab", quiet=True)
-        except:
+        except Exception:
             # Fallback to older punkt if punkt_tab fails
             nltk.download("punkt", quiet=True)
-    
+
     try:
         # Check if new English POS tagger is available
-        nltk.data.find('taggers/averaged_perceptron_tagger_eng')
+        nltk.data.find("taggers/averaged_perceptron_tagger_eng")
     except LookupError:
         try:
             nltk.download("averaged_perceptron_tagger_eng", quiet=True)
-        except:
+        except Exception:
             # Fallback to older tagger if new one fails
             nltk.download("averaged_perceptron_tagger", quiet=True)
+
 
 # Download NLTK data on module import
 _ensure_nltk_data()
 
-
-from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
 
 G2P = None
 CMU = None
@@ -71,10 +73,7 @@ def word_to_say_phonemes(text: str) -> List[str]:
     Args:
         text: A text to extract phonemes from
     """
-    return [
-        G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "")
-        for p in word_to_g2p_phonemes(text)
-    ]
+    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
 
 
 @lru_cache(maxsize=1024)
@@ -90,10 +89,9 @@ def word_to_syllable_count(word: str) -> int:
     if not CMU:
         CMU = cmudict.dict()
     try:
-        return [
-            len(list(y for y in x if y[-1].isdigit()))
-            for x in CMU[word.lower()]
-        ][0]
+        return [len(list(y for y in x if y[-1].isdigit())) for x in CMU[word.lower()]][
+            0
+        ]
     except KeyError:
         # if word not found in cmudict
         # referred from stackoverflow.com/questions/14541303/count-the-number-of-syllables-in-a-word

@@ -1,6 +1,7 @@
 """
 Stop currently running `saysynth` processes by `sequences`, `tracks`, `audio_devices`, and/or `parent_pids`
 """
+
 import click
 
 from saysynth.cli.colors import blue, red, yellow

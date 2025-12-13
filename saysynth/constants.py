@@ -1,6 +1,7 @@
 """
 Constants for use throughout `saysynth`
 """
+
 import os
 
 SAY_EXECUTABLE = os.getenv("SAYSYNTH_SAY_EXECUTABLE", "/usr/bin/say")

@@ -8,8 +8,7 @@ from importlib import resources
 import click
 
 from saysynth.cli.commands.seq import run as run_sequence
-from saysynth.cli.options import (seq_command_arg, seq_opts,
-                                  set_config_overrides_opt)
+from saysynth.cli.options import seq_command_arg, seq_opts, set_config_overrides_opt
 
 # Use importlib.resources instead of pkg_resources
 try:
@@ -18,11 +17,10 @@ try:
 except AttributeError:
     # Fallback for older Python versions
     import pkg_resources
+
     DEMO_DIR = pkg_resources.resource_filename("saysynth", "cli/commands/demos/")
 DEMO_NAMES = {
-    f.split("/")[-1]
-    .split(".yml")[0][2:]
-    .strip(): f.split("/")[-1]
+    f.split("/")[-1].split(".yml")[0][2:].strip(): f.split("/")[-1]
     .split(".yml")[0]
     .split("-")[0]
     .strip()
@@ -33,9 +31,7 @@ DEMO_NAMES = {
 def run(**kwargs):
     name = kwargs.pop("name")
     num = DEMO_NAMES.get(name)
-    kwargs["base_config"] = open(
-        os.path.join(DEMO_DIR, f"{num}-{name}.yml"), "r"
-    )
+    kwargs["base_config"] = open(os.path.join(DEMO_DIR, f"{num}-{name}.yml"), "r")
     run_sequence(**kwargs)
 
 
@@ -46,9 +42,7 @@ def run(**kwargs):
     )
 )
 @seq_command_arg
-@click.argument(
-    "name", type=click.Choice(list(DEMO_NAMES.keys())), default=None
-)
+@click.argument("name", type=click.Choice(list(DEMO_NAMES.keys())), default=None)
 @seq_opts
 @click.pass_context
 def cli(context, **kwargs):

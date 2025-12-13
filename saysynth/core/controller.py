@@ -2,6 +2,7 @@
 Utilities for registering processes as files under `~/.saysynth/pid` so they can be dynamically stopped.
 <center><img src="/assets/img/spiral.png"></img></center>
 """
+
 import os
 import signal
 from pathlib import Path
@@ -56,7 +57,7 @@ def _list_pid_file_paths(
         parent_pid: An optional parent_pid to filter file paths by
     """
     return Path(SEQUENCE_PID_LOG).glob(
-        f'{seq or "*"}.{track or "*"}.{ad or "*"}.{parent_pid or "*"}'
+        f"{seq or '*'}.{track or '*'}.{ad or '*'}.{parent_pid or '*'}"
     )
 
 
@@ -241,11 +242,11 @@ def handle_cli_options(command, **kwargs) -> dict:
     Args:
         command: The name of the cli command (eg: `chord`)
     """
-    text = kwargs.get('text', None)
+    text = kwargs.get("text", None)
     # check for text as filepath.
     if text and os.path.exists(os.path.expanduser(text)):
-        with open(text, 'r') as f:
-            kwargs['text'] = f.read().strip()
+        with open(text, "r") as f:
+            kwargs["text"] = f.read().strip()
     parent_pid = os.getpid()
     track_name = random_track_name(command, **kwargs)
     add_parent_pid(track_name, command, kwargs.get("audio_device"), parent_pid)

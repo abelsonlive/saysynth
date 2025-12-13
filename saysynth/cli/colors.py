@@ -3,6 +3,7 @@ Helpers for adding colored log output to the CLI.
 <center><img src="/assets/img/spiral.png"></img></center>
 
 """
+
 from click import style
 
 

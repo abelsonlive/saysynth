@@ -7,11 +7,18 @@ import subprocess
 import warnings
 from typing import Any, Dict, List, Optional
 
-from ..constants import (SAY_BIG_ENDIAN_ONLY_FILE_FORMATS, SAY_COLORS,
-                         SAY_DATA_TYPES, SAY_DEFAULT_FLOAT_SAMPLE_SIZE,
-                         SAY_ENDIANNESS, SAY_EXECUTABLE, SAY_FILE_FORMATS,
-                         SAY_MAX_SAMPLE_RATE, SAY_SAMPLE_SIZES,
-                         SAY_VALID_FLOAT_SAMPLE_SIZES)
+from ..constants import (
+    SAY_BIG_ENDIAN_ONLY_FILE_FORMATS,
+    SAY_COLORS,
+    SAY_DATA_TYPES,
+    SAY_DEFAULT_FLOAT_SAMPLE_SIZE,
+    SAY_ENDIANNESS,
+    SAY_EXECUTABLE,
+    SAY_FILE_FORMATS,
+    SAY_MAX_SAMPLE_RATE,
+    SAY_SAMPLE_SIZES,
+    SAY_VALID_FLOAT_SAMPLE_SIZES,
+)
 from ..core import controller
 from ..utils import make_tempfile
 
@@ -36,7 +43,7 @@ def _gen_data_format_arg(
         )
     if sample_size not in SAY_SAMPLE_SIZES:
         raise ValueError(
-            f'Invalid `sample_size`. Choose from: {", ".join(SAY_SAMPLE_SIZES)}'
+            f"Invalid `sample_size`. Choose from: {', '.join(SAY_SAMPLE_SIZES)}"
         )
 
     # allow pass passing sample rate as small number (eg: 24 -> 24000)
@@ -49,9 +56,7 @@ def _gen_data_format_arg(
 
     # big endian-only formats:
     if file_format in SAY_BIG_ENDIAN_ONLY_FILE_FORMATS and file_format != "BE":
-        msg = (
-            f"file_format '{file_format}' only accepts and endianness of 'BE'"
-        )
+        msg = f"file_format '{file_format}' only accepts and endianness of 'BE'"
         warnings.warn(msg, SyntaxWarning)
         endianness = "BE"
 
@@ -69,17 +74,11 @@ def _gen_interactive_arg(text_color: str = "white", bg_color: str = "black"):
     Generate a string to pass to --interactive
     """
     if bg_color and not text_color:
-        text_color = (
-            "white"  # default text color if only background is supplied
-        )
+        text_color = "white"  # default text color if only background is supplied
     if text_color not in SAY_COLORS:
-        raise ValueError(
-            f'Invalid `text_color`, choose from: {", ".join(SAY_COLORS)}'
-        )
+        raise ValueError(f"Invalid `text_color`, choose from: {', '.join(SAY_COLORS)}")
     if bg_color not in SAY_COLORS:
-        raise ValueError(
-            f'Invalid `bg_color`, choose from: {", ".join(SAY_COLORS)}'
-        )
+        raise ValueError(f"Invalid `bg_color`, choose from: {', '.join(SAY_COLORS)}")
     return f"--interactive={text_color}/{bg_color}"
 
 

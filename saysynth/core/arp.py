@@ -1,6 +1,7 @@
 """The Arp class enables melodic speech synthesis by mapping input text or phonemes onto a configurable arpeggiator.
 <center><img src="/assets/img/cell.png"></img></center>
 """
+
 import random
 from functools import cached_property
 from typing import List, Optional, Union
@@ -162,9 +163,7 @@ class Arp(SayObject):
                 if len(phonemes) == 0:
                     # TODO: Fix this hack.
                     start_at_phoneme = 0
-                    phonemes = self.lyrics.get_phonemes(
-                        start_at=start_at_phoneme
-                    )
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
                 note_kwargs["phoneme"] = phonemes
             note = Note(**note_kwargs)
             last_note_length = note.n_segments

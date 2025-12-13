@@ -1,13 +1,23 @@
 """
 Synthesize an individual note.
 """
+
 import click
 from midi_utils import note_to_midi
 
-from saysynth.cli.options import (adsr_opts, duration_opts, log_configurations,
-                                  output_file_opt, phoneme_opts, say_opts,
-                                  segment_opts, start_opts, text_opt,
-                                  velocity_opts, volume_level_per_segment_opt)
+from saysynth.cli.options import (
+    adsr_opts,
+    duration_opts,
+    log_configurations,
+    output_file_opt,
+    phoneme_opts,
+    say_opts,
+    segment_opts,
+    start_opts,
+    text_opt,
+    velocity_opts,
+    volume_level_per_segment_opt,
+)
 from saysynth.core import Note, controller
 
 

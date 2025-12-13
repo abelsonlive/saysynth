@@ -2,6 +2,7 @@
 The Chord class creates a list of `Note` which can be played in parallel, producing polyphonic sounds.
 <center><img src="/assets/img/coffee.png"></img></center>
 """
+
 from typing import Any, Dict, List
 
 from midi_utils import midi_chord, note_to_midi
@@ -68,9 +69,7 @@ class Chord(object):
         """
         for note in self.notes:
             fn = ".".join(output_file.split(".")[:-1])
-            ext = (
-                "txt" if "." not in output_file else output_file.split(".")[-1]
-            )
+            ext = "txt" if "." not in output_file else output_file.split(".")[-1]
             note_output_file = f"{fn}-{note.note}.{ext}"
             with open(note_output_file, "w") as f:
                 f.write(note.to_say_text())

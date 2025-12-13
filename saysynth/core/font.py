@@ -2,6 +2,7 @@
 The Font class creates a list of `Notes` within a scale and writes them to separate files. This makes them easy to import into samplers or DAWs.
 <center><img src="/assets/img/sun-wavy.png"></img></center>
 """
+
 import os
 from typing import Union
 

@@ -13,8 +13,12 @@ import yaml
 
 from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.cli.commands import arp, chord, midi, note
-from saysynth.cli.options import (expand_opt_name, seq_command_arg, seq_opts,
-                                  set_config_overrides_opt)
+from saysynth.cli.options import (
+    expand_opt_name,
+    seq_command_arg,
+    seq_opts,
+    set_config_overrides_opt,
+)
 from saysynth.core import controller
 from saysynth.utils import calculate_total_duration
 
@@ -52,7 +56,6 @@ def run(**kwargs):
     if command in ["play", "start", "render"]:
         track_configs = []
         for track, base_track_config in base_config.get("tracks", {}).items():
-
             # optionally skip tracks
             if len(tracks) and track not in tracks:
                 continue
@@ -100,7 +103,6 @@ def run(**kwargs):
             continue
 
     if command == "stop":
-
         if len(audio_devices):
             for ad in audio_devices:
                 click.echo(
@@ -114,7 +116,7 @@ def run(**kwargs):
                 tracks = ["*"]
             for track in tracks:
                 click.echo(
-                    f"🛑 {red('stopping')} ➡️ {yellow('track')}: { blue(track)}",
+                    f"🛑 {red('stopping')} ➡️ {yellow('track')}: {blue(track)}",
                     err=True,
                 )
                 controller.stop_child_pids(seq, track)
@@ -139,7 +141,7 @@ def run_track_func(item):
 
     if type not in TRACK_FUNCS:
         raise ValueError(
-            f'Invalid track type: {type}. Choose from: {",".join(TRACK_FUNCS.keys())}'
+            f"Invalid track type: {type}. Choose from: {','.join(TRACK_FUNCS.keys())}"
         )
     colorfx = green
     if command == "stop":

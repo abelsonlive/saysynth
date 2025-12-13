@@ -3,6 +3,7 @@ The MidiTrack class enables the translation notes in
 a midi file into Apple's SpeechSynthesis DSL.
 <center><img src="/assets/img/sun-wavy.png"></img></center>
 """
+
 from typing import List, Optional, Union
 
 from ..constants import SAY_SEGMENT_SILENCE_DURATION
@@ -48,9 +49,7 @@ class MidiTrack(SayObject):
         self.start = start
         if not self.start:
             self.start = bpm_to_time(start_bpm, start_count, start_time_sig)
-        self.start_segment_count = (
-            int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
-        )
+        self.start_segment_count = int(self.start / SAY_SEGMENT_SILENCE_DURATION) + 1
         self._note_options = kwargs
         self._start_segments = []
         # text / lyrics
@@ -72,14 +71,10 @@ class MidiTrack(SayObject):
                 note_kwargs = {**self._note_options, **note}
                 # handle text / phoneme:
                 if self.lyrics:
-                    phonemes = self.lyrics.get_phonemes(
-                        start_at=start_at_phoneme
-                    )
+                    phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
                     if len(phonemes) == 0:
                         start_at_phoneme = 0
-                        phonemes = self.lyrics.get_phonemes(
-                            start_at=start_at_phoneme
-                        )
+                        phonemes = self.lyrics.get_phonemes(start_at=start_at_phoneme)
                     note_kwargs["phoneme"] = phonemes
                 note = Note(**note_kwargs)
                 last_note_length = note.n_segments
@@ -116,9 +111,9 @@ class MidiTrack(SayObject):
         if not self.start:
             return ""
         _start_segments = []
-        time_breaks = list(
-            frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10)
-        )[1:]
+        time_breaks = list(frange(0.0, self.start, SAY_SEGMENT_SILENCE_DURATION, 10))[
+            1:
+        ]
         for _, total_time in enumerate(time_breaks):
             _start_segments.append(
                 Segment(
@@ -128,15 +123,10 @@ class MidiTrack(SayObject):
                 )
             )
 
-        if (
-            total_time < self.start
-            and len(_start_segments) < self.start_segment_count
-        ):
+        if total_time < self.start and len(_start_segments) < self.start_segment_count:
             # add final silent step
             dur = self.start - total_time
-            _start_segments.append(
-                Segment(type="silence", velocity=0, duration=dur)
-            )
+            _start_segments.append(Segment(type="silence", velocity=0, duration=dur))
         return "\n".join(_start_segments)
 
     def to_text(self):

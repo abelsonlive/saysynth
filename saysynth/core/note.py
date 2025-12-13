@@ -3,15 +3,21 @@ The Note class creates a list of `Segment` with configurable
 duration, pitch, phonemes, and volume envelope.
 <center><img src="/assets/img/coffee.png"></img></center>
 """
+
 import copy
 import random
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from midi_utils import ADSR, midi_to_note, note_to_midi
 
-from ..constants import (SAY_ALL_PHONEMES, SAY_PHONEME_CLASSES,
-                         SAY_PHONEME_VOICE_CLASSES, SAY_SEGMENT_MAX_DURATION,
-                         SAY_SEGMENT_SILENCE_DURATION, SAY_TUNED_VOICES)
+from ..constants import (
+    SAY_ALL_PHONEMES,
+    SAY_PHONEME_CLASSES,
+    SAY_PHONEME_VOICE_CLASSES,
+    SAY_SEGMENT_MAX_DURATION,
+    SAY_SEGMENT_SILENCE_DURATION,
+    SAY_TUNED_VOICES,
+)
 from ..utils import bpm_to_time, frange
 from .base import SayObject
 from .lyrics import Lyrics
@@ -85,8 +91,8 @@ class Note(SayObject):
             randomize_phoneme: Randomize the phoneme for every note. "
                 If "all" is passed, all valid phonemes will be used.
                 Alternatively pass a list of phonemes (eg 'm,l,n') or a voice and style, eg: Fred:drone.
-                Valid voices include: {', '.join(SAY_TUNED_VOICES)}.
-                Valid styles include: {', '.join(SAY_PHONEME_CLASSES)}.
+                Valid voices include: {", ".join(SAY_TUNED_VOICES)}.
+                Valid styles include: {", ".join(SAY_PHONEME_CLASSES)}.
             randomize_velocity: Randomize a note's velocity by supplying a min and max midi velocity (eg: -rv [40, 120])
             randomize_octave: A list of octaves to randomly vary between.
                               You can weight certain octaves by providing them multiple times
@@ -129,9 +135,7 @@ class Note(SayObject):
         # duration
         self.duration = duration
         if not self.duration:
-            self.duration = bpm_to_time(
-                duration_bpm, duration_count, duration_time_sig
-            )
+            self.duration = bpm_to_time(duration_bpm, duration_count, duration_time_sig)
 
         # velocity
         self.velocity = velocity
@@ -144,15 +148,11 @@ class Note(SayObject):
             self.segment_duration = bpm_to_time(
                 segment_bpm, segment_count, segment_time_sig
             )
-        self.segment_duration = min(
-            SAY_SEGMENT_MAX_DURATION, self.segment_duration
-        )
+        self.segment_duration = min(SAY_SEGMENT_MAX_DURATION, self.segment_duration)
         self.segment_count = int(self.duration / self.segment_duration) + 1
 
         # adsr
-        self.adsr = ADSR(
-            attack, decay, sustain, release, samples=self.segment_count
-        )
+        self.adsr = ADSR(attack, decay, sustain, release, samples=self.segment_count)
 
         # randomization
         self.randomize_phoneme = randomize_phoneme
@@ -176,9 +176,7 @@ class Note(SayObject):
                     f"`style` must be one of: {', '.join(SAY_PHONEME_CLASSES)}"
                 )
         else:
-            return random.choice(
-                [c.strip() for c in self.randomize_phoneme.split(",")]
-            )
+            return random.choice([c.strip() for c in self.randomize_phoneme.split(",")])
 
     def _get_phoneme(self, index: int) -> str:
         # handle phoneme randomization
@@ -192,17 +190,13 @@ class Note(SayObject):
 
     def _get_note(self) -> int:
         if len(self.randomize_octave):
-            return (random.choice(self.randomize_octave) * 12) + note_to_midi(
-                self.note
-            )
+            return (random.choice(self.randomize_octave) * 12) + note_to_midi(self.note)
         return self.note
 
     def _get_velocity(self) -> int:
         if self.randomize_velocity:
             return random.choice(
-                range(
-                    self.randomize_velocity[0], self.randomize_velocity[1] + 1
-                )
+                range(self.randomize_velocity[0], self.randomize_velocity[1] + 1)
             )
         return self.velocity
 
@@ -212,7 +206,6 @@ class Note(SayObject):
         return opts
 
     def _randomize_segment(self, note, velocity):
-
         # optionally randomize every segment.
         if "octave" in self.randomize_segments and self.randomize_octave:
             note = self._get_note()
@@ -268,9 +261,7 @@ class Note(SayObject):
                 )
 
         # create multiple phonemes which add up to the phoneme_duration
-        segment_breaks = list(
-            frange(0.0, self.duration, self.segment_duration, 10)
-        )
+        segment_breaks = list(frange(0.0, self.duration, self.segment_duration, 10))
         total_time = 0
         index = 0
         for index, total_time in enumerate(segment_breaks[1:]):
@@ -283,7 +274,6 @@ class Note(SayObject):
             _segments.append(segment)
 
         if total_time < self.duration and len(_segments) < self.segment_count:
-
             # add final step
             _segments.append(
                 self._get_segment(

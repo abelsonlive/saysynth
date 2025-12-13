@@ -10,8 +10,11 @@ from typing import Any, Dict, List, Union
 
 from hashids import Hashids
 
-from .constants import (DEFAULT_BPM_TIME_BPM, DEFAULT_BPM_TIME_COUNT,
-                        DEFAULT_BPM_TIME_SIG)
+from .constants import (
+    DEFAULT_BPM_TIME_BPM,
+    DEFAULT_BPM_TIME_COUNT,
+    DEFAULT_BPM_TIME_SIG,
+)
 
 hashids = Hashids(salt="saysynth", min_length=3, alphabet="42069iacabplurwtf")
 
@@ -70,9 +73,7 @@ def bpm_to_time(
             numerator, denominator = count.split("/")
             count = float(numerator) / float(denominator)
     time_segments = time_sig.split("/")
-    return (
-        (60.00 / float(bpm)) * float(time_segments[0]) * float(count) * 1000.0
-    )
+    return (60.00 / float(bpm)) * float(time_segments[0]) * float(count) * 1000.0
 
 
 def rescale(

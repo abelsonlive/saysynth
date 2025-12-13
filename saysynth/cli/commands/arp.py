@@ -1,16 +1,27 @@
 """
 Synthesize an arpeggiated melody.
 """
+
 import click
 from midi_utils import note_to_midi
 
-from saysynth.cli.options import (adsr_opts, arp_opts, chord_opts,
-                                  duration_opts, log_configurations,
-                                  output_file_opt, phoneme_opts,
-                                  randomize_velocity_opt, say_opts,
-                                  segment_opts, start_opts, text_opt,
-                                  velocity_emphasis_opt, volume_level_opts,
-                                  volume_range_opt)
+from saysynth.cli.options import (
+    adsr_opts,
+    arp_opts,
+    chord_opts,
+    duration_opts,
+    log_configurations,
+    output_file_opt,
+    phoneme_opts,
+    randomize_velocity_opt,
+    say_opts,
+    segment_opts,
+    start_opts,
+    text_opt,
+    velocity_emphasis_opt,
+    volume_level_opts,
+    volume_range_opt,
+)
 from saysynth.core import Arp, controller
 
 

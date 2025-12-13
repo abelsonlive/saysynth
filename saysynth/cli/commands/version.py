@@ -1,6 +1,7 @@
 """
 Print the current version of `saysynth` to the console.
 """
+
 import click
 
 from saysynth.cli.colors import blue, green, red, yellow

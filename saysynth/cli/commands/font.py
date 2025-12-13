@@ -1,12 +1,20 @@
 """
 Given a scale and other parameters, generate a sound-font of each note as an .aiff or .wav file.
 """
+
 import click
 from midi_utils import ROOT_TO_MIDI, SCALES
 
-from saysynth.cli.options import (adsr_opts, duration_opts, phoneme_opts,
-                                  say_opts, segment_opts, text_opt,
-                                  velocity_opts, volume_level_opts)
+from saysynth.cli.options import (
+    adsr_opts,
+    duration_opts,
+    phoneme_opts,
+    say_opts,
+    segment_opts,
+    text_opt,
+    velocity_opts,
+    volume_level_opts,
+)
 from saysynth.core import Font
 
 

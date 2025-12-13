@@ -22,14 +22,8 @@ def test_note():
         volume_range=[0.1, 0.5],
         segment_count=1 / 32,
     )
-    assert (
-        note.segments[0].to_text()
-        == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0}"
-    )
-    assert (
-        note.segments[-1].to_text()
-        == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0}"
-    )
+    assert note.segments[0].to_text() == "[[ volm 0.1 ]] m {D 59.5238; P 523.25:0}"
+    assert note.segments[-1].to_text() == "[[ volm 0.108 ]] m {D 35.7143; P 523.25:0}"
 
 
 def test_lyrics():
@@ -45,16 +39,12 @@ def test_midi_file():
 
 
 def test_arp():
-
-    arp = Arp(
-        text="hello world", notes=[50, 55, 57, 69], loops=2, styles=["down"]
-    )
+    arp = Arp(text="hello world", notes=[50, 55, 57, 69], loops=2, styles=["down"])
     assert arp.notes[0].note == 69
     assert arp.n_notes == 16  # (1 for note on 1 for silence)
 
 
 def test_chord():
-
     chord = Chord(root="A3", chord_notes=[0, 3, 5, 6])
     assert chord.n_notes == 4
     assert chord.notes[0].name == "A3"
