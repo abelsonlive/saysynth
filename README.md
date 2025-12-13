@@ -244,6 +244,7 @@ tracks:
 - `stop`: Stop one or more tracks currently playing from the sequence.
 - `echo`: Print the sequence to the console.
 - `render`: Render all tracks in the sequence as separate, monophonic audio-files.
+- `render-text`: Render all tracks in the sequence as text files containing say's DSL.
 
 Each of these subcommands accepts command line flags, as well. For instance, `--tracks` allows you to
 `play`, `start`, `stop`, or `render` only certain tracks in the sequence. Similarly `--audio-devices` allows
