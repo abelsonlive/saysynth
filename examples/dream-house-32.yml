@@ -1,0 +1,168 @@
+---
+name: dream-house-32
+globals:
+    exec: true
+    voice: Fred
+    phoneme: [U]
+    duration: 30000
+
+tracks:
+    note_01:
+        type: note
+        options:
+            note: 28.0001
+
+    note_02:
+        type: note
+        options:
+            note: 28.875
+
+    note_03:
+        type: note
+        options:
+            note: 29.75
+
+    note_04:
+        type: note
+        options:
+            note: 30.375
+
+    note_05:
+        type: note
+        options:
+            note: 31.5
+
+    note_06:
+        type: note
+        options:
+            note: 31.75
+
+    note_07:
+        type: note
+        options:
+            note: 32.0001
+
+    note_08:
+        type: note
+        options:
+            note: 32.625
+
+    note_09:
+        type: note
+        options:
+            note: 33.25
+
+    note_10:
+        type: note
+        options:
+            note: 34.125
+
+    note_11:
+        type: note
+        options:
+            note: 34.875
+
+    note_12:
+        type: note
+        options:
+            note: 36.0001
+
+    note_13:
+        type: note
+        options:
+            note: 224.0001
+
+    note_14:
+        type: note
+        options:
+            note: 231.0001
+
+    note_15:
+        type: note
+        options:
+            note: 238.0001
+
+    note_16:
+        type: note
+        options:
+            note: 243.0001
+
+    note_17:
+        type: note
+        options:
+            note: 252.0001
+
+    note_18:
+        type: note
+        options:
+            note: 254.0001
+
+    note_19:
+        type: note
+        options:
+            note: 256.0001
+
+    note_20:
+        type: note
+        options:
+            note: 261.0001
+
+    note_21:
+        type: note
+        options:
+            note: 266.0001
+
+    note_22:
+        type: note
+        options:
+            note: 273.0001
+
+    note_23:
+        type: note
+        options:
+            note: 279.0001
+
+    note_24:
+        type: note
+        options:
+            note: 288.0001
+
+    note_25:
+        type: note
+        options:
+            note: 448.0001
+
+    note_26:
+        type: note
+        options:
+            note: 462.0001
+
+    note_27:
+        type: note
+        options:
+            note: 476.0001
+
+    note_28:
+        type: note
+        options:
+            note: 486.0001
+
+    note_29:
+        type: note
+        options:
+            note: 504.0001
+
+    note_30:
+        type: note
+        options:
+            note: 508.0001
+
+    note_31:
+        type: note
+        options:
+            note: 512.0001
+
+    note_32:
+        type: note
+        options:
+            note: 522.0001

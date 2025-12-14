@@ -66,7 +66,15 @@ def test_is_freq_with_float():
 
 
 def test_is_freq_with_int():
-    assert is_freq(440) is False
+    # MIDI range integers are not frequencies
+    assert is_freq(60) is False
+    assert is_freq(0) is False
+    assert is_freq(127) is False
+    # Integers outside MIDI range are frequencies
+    assert is_freq(440) is True
+    assert is_freq(224) is True
+    assert is_freq(-1) is True
+    assert is_freq(128) is True
 
 
 def test_is_freq_with_string_float():

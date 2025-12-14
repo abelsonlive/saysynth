@@ -22,9 +22,13 @@ hashids = Hashids(salt="saysynth", min_length=3, alphabet="42069iacabplurwtf")
 def is_freq(value: Any) -> bool:
     """
     Check whether a str/int/float is a frequency.
+    - Floats are always treated as frequencies
+    - Integers outside the MIDI range (0-127) are treated as frequencies
+    - Strings with decimals are treated as frequencies
     """
     if isinstance(value, int):
-        return False
+        # Treat integers outside MIDI range as frequencies
+        return value < 0 or value > 127
     if isinstance(value, float):
         return True
     if isinstance(value, str):
@@ -33,6 +37,7 @@ def is_freq(value: Any) -> bool:
             return False
         try:
             float(value)
+            # String with decimal is frequency
             return True
         except ValueError:
             return False
