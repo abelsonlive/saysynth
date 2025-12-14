@@ -21,7 +21,7 @@ from ..constants import (
     SAY_SEGMENT_MAX_DURATION,
     SAY_VOLUME_RANGE,
 )
-from ..utils import is_freq, rescale
+from ..utils import rescale
 
 
 class Segment(object):
@@ -32,6 +32,7 @@ class Segment(object):
         phoneme: str = "m",
         duration: Union[float, int] = SAY_SEGMENT_MAX_DURATION,
         type: str = "note",
+        freq: bool = False,
         emphasis: Tuple[int, int] = SAY_EMPHASIS,
         volume_range: Tuple[float, float] = SAY_VOLUME_RANGE,
         include_volume_level: bool = True,
@@ -42,11 +43,12 @@ class Segment(object):
         """
         An individual segment of speech in Apple's DSL
         Args:
-            note: The note to map to a frequency, eg "A3"
+            note: The note to map to a frequency, eg "A3", or a frequency in Hz if freq=True
             velocity: The midi velocity value to use for the segment (0-127).
             phoneme:  A valid combination of Phonemes documented in [Apple's Speech Synthesis guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1).
             duration: The duration of the segment in milliseconds.
             type: Either "note" or "silence"
+            freq: If True, treat the note argument as a frequency in Hz instead of a MIDI note or note name.
             emphasis: A level of emphasis to place on this segment (0,1, or 2)
             volume_range: A range between 0 and 127 representing the minimum and maximum velocity values to render.
             include_volume_level: Whether or not to the render the volume settings for this segment.
@@ -59,6 +61,7 @@ class Segment(object):
         self._emphasis = emphasis
         self.velocity = velocity
         self.note = note
+        self.freq = freq
         self.is_silence = type == "silence"
         self.volume_range = volume_range
         self.include_volume_level = include_volume_level
@@ -89,7 +92,7 @@ class Segment(object):
         Translate a note name to a frequency.
         **TODO:** Add intra-note modulation.
         """
-        if is_freq(self.note):
+        if self.freq:
             return f"P {self.note}:0"
         freq = midi_to_freq(note_to_midi(self.note), tuning=self.tuning)
         return f"P {freq}:0"

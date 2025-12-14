@@ -58,6 +58,7 @@ def test_note_with_frequency_float():
         velocity=127,
         duration=1000,
         segment_duration=1000,
+        freq=True,
     )
     assert note.note == 467.4
     assert note.name == "frequency"
@@ -71,7 +72,22 @@ def test_note_with_frequency_string():
         velocity=127,
         duration=1000,
         segment_duration=1000,
+        freq=True,
     )
     assert note.note == 440.0
     assert note.name == "frequency"
     assert "P 440.0:0" in note.segments[0].to_text()
+
+
+def test_note_with_frequency_integer():
+    note = Note(
+        note=224,
+        phoneme="m",
+        velocity=127,
+        duration=1000,
+        segment_duration=1000,
+        freq=True,
+    )
+    assert note.note == 224.0
+    assert note.name == "frequency"
+    assert "P 224.0:0" in note.segments[0].to_text()

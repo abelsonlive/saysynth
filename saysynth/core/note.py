@@ -18,7 +18,7 @@ from ..constants import (
     SAY_SEGMENT_SILENCE_DURATION,
     SAY_TUNED_VOICES,
 )
-from ..utils import bpm_to_time, frange, is_freq
+from ..utils import bpm_to_time, frange
 from .base import SayObject
 from .lyrics import Lyrics
 from .segment import Segment
@@ -30,6 +30,7 @@ class Note(SayObject):
         note: Union[int, str, float] = "A3",
         phoneme: List[str] = ["m"],
         text: Optional[str] = None,
+        freq: bool = False,
         # start position
         start: Optional[int] = 0,
         start_bpm: Optional[Union[float, int]] = 120,
@@ -64,9 +65,10 @@ class Note(SayObject):
         f"""
         Generate say text for a collection of phonemes with adsr, pitch modulation, and more.
         Args:
-            note: The note to play, eg "A3"
+            note: The note to play, eg "A3", or a frequency in Hz if freq=True
             phoneme: A valid combination of Phonemes documented in [Apple's Speech Synthesis guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/SpeechSynthesisProgrammingGuide/Phonemes/Phonemes.html#//apple_ref/doc/uid/TP40004365-CH9-SW1).
             text: The text to "sing". If provided, this will override phoneme.
+            freq: If True, treat the note argument as a frequency in Hz instead of a MIDI note or note name.
             start: The number of milliseconds of silence to add to the beginning of the track.
             start_bpm: A BPM to use when calculating the number of milliseconds of silence to add to the beginning of the track.
             start_count: A count to use when calculating the number of milliseconds of silence to add to the beginning of the track.
@@ -104,11 +106,12 @@ class Note(SayObject):
         """
 
         self.segment_options = segment_options
+        self.freq = freq
         root = segment_options.pop("root", None)
 
         if root or note:
             val = root or note
-            if is_freq(val):
+            if freq:
                 self.note = float(val)
                 self.name = "frequency"
             else:
@@ -235,6 +238,7 @@ class Note(SayObject):
             velocity=velocity * self.adsr.get_value(index),
             phoneme=self._get_phoneme(index),
             duration=duration or self.segment_duration,
+            freq=self.freq,
             include_volume_level=self.include_volume_level
             and index % self.volume_level_per_segment == 0,
             **self._get_segment_kwargs(**kwargs),

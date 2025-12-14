@@ -3,11 +3,11 @@ Synthesize an individual note.
 """
 
 import click
-from midi_utils import note_to_midi
 
 from saysynth.cli.options import (
     adsr_opts,
     duration_opts,
+    freq_opt,
     log_configurations,
     output_file_opt,
     phoneme_opts,
@@ -19,14 +19,6 @@ from saysynth.cli.options import (
     volume_level_per_segment_opt,
 )
 from saysynth.core import Note, controller
-from saysynth.utils import is_freq
-
-
-def note_or_freq_to_value(value):
-    """Convert note name, MIDI number, or frequency to appropriate type."""
-    if is_freq(value):
-        return float(value)
-    return note_to_midi(value)
 
 
 def run(**kwargs):
@@ -35,7 +27,8 @@ def run(**kwargs):
 
 
 @click.command()
-@click.argument("root", type=note_or_freq_to_value, default="A2")
+@click.argument("root", default="A2")
+@freq_opt
 @text_opt
 @start_opts
 @duration_opts

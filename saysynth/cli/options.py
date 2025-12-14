@@ -999,6 +999,14 @@ text_opt = click.option(
     help="Text to to use when selecting phonemes; the text to 'sing'. Can also be a path to a file containing text to sing.",
 )
 
+freq_opt = click.option(
+    "-f",
+    "--freq",
+    is_flag=True,
+    default=False,
+    help="Treat the note argument as a frequency in Hz instead of a MIDI note or note name.",
+)
+
 
 def _build_option_set(locals) -> Dict[str, click.Parameter]:
     """
