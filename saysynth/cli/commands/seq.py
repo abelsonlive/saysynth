@@ -34,6 +34,7 @@ def run_remote(**kwargs):
     # Extract remote configuration
     remote_server = kwargs.pop("remote_server", "")
     remote_workspace = kwargs.pop("remote_workspace", "")
+    remote_command_prefix = kwargs.pop("remote_command_prefix", "uv run")
     keep_temp = kwargs.pop("keep_temp", False)
     effects = kwargs.pop("effects", None)
     vst_path = kwargs.pop("vst_path", None)
@@ -90,7 +91,7 @@ def run_remote(**kwargs):
         # even if command is "play" or "start", since we'll play locally
         render_command = "render" if command in ["play", "start", "render"] else command
         remote_command = (
-            f"~/.local/bin/uv run sy seq {render_command} {remote_config_path}"
+            f"{remote_command_prefix} sy seq {render_command} {remote_config_path}"
         )
         remote_command += f" --output-dir {remote_temp_dir}"
 
@@ -205,6 +206,7 @@ def run(**kwargs):
     # Remove remote-related kwargs that we don't need for local execution
     kwargs.pop("remote_server", None)
     kwargs.pop("remote_workspace", None)
+    kwargs.pop("remote_command_prefix", None)
     kwargs.pop("keep_temp", None)
 
     if config_path:

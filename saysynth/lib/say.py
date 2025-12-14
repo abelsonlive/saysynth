@@ -4,7 +4,6 @@ A Python-wrapper for Apple's [`say`](https://ss64.com/osx/say.html) command.
 
 import os
 import subprocess
-import warnings
 from typing import Any, Dict, List, Optional
 
 from ..constants import (
@@ -56,14 +55,10 @@ def _gen_data_format_arg(
 
     # big endian-only formats:
     if file_format in SAY_BIG_ENDIAN_ONLY_FILE_FORMATS and file_format != "BE":
-        msg = f"file_format '{file_format}' only accepts and endianness of 'BE'"
-        warnings.warn(msg, SyntaxWarning)
         endianness = "BE"
 
     # check sample size by data_type
     if data_type == "F" and sample_size not in SAY_VALID_FLOAT_SAMPLE_SIZES:
-        msg = f"data_type 'F' only accepts sample_sizes of '32' and '64', setting '{sample_size}' to '{SAY_DEFAULT_FLOAT_SAMPLE_SIZE}'"
-        warnings.warn(msg, SyntaxWarning)
         sample_size = SAY_DEFAULT_FLOAT_SAMPLE_SIZE
 
     return f"{endianness}{data_type}{sample_size}@{int(sample_rate)}"

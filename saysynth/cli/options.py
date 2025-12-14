@@ -926,6 +926,13 @@ remote_workspace_opt = click.option(
     help="Remote workspace path (from SAYSYNTH_REMOTE_WORKSPACE env var).",
 )
 
+remote_command_prefix_opt = click.option(
+    "--remote-command-prefix",
+    type=str,
+    default=lambda: os.environ.get("SAYSYNTH_REMOTE_COMMAND_PREFIX", "uv run"),
+    help="Command prefix for remote execution (from SAYSYNTH_REMOTE_COMMAND_PREFIX env var, default: 'uv run').",
+)
+
 keep_temp_opt = click.option(
     "--keep-temp",
     is_flag=True,
@@ -975,6 +982,7 @@ seq_opts = group_options(
     remote_opt,
     remote_server_opt,
     remote_workspace_opt,
+    remote_command_prefix_opt,
     keep_temp_opt,
     vst_path_opt,
     effects_opt,

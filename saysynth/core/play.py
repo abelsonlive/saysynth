@@ -92,7 +92,7 @@ class Player:
                 self.sample_rates.append(samplerate)
                 click.echo(
                     f"   ✓ {blue(os.path.basename(file_path))} "
-                    f"({yellow(f'{len(data)/samplerate:.2f}s')} @ {yellow(f'{samplerate}Hz')})",
+                    f"({yellow(f'{len(data) / samplerate:.2f}s')} @ {yellow(f'{samplerate}Hz')})",
                     err=True,
                 )
             except Exception as e:
