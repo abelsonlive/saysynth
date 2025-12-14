@@ -198,7 +198,14 @@ class Note(SayObject):
 
     def _get_note(self) -> int:
         if len(self.randomize_octave):
-            return (random.choice(self.randomize_octave) * 12) + note_to_midi(self.note)
+            oct = random.choice(self.randomize_octave)
+            if self.freq:
+                if oct == 0:
+                    return self.note
+                elif oct < 0:
+                    return self.note / (abs(oct) * 2)
+                return self.note * oct * 2
+            return (oct * 12) + note_to_midi(self.note)
         return self.note
 
     def _get_velocity(self) -> int:
