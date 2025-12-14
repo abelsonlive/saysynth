@@ -14,19 +14,20 @@ from typing import Tuple, Union
 
 from midi_utils import midi_to_freq, note_to_midi
 
+
 from ..constants import (
     SAY_EMPHASIS,
     SAY_PHONEME_SILENCE,
     SAY_SEGMENT_MAX_DURATION,
     SAY_VOLUME_RANGE,
 )
-from ..utils import rescale
+from ..utils import is_freq, rescale
 
 
 class Segment(object):
     def __init__(
         self,
-        note: Union[int, str],
+        note: Union[int, str, float],
         velocity: int = 127,
         phoneme: str = "m",
         duration: Union[float, int] = SAY_SEGMENT_MAX_DURATION,
@@ -88,6 +89,8 @@ class Segment(object):
         Translate a note name to a frequency.
         **TODO:** Add intra-note modulation.
         """
+        if is_freq(self.note):
+            return f"P {self.note}:0"
         freq = midi_to_freq(note_to_midi(self.note), tuning=self.tuning)
         return f"P {freq}:0"
 

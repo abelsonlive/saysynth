@@ -19,6 +19,26 @@ from .constants import (
 hashids = Hashids(salt="saysynth", min_length=3, alphabet="42069iacabplurwtf")
 
 
+def is_freq(value: Any) -> bool:
+    """
+    Check whether a str/int/float is a frequency.
+    """
+    if isinstance(value, int):
+        return False
+    if isinstance(value, float):
+        return True
+    if isinstance(value, str):
+        # test if string has only integers and one '.'
+        if value.count(".") != 1:
+            return False
+        try:
+            float(value)
+            return True
+        except ValueError:
+            return False
+    return False
+
+
 def frange(start: float, stop: float, by: float, sig_digits: int = 5):
     """
     Generate a range of float values.

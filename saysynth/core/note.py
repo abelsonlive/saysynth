@@ -18,7 +18,7 @@ from ..constants import (
     SAY_SEGMENT_SILENCE_DURATION,
     SAY_TUNED_VOICES,
 )
-from ..utils import bpm_to_time, frange
+from ..utils import bpm_to_time, frange, is_freq
 from .base import SayObject
 from .lyrics import Lyrics
 from .segment import Segment
@@ -27,7 +27,7 @@ from .segment import Segment
 class Note(SayObject):
     def __init__(
         self,
-        note: Union[int, str] = "A3",
+        note: Union[int, str, float] = "A3",
         phoneme: List[str] = ["m"],
         text: Optional[str] = None,
         # start position
@@ -107,8 +107,13 @@ class Note(SayObject):
         root = segment_options.pop("root", None)
 
         if root or note:
-            self.note = note_to_midi(root or note)  # root == note
-            self.name = midi_to_note(self.note)
+            val = root or note
+            if is_freq(val):
+                self.note = float(val)
+                self.name = "frequency"
+            else:
+                self.note = note_to_midi(root or note)  # root == note
+                self.name = midi_to_note(self.note)
         else:
             self.note = 0
             self.name = "silence"

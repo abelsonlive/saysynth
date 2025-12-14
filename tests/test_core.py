@@ -49,3 +49,29 @@ def test_chord():
     assert chord.n_notes == 4
     assert chord.notes[0].name == "A3"
     assert chord.notes[-1].name == "EB4"
+
+
+def test_note_with_frequency_float():
+    note = Note(
+        note=467.4,
+        phoneme="m",
+        velocity=127,
+        duration=1000,
+        segment_duration=1000,
+    )
+    assert note.note == 467.4
+    assert note.name == "frequency"
+    assert "P 467.4:0" in note.segments[0].to_text()
+
+
+def test_note_with_frequency_string():
+    note = Note(
+        note="440.0",
+        phoneme="m",
+        velocity=127,
+        duration=1000,
+        segment_duration=1000,
+    )
+    assert note.note == 440.0
+    assert note.name == "frequency"
+    assert "P 440.0:0" in note.segments[0].to_text()

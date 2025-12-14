@@ -1,4 +1,9 @@
-from saysynth.utils import bpm_to_time, calculate_total_duration, random_track_name
+from saysynth.utils import (
+    bpm_to_time,
+    calculate_total_duration,
+    is_freq,
+    random_track_name,
+)
 
 
 def test_bpm_to_time_str_count():
@@ -54,3 +59,29 @@ def test_random_track_name():
     track, hash = random_track_name("test", foo="123").split("-")
     assert track == "test"
     assert len(hash) > 3
+
+
+def test_is_freq_with_float():
+    assert is_freq(440.0) is True
+
+
+def test_is_freq_with_int():
+    assert is_freq(440) is False
+
+
+def test_is_freq_with_string_float():
+    assert is_freq("440.0") is True
+    assert is_freq("467.4") is True
+
+
+def test_is_freq_with_string_int():
+    assert is_freq("440") is False
+
+
+def test_is_freq_with_invalid_string():
+    assert is_freq("A4") is False
+    assert is_freq("invalid") is False
+
+
+def test_is_freq_with_multiple_decimals():
+    assert is_freq("440.0.5") is False
