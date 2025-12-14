@@ -11,3 +11,4 @@ __pycache__
 public/
 demo-stems/
 .env
+.ruff_cache
