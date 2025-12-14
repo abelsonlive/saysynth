@@ -3,9 +3,18 @@ Constants for use throughout `saysynth`
 """
 
 import os
+import dotenv
+
+dotenv.load_dotenv()
 
 SAY_EXECUTABLE = os.getenv("SAYSYNTH_SAY_EXECUTABLE", "/usr/bin/say")
 """The path to where the `say` command exists."""
+
+SAY_REMOTE_SERVER = os.getenv("SAYSYNTH_REMOTE_SERVER")
+"""
+The remote server address where a working version of saysynth is installed.
+For use with `sy seq play-remote`
+"""
 
 SAY_FILE_FORMATS = ["wav", "aiff"]
 """Valid output file formats."""

@@ -1,0 +1,16 @@
+---
+name: remote-test
+globals:
+    duration_bpm: 120
+    rate: 160
+    stereo: true
+    voice: Fred
+    tuning: hicaz_detailed
+
+tracks:
+    test_note:
+        type: note
+        options:
+            note: B2
+            duration_count: 2
+            text: test remote

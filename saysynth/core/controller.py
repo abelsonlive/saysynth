@@ -139,7 +139,7 @@ def rm_child_pid(child_pid: int, parent_pid: int) -> None:
     Remove a child pid from a parent_pid.
 
     Args:
-        child_pid: The child process to dergisister from the parent.
+        child_pid: The child process to de-register from the parent.
         parent_pid: The parent pid.
     """
     paths = _list_pid_file_paths(parent_pid=parent_pid)

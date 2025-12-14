@@ -3,7 +3,9 @@ Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks via yaml configu
 """
 
 import copy
+import json
 import os
+import time
 from argparse import ArgumentError
 from multiprocessing.pool import ThreadPool as Pool
 from typing import Dict
@@ -20,16 +22,191 @@ from saysynth.cli.options import (
     set_config_overrides_opt,
 )
 from saysynth.core import controller
+from saysynth.core.play import play_files
+from saysynth.lib import remote
 from saysynth.utils import calculate_total_duration
 
 
+def run_remote(**kwargs):
+    """
+    Execute sequence rendering on a remote server and play back locally.
+    """
+    # Extract remote configuration
+    remote_server = kwargs.pop("remote_server", "")
+    remote_workspace = kwargs.pop("remote_workspace", "")
+    keep_temp = kwargs.pop("keep_temp", False)
+    effects = kwargs.pop("effects", None)
+    vst_path = kwargs.pop("vst_path", None)
+    command = kwargs.get("command")
+    config_path = kwargs.get("base_config")
+
+    if not remote_server:
+        raise click.ClickException(
+            "Remote server not specified. Set SAYSYNTH_REMOTE_SERVER environment variable "
+            "or use --remote-server option."
+        )
+
+    if not remote_workspace:
+        raise click.ClickException(
+            "Remote workspace not specified. Set SAYSYNTH_REMOTE_WORKSPACE environment variable "
+            "or use --remote-workspace option."
+        )
+
+    if not config_path:
+        raise click.ClickException("Config file required for remote execution")
+
+    # Create local temp directory for downloaded files
+    local_temp_dir = remote.create_temp_dir()
+
+    # Generate unique remote temp directory name
+    remote_temp_name = f"saysynth_remote_{int(time.time())}"
+    remote_temp_dir = f"/tmp/{remote_temp_name}"
+
+    # Get control path and setup SSH connection
+    control_path = remote.get_control_path(remote_server)
+
+    try:
+        # Setup SSH ControlMaster
+        remote.setup_ssh_control(remote_server, control_path)
+
+        # Create remote temp directory
+        returncode, stdout, stderr = remote.execute_remote(
+            f"mkdir -p {remote_temp_dir}", remote_server, control_path
+        )
+
+        if returncode != 0:
+            raise remote.RemoteExecutionError(
+                f"Failed to create remote temp directory: {stderr}"
+            )
+
+        # Upload config file to remote
+        config_filename = os.path.basename(config_path.name)
+        remote_config_path = f"{remote_temp_dir}/{config_filename}"
+        remote.upload_file(
+            config_path.name, remote_config_path, remote_server, control_path
+        )
+
+        # Build remote command - always use "render" for remote execution
+        # even if command is "play" or "start", since we'll play locally
+        render_command = "render" if command in ["play", "start", "render"] else command
+        remote_command = (
+            f"~/.local/bin/uv run sy seq {render_command} {remote_config_path}"
+        )
+        remote_command += f" --output-dir {remote_temp_dir}"
+
+        # Add any track/device filters
+        tracks = kwargs.get("tracks")
+        if tracks:
+            for track in tracks:
+                remote_command += f" --tracks {track}"
+
+        audio_devices = kwargs.get("audio_devices")
+        if audio_devices:
+            for ad in audio_devices:
+                remote_command += f" --audio-devices {ad}"
+
+        # Execute remote render
+        click.echo(f"🖥️  {green('rendering')} on {blue(remote_server)}...", err=True)
+        returncode, stdout, stderr = remote.execute_remote(
+            remote_command, remote_server, control_path, cwd=remote_workspace
+        )
+
+        if returncode != 0:
+            click.echo(f"❌ {red('Remote render failed')}:", err=True)
+            click.echo(stderr, err=True)
+            raise remote.RemoteExecutionError(
+                f"Remote render failed with code {returncode}"
+            )
+
+        # Show remote output
+        if stdout:
+            click.echo(stdout, err=False)
+
+        # Download rendered files
+        downloaded_files = remote.download_files(
+            remote_temp_dir, local_temp_dir, remote_server, control_path
+        )
+
+        if not downloaded_files:
+            raise remote.RemoteExecutionError("No files were rendered remotely")
+
+        # Filter for audio files only (skip text files)
+        audio_files = [
+            f for f in downloaded_files if f.endswith((".aiff", ".wav", ".aif"))
+        ]
+
+        if not audio_files:
+            click.echo(
+                f"⚠️  {yellow('No audio files to play')} (use render-text for text output)",
+                err=True,
+            )
+            return
+
+        # Play the downloaded files locally using Player
+        click.echo(f"🎵 {green('playing')} locally...", err=True)
+
+        # Load config to get sequence name
+        with open(config_path.name, "r") as f:
+            config = yaml.safe_load(f)
+            seq_name = config.get("name", "remote-seq")
+
+        # Parse effects configuration
+        effects_config = None
+        if effects:
+            try:
+                effects_config = json.loads(effects)
+                if not isinstance(effects_config, list):
+                    effects_config = [effects_config]
+            except json.JSONDecodeError:
+                try:
+                    effects_config = yaml.safe_load(effects)
+                    if not isinstance(effects_config, list):
+                        effects_config = [effects_config]
+                except yaml.YAMLError as e:
+                    click.echo(
+                        f"⚠️  {yellow('Warning')}: Failed to parse effects config: {e}",
+                        err=True,
+                    )
+
+        play_files(
+            file_paths=audio_files,
+            seq_name=seq_name,
+            track_name="remote",
+            keep_temp=keep_temp,
+            wait=False,
+            temp_dirs=[local_temp_dir],
+            effects_config=effects_config,
+            vst_paths=list(vst_path) if vst_path else None,
+        )
+
+    finally:
+        # Cleanup remote files
+        remote.cleanup_remote_files(remote_temp_dir, remote_server, control_path)
+
+        # Cleanup SSH connection
+        remote.cleanup_ssh_control(control_path, remote_server)
+
+
 def run(**kwargs):
+    # Check if this is a remote execution request
+    is_remote = kwargs.pop("remote", False)
+
+    if is_remote:
+        # Handle remote execution
+        return run_remote(**kwargs)
+
     controller.ensure_pid_log()
 
     # process configurations
     config_path = kwargs.pop("base_config")
     command = kwargs.pop("command")
     output_dir = kwargs.pop("output_dir", "./")
+
+    # Remove remote-related kwargs that we don't need for local execution
+    kwargs.pop("remote_server", None)
+    kwargs.pop("remote_workspace", None)
+    kwargs.pop("keep_temp", None)
+
     if config_path:
         # print config
         if command == "echo":

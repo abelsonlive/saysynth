@@ -6,6 +6,7 @@ The `saysynth.cli.options` module includes shared `click.option` instances for u
 **NOTE**: The documentation for this module is not rendered properly by `pdoc`, so its best to  click "View Source" to scan its contents.
 """
 
+import os
 import types
 from collections import defaultdict
 from typing import Any, Dict, List, Union
@@ -903,6 +904,60 @@ seq_config_overrides_opt = click.option(
     take precedence over any extra CLI arguments.
     """,
 )
+
+remote_opt = click.option(
+    "--remote",
+    is_flag=True,
+    default=False,
+    help="Execute the sequence rendering on a remote server and play back locally.",
+)
+
+remote_server_opt = click.option(
+    "--remote-server",
+    type=str,
+    default=lambda: os.environ.get("SAYSYNTH_REMOTE_SERVER", ""),
+    help="Remote server hostname (from SAYSYNTH_REMOTE_SERVER env var).",
+)
+
+remote_workspace_opt = click.option(
+    "--remote-workspace",
+    type=str,
+    default=lambda: os.environ.get("SAYSYNTH_REMOTE_WORKSPACE", ""),
+    help="Remote workspace path (from SAYSYNTH_REMOTE_WORKSPACE env var).",
+)
+
+keep_temp_opt = click.option(
+    "--keep-temp",
+    is_flag=True,
+    default=False,
+    help="Keep temporary files after playback for debugging.",
+)
+
+vst_path_opt = click.option(
+    "--vst-path",
+    type=str,
+    multiple=True,
+    default=lambda: [
+        p
+        for p in os.environ.get(
+            "SAYSYNTH_VST_PATH",
+            "/Library/Audio/Plug-Ins/VST3:/Library/Audio/Plug-Ins/VST",
+        ).split(":")
+        if p
+    ],
+    help="Directories to search for VST plugins (from SAYSYNTH_VST_PATH env var, supports wildcards).",
+)
+
+effects_opt = click.option(
+    "--effects",
+    type=str,
+    default=None,
+    help="""
+    Effects configuration as JSON/YAML string. Example: 
+    --effects '[{"type": "reverb", "params": {"room_size": 0.8}, "dry_wet": 0.5}]'
+    """,
+)
+
 seq_command_arg = click.argument(
     "command",
     type=click.Choice(["play", "start", "stop", "render", "render-text", "echo"]),
@@ -917,6 +972,12 @@ seq_opts = group_options(
     seq_audio_devices_opt,
     seq_output_dir_opt,
     seq_config_overrides_opt,
+    remote_opt,
+    remote_server_opt,
+    remote_workspace_opt,
+    keep_temp_opt,
+    vst_path_opt,
+    effects_opt,
 )
 
 """
