@@ -4,6 +4,7 @@ Play a sequence of `chord`, `midi`, `note`, and/or `arp` tracks via yaml configu
 
 import copy
 import json
+import multiprocessing
 import os
 import time
 from argparse import ArgumentError
@@ -284,8 +285,19 @@ def run(**kwargs):
             base_track_config["options"] = track_options
             track_configs.append((seq, track, ad, base_track_config, command))
 
-        # run everything
-        for _ in Pool(len(track_configs)).imap(run_track_func, track_configs):
+        # run everything with intelligent concurrency limiting
+        # Limit to CPU count or number of tracks, whichever is smaller
+        cpu_count = multiprocessing.cpu_count()
+        # Use at most 75% of CPUs to leave room for system processes
+        max_workers = max(1, int(cpu_count * 0.75))
+        num_workers = min(max_workers, len(track_configs))
+
+        click.echo(
+            f"🔄 {green('processing')} {blue(len(track_configs))} tracks with {blue(num_workers)} workers",
+            err=True,
+        )
+
+        for _ in Pool(num_workers).imap(run_track_func, track_configs):
             continue
 
     if command == "stop":

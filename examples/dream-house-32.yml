@@ -3,7 +3,7 @@ name: dream-house-32
 globals:
     exec: true
     voice: Fred
-    phoneme: UW
+    text: poop
     duration: 30000
     freq: true
 
@@ -11,7 +11,7 @@ tracks:
     note_01:
         type: note
         options:
-            note: 28.02
+            note: 28.00
             segment_duration: 2000
 
     note_02:
