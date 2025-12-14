@@ -3,166 +3,199 @@ name: dream-house-32
 globals:
     exec: true
     voice: Fred
-    phoneme: U
-    duration: 30000
+    phoneme: UW
+    duration: 60000
+    freq: true
 
 tracks:
     note_01:
         type: note
         options:
-            note: 28.0
+            note: 28.00
+            segment_duration: 2000
 
     note_02:
         type: note
         options:
             note: 28.875
+            segment_duration: 1950
 
     note_03:
         type: note
         options:
             note: 29.75
+            segment_duration: 1900
 
     note_04:
         type: note
         options:
             note: 30.375
+            segment_duration: 1850
 
     note_05:
         type: note
         options:
             note: 31.5
+            segment_duration: 1800
 
     note_06:
         type: note
         options:
             note: 31.75
+            segment_duration: 1750
 
     note_07:
         type: note
         options:
-            note: 32.0
+            note: 32
+            segment_duration: 1700
 
     note_08:
         type: note
         options:
             note: 32.625
+            segment_duration: 1650
 
     note_09:
         type: note
         options:
             note: 33.25
+            segment_duration: 1600
 
     note_10:
         type: note
         options:
             note: 34.125
+            segment_duration: 1550
 
     note_11:
         type: note
         options:
             note: 34.875
+            segment_duration: 1500
 
     note_12:
         type: note
         options:
-            note: 36.0
+            note: 36
+            segment_duration: 1450
 
     note_13:
         type: note
         options:
-            note: 224.0
+            note: 224
+            segment_duration: 600
 
     note_14:
         type: note
         options:
-            note: 231.0
+            note: 231
+            segment_duration: 580
 
     note_15:
         type: note
         options:
-            note: 238.0
+            note: 238
+            segment_duration: 560
 
     note_16:
         type: note
         options:
-            note: 243.0
+            note: 243
+            segment_duration: 540
 
     note_17:
         type: note
         options:
-            note: 252.0
+            note: 252
+            segment_duration: 520
 
     note_18:
         type: note
         options:
-            note: 254.0
+            note: 254
+            segment_duration: 500
 
     note_19:
         type: note
         options:
-            note: 256.0
+            note: 256
+            segment_duration: 480
 
     note_20:
         type: note
         options:
-            note: 261.0
+            note: 261
+            segment_duration: 460
 
     note_21:
         type: note
         options:
-            note: 266.0
+            note: 266
+            segment_duration: 440
 
     note_22:
         type: note
         options:
-            note: 273.0
+            note: 273
+            segment_duration: 420
 
     note_23:
         type: note
         options:
-            note: 279.0
+            note: 279
+            segment_duration: 400
 
     note_24:
         type: note
         options:
-            note: 288.0
+            note: 288
+            segment_duration: 380
 
     note_25:
         type: note
         options:
-            note: 448.0
+            note: 448
+            segment_duration: 300
 
     note_26:
         type: note
         options:
-            note: 462.0
+            note: 462
+            segment_duration: 285
 
     note_27:
         type: note
         options:
-            note: 476.0
+            note: 476
+            segment_duration: 270
 
     note_28:
         type: note
         options:
-            note: 486.0
+            note: 486
+            segment_duration: 255
 
     note_29:
         type: note
         options:
-            note: 504.0
+            note: 504
+            segment_duration: 240
 
     note_30:
         type: note
         options:
-            note: 508.0
+            note: 508
+            segment_duration: 225
 
     note_31:
         type: note
         options:
-            note: 512.0
+            note: 512
+            segment_duration: 210
 
     note_32:
         type: note
         options:
-            note: 522.0
+            note: 522
+            segment_duration: 200

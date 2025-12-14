@@ -19,31 +19,6 @@ from .constants import (
 hashids = Hashids(salt="saysynth", min_length=3, alphabet="42069iacabplurwtf")
 
 
-def is_freq(value: Any) -> bool:
-    """
-    Check whether a str/int/float is a frequency.
-    - Floats are always treated as frequencies
-    - Integers outside the MIDI range (0-127) are treated as frequencies
-    - Strings with decimals are treated as frequencies
-    """
-    if isinstance(value, int):
-        # Treat integers outside MIDI range as frequencies
-        return value < 0 or value > 127
-    if isinstance(value, float):
-        return True
-    if isinstance(value, str):
-        # test if string has only integers and one '.'
-        if value.count(".") != 1:
-            return False
-        try:
-            float(value)
-            # String with decimal is frequency
-            return True
-        except ValueError:
-            return False
-    return False
-
-
 def frange(start: float, stop: float, by: float, sig_digits: int = 5):
     """
     Generate a range of float values.
