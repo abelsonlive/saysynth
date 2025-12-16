@@ -285,6 +285,9 @@ SAY_PHONEME_VOICE_CLASSES = {
 SAY_PHONEME_SILENCE = "%"
 """ This is the sound of silence """
 
+SAY_PHONEME_BREATH = "@"
+""" Breath intake sound in say """
+
 G2P_PHONEMES_TO_SAY_PHONEMES = {
     "AA0": "AA",
     "AA1": "1AA",

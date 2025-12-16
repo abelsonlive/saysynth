@@ -10,7 +10,7 @@ from g2p_en import G2p
 from nltk.corpus import cmudict
 from nltk.tokenize import word_tokenize
 
-from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES
+from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES, SAY_PHONEME_BREATH
 
 
 # ensure NLTK resources are downloaded
@@ -66,14 +66,16 @@ def word_to_g2p_phonemes(text: str) -> List[str]:
     return G2P(text)
 
 
-def word_to_say_phonemes(text: str) -> List[str]:
+def word_to_say_phonemes(word: str) -> List[str]:
     """
-    Extract Apple SpeechSynthesis phonemes from a text.
+    Extract Apple SpeechSynthesis phonemes from a word.
 
     Args:
-        text: A text to extract phonemes from
+        word: A word to extract phonemes from
     """
-    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(text)]
+    if word == SAY_PHONEME_BREATH:
+        return [SAY_PHONEME_BREATH]
+    return [G2P_PHONEMES_TO_SAY_PHONEMES.get(p, "") for p in word_to_g2p_phonemes(word)]
 
 
 @lru_cache(maxsize=1024)
@@ -118,6 +120,7 @@ def process_text_for_say(text: str) -> List[Tuple[str, int, List[str]]]:
     Args:
         text: A text to process.
     """
+    # The @ symbol connotes a breath in say.
     return [
         (word, word_to_syllable_count(word), word_to_say_phonemes(word))
         if word not in [",", ".", "?", "!", "-", ":", ";"]

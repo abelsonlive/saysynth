@@ -29,3 +29,9 @@ def test_process_text_for_say():
     assert words[2][1] == 1
     assert words[-1][2] == ["%"]
     assert len(words) == 8
+
+
+def test_process_text_for_say_handle_at_symbol():
+    text = "@ hello"
+    words = nlp.process_text_for_say(text)
+    assert words[0][2] == ["@"]
