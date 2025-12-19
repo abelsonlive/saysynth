@@ -74,7 +74,9 @@ class Player:
         self.sample_rates: List[int] = []
         self.parent_pid = os.getpid()
         self.parent_pid_file: Optional[str] = None
-        self.playback_thread: Optional[threading.Thread] = None
+        self.playback_threads: List[
+            threading.Thread
+        ] = []  # Multiple threads, one per track
         self.cleanup_thread: Optional[threading.Thread] = None
         self.processed_files: List[str] = []  # Track effects-processed files
 
@@ -123,90 +125,127 @@ class Player:
         )
         return None
 
-    def _prepare_audio_for_playback(self) -> tuple[np.ndarray, int]:
+    def _normalize_track(self, audio: np.ndarray, track_idx: int) -> np.ndarray:
         """
-        Prepare audio data for simultaneous playback.
+        Normalize individual track with headroom.
+
+        Args:
+            audio: Audio data to normalize
+            track_idx: Index of the track being normalized
 
         Returns:
-            Tuple of (mixed_audio, sample_rate)
+            Normalized audio data
+        """
+        # Handle empty audio arrays
+        if audio.size == 0:
+            track_name = (
+                os.path.basename(self.file_paths[track_idx])
+                if track_idx < len(self.file_paths)
+                else f"track_{track_idx}"
+            )
+            click.echo(
+                f"⚠️  {yellow('warning')}: Empty audio data for {blue(track_name)}, skipping normalization",
+                err=True,
+            )
+            return audio
+
+        headroom_db = self._calculate_headroom(len(self.audio_data))
+        headroom_factor = 10 ** (headroom_db / 20)  # Convert dB to linear
+
+        max_val = np.abs(audio).max()
+        if max_val > 0:
+            target_peak = headroom_factor
+            normalization_factor = target_peak / max_val
+            audio = audio * normalization_factor
+
+        return audio
+
+    def _calculate_headroom(self, num_tracks: int) -> float:
+        """
+        Calculate dynamic headroom based on number of tracks.
+
+        Args:
+            num_tracks: Number of tracks being mixed
+
+        Returns:
+            Headroom in dB (negative value)
+        """
+        if num_tracks == 1:
+            return -1.0  # 1 dB headroom for single track
+        elif num_tracks <= 3:
+            return -3.0  # 3 dB headroom for 2-3 tracks
+        elif num_tracks <= 6:
+            return -6.0  # 6 dB headroom for 4-6 tracks
+        return -9.0  # 9 dB headroom for 7+ tracks
+
+    def _normalize_all_tracks(self) -> List[np.ndarray]:
+        """
+        Normalize all audio tracks with dynamic headroom.
+
+        Returns:
+            List of normalized audio data
+        """
+        num_tracks = len(self.audio_data)
+        headroom_db = self._calculate_headroom(num_tracks)
+
+        normalized = []
+        for idx, audio in enumerate(self.audio_data):
+            normalized.append(self._normalize_track(audio, idx))
+
+        click.echo(
+            f"🎚️  {green('normalizing')} ➡️ "
+            f"headroom: {yellow(f'{headroom_db:.1f}dB')} "
+            f"tracks: {blue(num_tracks)}",
+            err=True,
+        )
+
+        return normalized
+
+    def _prepare_audio_for_playback(self) -> tuple[List[np.ndarray], int]:
+        """
+        Prepare audio data for simultaneous multi-threaded playback.
+
+        Returns:
+            Tuple of (list of normalized audio tracks, sample_rate)
         """
         if not self.audio_data:
             raise PlaybackError("No audio data loaded")
 
-        # Use the first file's sample rate as reference
         target_sr = self.sample_rates[0]
+        normalized_tracks = self._normalize_all_tracks()
 
-        # Find the longest audio duration
-        max_length = max(len(data) for data in self.audio_data)
-
-        # Initialize output buffer
-        # Check if files are mono or stereo
-        channels = 2  # Default to stereo
-        if self.audio_data[0].ndim == 1:
-            channels = 1
-        elif self.audio_data[0].shape[1] == 1:
-            channels = 1
-
-        if channels == 1:
-            mixed = np.zeros(max_length, dtype=np.float32)
-        else:
-            mixed = np.zeros((max_length, channels), dtype=np.float32)
-
-        # Mix all audio files together
-        for data in self.audio_data:
-            # Pad shorter files with zeros
-            if len(data) < max_length:
-                if data.ndim == 1:
-                    padded = np.pad(data, (0, max_length - len(data)))
-                else:
-                    padded = np.pad(data, ((0, max_length - len(data)), (0, 0)))
-            else:
-                padded = data
-
-            # Handle mono/stereo mismatches
-            if padded.ndim == 1 and mixed.ndim == 2:
-                # Convert mono to stereo
-                padded = np.column_stack([padded, padded])
-            elif padded.ndim == 2 and mixed.ndim == 1:
-                # Convert stereo to mono (average channels)
-                padded = padded.mean(axis=1)
-
-            # Mix into output
-            mixed += padded
-
-        # Normalize if clipping would occur
-        max_val = np.abs(mixed).max()
-        if max_val > 1.0:
-            click.echo(
-                f"⚠️  {yellow('normalizing')} audio (peak: {max_val:.2f})", err=True
-            )
-            mixed = mixed / max_val
-
-        return mixed, target_sr
+        return normalized_tracks, target_sr
 
     def _playback_worker(
-        self, audio_data: np.ndarray, sample_rate: int, device_id: Optional[int]
+        self,
+        track_idx: int,
+        audio_data: np.ndarray,
+        sample_rate: int,
+        device_id: Optional[int],
     ):
-        """Worker function for playback in a separate thread."""
+        """Worker function for playback of a single track in a separate thread."""
         try:
-            # Register this as a child PID
-            child_pid = os.getpid()
-            if self.parent_pid_file:
-                controller._append_pid_file(self.parent_pid_file, child_pid)
-
             # Play the audio
+            # Note: All threads share the same PID, so PID registration is handled once in play()
             sd.play(audio_data, sample_rate, device=device_id)
             sd.wait()  # Wait until playback is finished
 
         except Exception as e:
-            click.echo(f"❌ {red('playback error')}: {e}", err=True)
+            track_name = (
+                os.path.basename(self.file_paths[track_idx])
+                if track_idx < len(self.file_paths)
+                else f"track_{track_idx}"
+            )
+            click.echo(
+                f"❌ {red('playback error')} [{blue(track_name)}]: {e}", err=True
+            )
 
     def _cleanup_worker(self, temp_dirs: List[str]):
         """Worker function for cleanup after playback completes."""
         try:
-            # Wait for playback to complete
-            if self.playback_thread:
-                self.playback_thread.join()
+            # Wait for all playback threads to complete
+            for thread in self.playback_threads:
+                thread.join()
 
             # Small delay to ensure everything is settled
             time.sleep(0.5)
@@ -332,9 +371,10 @@ class Player:
 
         # Prepare audio for playback
         click.echo(f"🎵 {green('preparing')} playback...", err=True)
-        mixed_audio, sample_rate = self._prepare_audio_for_playback()
+        normalized_tracks, sample_rate = self._prepare_audio_for_playback()
 
-        duration = len(mixed_audio) / sample_rate
+        # Calculate max duration across all tracks
+        max_duration = max(len(track) / sample_rate for track in normalized_tracks)
         effects_status = (
             f" {yellow('effects')}: {blue(len(self.effects_config))}"
             if self.effects_config
@@ -342,20 +382,23 @@ class Player:
         )
         click.echo(
             f"▶️  {green('playing')} ➡️ "
-            f"{yellow('duration')}: {blue(f'{duration:.2f}s')} "
+            f"{yellow('duration')}: {blue(f'{max_duration:.2f}s')} "
             f"{yellow('tracks')}: {blue(len(self.file_paths))} "
             f"{yellow('device')}: {blue(self.audio_device or 'default')}"
             f"{effects_status}",
             err=True,
         )
 
-        # Start playback in a thread
-        self.playback_thread = threading.Thread(
-            target=self._playback_worker,
-            args=(mixed_audio, sample_rate, device_id),
-            daemon=False,
-        )
-        self.playback_thread.start()
+        # Start playback thread for each track
+        self.playback_threads = []
+        for idx, track_audio in enumerate(normalized_tracks):
+            thread = threading.Thread(
+                target=self._playback_worker,
+                args=(idx, track_audio, sample_rate, device_id),
+                daemon=False,
+            )
+            thread.start()
+            self.playback_threads.append(thread)
 
         # Start cleanup thread
         if temp_dirs or self.parent_pid_file:
@@ -366,7 +409,8 @@ class Player:
 
         # Optionally wait for playback to complete
         if wait:
-            self.playback_thread.join()
+            for thread in self.playback_threads:
+                thread.join()
             if self.cleanup_thread:
                 self.cleanup_thread.join()
 

@@ -1,0 +1,26 @@
+---
+name: moon
+globals:
+    start_bpm: 65
+    duration_bpm: 65
+    segment_bpm: 65
+    beat_bpm: 65
+    note_bpm: 65
+    rate: 160
+    stereo: true
+tracks:
+
+    moon:
+        type: chord
+        options:
+            root: F#2
+            text: oo ah oo ah oo ah oo ah oo ah oo ah oo ah
+            voice: Victoria
+            attack: 0.3
+            release: 0.7
+            chord_notes: [-12, -5, 0, 4, 9, 14]
+            start_count: 0
+            duration_count: 112
+            segment_count: 1/32
+            randomize_segments: octaves,velocity
+            volume_range: [0.01, 0.19]

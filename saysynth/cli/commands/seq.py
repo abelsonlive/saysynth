@@ -297,6 +297,11 @@ def run(**kwargs):
             err=True,
         )
 
+        # Initialize NLTK resources before forking to avoid issues with LazyCorpusLoader
+        from saysynth.lib import nlp
+
+        nlp.word_to_syllable_count("test")  # Forces CMU dict to load
+
         for _ in Pool(num_workers).imap(run_track_func, track_configs):
             continue
 
