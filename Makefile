@@ -32,3 +32,6 @@ publish: build
 
 classify_phonemes:  ## run the phoneme classification program
 	uv run python scripts/classify_phonemes.py
+
+profile:
+	uv run python -m cProfile -s tottime saysynth/cli/__main__.py
