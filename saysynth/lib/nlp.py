@@ -1,7 +1,7 @@
 """
 Utilities for extracting phonemes and syllables from english text.
 """
-
+import ssl
 from functools import lru_cache
 from typing import List, Tuple
 
@@ -12,10 +12,10 @@ from nltk.tokenize import word_tokenize
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES, SAY_PHONEME_BREATH
 
-
 # ensure NLTK resources are downloaded
 def _ensure_nltk_data():
     """Ensure NLTK data is downloaded only when needed."""
+
     try:
         # Check if cmudict is available
         nltk.data.find("corpora/cmudict")

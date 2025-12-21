@@ -20,7 +20,7 @@ import soundfile as sf
 
 from saysynth.cli.colors import blue, green, red, yellow
 from saysynth.core import controller
-from saysynth.lib.effects import EffectsError, process_files_parallel
+# from saysynth.lib.effects import EffectsError, process_files_parallel
 
 
 class PlaybackError(Exception):
