@@ -1,16 +1,16 @@
 """
 Utilities for extracting phonemes and syllables from english text.
 """
-import ssl
+
 from functools import lru_cache
 from typing import List, Tuple
 
 import nltk
-from g2p_en import G2p
 from nltk.corpus import cmudict
 from nltk.tokenize import word_tokenize
 
 from ..constants import G2P_PHONEMES_TO_SAY_PHONEMES, SAY_PHONEME_BREATH
+
 
 # ensure NLTK resources are downloaded
 def _ensure_nltk_data():
@@ -62,6 +62,8 @@ def word_to_g2p_phonemes(text: str) -> List[str]:
     """
     global G2P
     if not G2P:
+        from g2p_en import G2p
+
         G2P = G2p()
     return G2P(text)
 
