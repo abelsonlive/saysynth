@@ -1,26 +1,65 @@
 ---
 name: moon
 globals:
-    start_bpm: 65
-    duration_bpm: 65
-    segment_bpm: 65
-    beat_bpm: 65
-    note_bpm: 65
-    rate: 160
+    start_bpm: 80
+    duration_bpm: 80
+    segment_bpm: 80
+    beat_bpm: 80
+    note_bpm: 80
+    rate: 40
     stereo: true
+    tuning: wendy_carlos_gamma
 tracks:
-
-    moon:
-        type: chord
+    chord-high:
         options:
-            root: F#2
-            text: oo ah oo ah oo ah oo ah oo ah oo ah oo ah
-            voice: Victoria
-            attack: 0.3
-            release: 0.7
-            chord_notes: [-12, -5, 0, 4, 9, 14]
-            start_count: 0
-            duration_count: 112
+            attack: 0.5
+            chord: maj69
+            chord_notes: []
+            data_type: I
+            decay: 0.0
+            duration_count: 96
+            duration_time_sig: 4/4
+            emphasis:
+            - 75
+            - 100
+            endianness: BE
+            inversions:
+            - 2
+            - 1
+            - 0
+            - 1
+            - -2
+            phoneme:
+            - m
+            pipe: false
+            quality: 127
+            randomize_octave: []
+            randomize_phoneme: null
+            randomize_segments: []
+            randomize_start: null
+            randomize_velocity: null
+            release: 0.5
+            sample_rate: 22050
+            sample_size: 16
+            segment_bpm: 80.0
             segment_count: 1/32
-            randomize_segments: octaves,velocity
-            volume_range: [0.01, 0.19]
+            segment_duration: 1200.0
+            segment_time_sig: 4/4
+            stack: 0
+            start: null
+            start_bpm: 120.0
+            start_count: '0'
+            start_time_sig: 4/4
+            stereo: false
+            sustain: 1.0
+            text: Moon
+            velocity: 20
+            voice: Victoria
+            volume_level_per_note: 2
+            volume_level_per_segment: 4
+            volume_range:
+            - 0.05
+            - 0.1
+            wait: false
+        type: chord
+
