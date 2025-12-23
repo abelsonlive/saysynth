@@ -345,3 +345,7 @@ saysynth --help                                # check if it worked
 make test                                      # run the tests
 make docs-html && make docs-view               # compile and view the docs (via: pdoc)
 ```
+
+# <span class="blue"> </span> Resources 
+
+- [SAM](https://discordier.github.io/sam/): A reproduction of [Software Automatic Mouth](https://en.wikipedia.org/wiki/Software_Automatic_Mouth), a speech synthesis program developed by [SoftVoice Inc.](www.text2speech.com) and released for Apple II, Atari 8-bit, and Commodore 64 computers in 1982.
